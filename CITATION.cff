@@ -9,4 +9,32 @@ authors:
 date-released: "2026-12-13"
 version: "0.1.0"
 license: "CC-BY-4.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25165427"
+    description: "00-verification-debt"
+  - type: doi
+    value: "10.5281/zenodo.25165658"
+    description: "03-mzv-normal-form"
+  - type: doi
+    value: "10.5281/zenodo.25165825"
+    description: "02-pit-hn-corollaries"
+  - type: doi
+    value: "10.5281/zenodo.25165876"
+    description: "01-ntgrh-kit"
+  - type: doi
+    value: "10.5281/zenodo.25165899"
+    description: "05-which-grh-ledger"
+  - type: doi
+    value: "10.5281/zenodo.25165928"
+    description: "06-sun-arbiter"
+  - type: doi
+    value: "10.5281/zenodo.25165947"
+    description: "04-pqc-governance"
+  - type: doi
+    value: "10.5281/zenodo.25165996"
+    description: "08-zero-test"
+  - type: doi
+    value: "10.5281/zenodo.25166032"
+    description: "15-subset-sum-arbiter"
 repository-code: "https://github.com/luisrodolfomx/najera-aimath"
