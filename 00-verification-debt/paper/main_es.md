@@ -1,6 +1,6 @@
 % Deuda de verificación en las matemáticas generadas por máquina: procedencia, regímenes de publicación y confianza en los corpus de OpenAI y Anthropic (octubre a diciembre de 2026)
 % Luis Rodolfo Nájera Ramírez
-% Maestro en Ciencias Computacionales y Telecomunicaciones; Ingeniero en Sistemas Computacionales (ESCOM, Instituto Politécnico Nacional). Doctorando en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Ciudad de México; Director de Ingeniería, Sisvox Soft México, Ciudad de México. Autor de correspondencia: [correo]
+% Maestro en Ciencias Computacionales y Telecomunicaciones; Ingeniero en Sistemas Computacionales (ESCOM, Instituto Politécnico Nacional). Doctorando en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Ciudad de México; Director de Ingeniería, Sisvox Soft México, Ciudad de México. Autor de correspondencia: www.luisrodolfo@gmail.com. ORCID: 0009-0008-7239-9969
 
 ## Resumen
 
@@ -338,3 +338,207 @@ La regresión logística (Tabla 11) resuelve la contradicción aparente. Una vez
 
 *Fiabilidad.* La instantánea está identificada por los hashes de commit (`0a7d702ba75db81ba09de7600adeefcd637588c1` para el Corpus A, `6bb031d7ecd6f25331359cd20e5d4333f389da9b` para el Corpus B) y por el resumen SHA-256 del archivo de enunciados de Alpöge, todos registrados en `data/raw/SNAPSHOT.txt` junto con la hora de la instantánea. El constructor del conjunto de datos usa únicamente la biblioteca estándar de Python; el script de robustez fija su semilla y comprueba que reproduce la distribución de exposición publicada antes de ejecutarse. Volver a ejecutar el constructor sobre un clon parcial en el mismo commit reproduce cada número de las Tablas 3 a 5; el script de auditoría requiere el clon y reproduce la Tabla 2. Las figuras se generan por código a partir de las tablas publicadas.
 
+## 7. Discusión
+
+### 7.1 La deuda de verificación como propiedad de un corpus
+
+La deuda técnica se convirtió en un concepto operativo en la ingeniería de software una vez que se trató como una cantidad que los equipos podían rastrear y pagar. Celik y Al-Hashimi (2026) argumentaron que la deuda de verificación debería desempeñar el mismo papel para la investigación asistida por IA y pidieron representaciones en las que procedencia, dependencias y estado de verificación se registren juntos. Los corpus generados por máquina estudiados aquí son, sin pretenderlo, tales representaciones, y nuestras medidas dan contenido operativo al concepto: la cobertura dice cuánta deuda existe; la exposición dice dónde se concentra; el grafo de dependencias dice cómo se propagaría. Para el Corpus A la deuda es grande (tres cuartas partes de los manuscritos bajo el indicador estricto, un tercio bajo el más generoso), estructurada (concentrada en unos pocos concentradores de octubre y agrupada a lo largo de cadenas, Sección 5.3) y creciente en profundidad (cada entrega descansa en más de las anteriores). La confianza también se propaga más allá del corpus: a los pocos días de la entrega del 4 de diciembre, la biblioteca Formal Conjectures mantenida por Google DeepMind etiquetó como resuelta la conjetura de Poincaré suave en dimensión cuatro, citando el archivo Lean de OpenAI, sobre la sola base de la coincidencia de enunciados, mientras las configuraciones de comparador incluidas para esa familia dejan desactivado el kernel independiente (Google DeepMind, 2026a); y la Sección 4.4 muestra dos teoremas no verificados entrando en preprints humanos. A nuestro juicio, el crecimiento en profundidad es la propiedad que más debería preocupar a los gestores de investigación: una literatura que construye sobre sus propias salidas no verificadas tendría, con el tiempo, una corrección que es una sola apuesta correlacionada. Eso es una implicación de la estructura, no una falla observada; la única falla observada hasta ahora fue detectada y corregida en un día.
+
+El análisis también aclara qué compra la verificación formal. Para los 197 manuscritos formalizados, la deuda sobre la afirmación *formal* está pagada, digan lo que digan sus citas informales y sujeto a la tasa de fidelidad de enunciados medida por borism (2026). Para el argumento legible por humanos no lo está: 61 manuscritos formalizados, incluido el de Riemann, citan resultados de máquina no verificados, y el nulo dentro de oleada muestra que ese número es menor que el que produciría el azar (90), lo que es consistente con decisiones de formalización que siguen las cadenas de dependencia. Comprender sigue heredando la deuda que verificar ha pagado.
+
+### 7.2 Cascadas, distorsiones y la economía de la comprobación
+
+La literatura sobre citas ofrece tres comparaciones. Primera, los mecanismos de distorsión descritos por Greenberg (2009), a saber, sesgo de cita, amplificación e invención, operan en las literaturas humanas a través de muchos autores que actúan de forma independiente. En el Corpus A un solo sistema escribe cada bibliografía, y donde el texto está disponible las citas son específicas y orgánicas, de modo que la cita perfunctoria documentada por Moravcsik y Murugesan (1975) y Simkin y Roychowdhury (2003) es aquí un riesgo menor. El riesgo es la amplificación sin verificación: los seis concentradores de Kähler acumulan entre 25 y 27 dependientes cada uno, y la estructura que permite a un lector ver la acumulación es explícita de un modo que las literaturas humanas nunca ofrecen. Segunda, la dinámica de canonización de Nissen et al. (2016), en la que la cita positiva repetida convierte una afirmación en un hecho, tiene un análogo en el etiquetado de la conjetura de Poincaré en dimensión cuatro como "solved" (resuelta) en una biblioteca de conjeturas tras una sola publicación; nuestros datos muestran un evento de ese tipo. Tercera, los artículos humanos retractados siguen siendo citados (Furman, Jensen y Murray, 2012); la cascada del 7 de octubre no dejó cita residual alguna, algo que un solo editor con dependencias legibles por máquina puede lograr y una literatura distribuida no. Los dos casos de la Sección 4.4 marcan el límite: una vez que un resultado de máquina es citado por un preprint humano, la cascada del editor ya no lo alcanza, y las declaraciones de confianza de los autores humanos se vuelven el único registro de su estado.
+
+La lectura económica sigue a Teece (1986): la verificación es ahora el activo complementario escaso, y nuestras medidas le ponen precio de un modo tosco pero reproducible. De 550 manuscritos sin resultado principal formal, 227 descansan en otros manuscritos sin comprobar y no pueden comprobarse de forma aislada, y la prueba dentro de oleada muestra que los manuscritos sin comprobar son más interdependientes que el azar. Un comprobador que empiece por los concentradores de la Figura 5 reduce la exposición del mayor número de manuscritos por unidad de esfuerzo; uno que empiece al azar la reduce menos. Esa es una implicación sobre el orden de trabajo para quien pague la deuda, y del tipo que un grafo de dependencias puede sustentar.
+
+### 7.3 Implicaciones para revistas, premios y evaluación
+
+Lo que sigue son implicaciones derivadas de las medidas, no hallazgos del estudio. Las instituciones han empezado a moverse. Toda política de revista que localizamos exige un autor humano responsable y una declaración de uso de IA; los Annals of Mathematics añadieron una declaración explícita de uso de IA, cinco revistas de probabilidad suspendieron envíos el 19 de octubre de 2026 y reabrieron bajo reglas de autoría humana (Société Mathématique de France, 2026), y arXiv limitó a los autores a dos envíos por mes desde el 1 de octubre de 2026 (arXiv, 2026). Una declaración firmada por 208 científicos de la computación teórica limita la evaluación para contratación a tres trabajos como máximo fechados desde julio de 2026 y exige evaluar la comprensión (TCS Hiring Statement, 2026). Los criterios 2026 del sistema nacional de investigadores de México cuentan artículos registrados antes de la revisión cualitativa y no mencionan la inteligencia artificial (SECIHTI, 2026).
+
+De aquí siguen tres implicaciones. Primera, las revistas que acepten resultados generados o asistidos por máquina podrían exigir los tres artefactos que el régimen formal primero ya produce: un archivo de enunciados anclado en Mathlib lo bastante pequeño para leerse, un replay de kernel independiente sobre una exportación inerte y un documento de desviaciones que liste cada diferencia entre artículo y prueba. Nuestros datos muestran que el régimen informal primero no los produce por defecto y que los terceros los producen de forma desigual. Segunda, los comités de premios enfrentan un problema de definición. Las reglas del Clay Mathematics Institute exigen publicación en un medio arbitrado calificado y dos años de aceptación general, y nombran como receptores a personas o a sus herederos (Clay Mathematics Institute, 2018); el 4 de diciembre de 2026 el Instituto calificó de histórico el anuncio de Alpöge, describió como arduo el paso de una prueba verificada por máquina a la comprensión humana y mantuvo su proceso deliberadamente pausado (Clay Mathematics Institute, 2026). Nada de esto contempla a un autor corporativo que renuncia a la prioridad, y la certificación de un enunciado por el mantenedor de una biblioteca es un tipo nuevo de arbitraje. Tercera, los sistemas de evaluación de la investigación que cuentan productos, incluidos los comunes en América Latina, tendrán que decidir si un resultado de máquina verificado, uno no verificado y un artículo humano que explica un resultado de máquina son la misma unidad. Nuestras medidas sugieren que no lo son, y que el artículo explicativo lleva ahora un valor distinto y escaso; la guía de 265 páginas y la exposición de 48 páginas citadas arriba son ejemplos tempranos.
+
+### 7.4 Implicaciones para empresas y universidades fuera de la frontera
+
+Ambos laboratorios conservan el modelo de descubrimiento como propietario y liberan sus productos. En el marco de los activos complementarios (Teece, 1986) esta es una estrategia conocida: el valor fluye hacia quien controla los activos necesarios para usar los productos, y aquí esos activos son la capacidad de verificación, la pericia en formalización y la capacidad de convertir un teorema certificado en un argumento que humanos y software puedan reutilizar. A los cinco días de la publicación de Alpöge, terceros habían producido verificaciones independientes, una guía de 265 páginas y una reescritura compacta; lo mismo hará falta para cada resultado principal de la Tabla 5. Para universidades y empresas de países que no entrenarán modelos de frontera, esto es, a nuestro juicio, una oportunidad: construir capacidad en prueba formal, auditoría de enunciados y análisis de dependencias cuesta menos que construir modelos, y es donde se pagaría la deuda aquí documentada. El grafo de dependencias publicado con este artículo es un mapa inicial para ese trabajo.
+
+### 7.5 Trabajo futuro
+
+El conjunto de datos es una instantánea de repositorios que cambian cada semana, y el grafo de procedencia solo ve citas explícitas. Tres extensiones son inmediatas. Una auditoría de fidelidad de enunciados muestrearía manuscritos formalizados y compararía el enunciado del comparador con el teorema informal, extendiendo la auditoría de borism (2026) a las entregas de noviembre y diciembre y a los otros dos regímenes; el agrupamiento dentro de oleada hallado aquí sugiere muestrear a lo largo de las cadenas de dependencia. Un estudio de difusión rastrearía las citas de manuscritos del corpus en artículos de autoría humana, midiendo cómo entran los resultados generados por máquina a la literatura humana y si los resultados verificados se difunden más rápido que los no verificados; la Sección 4.4 da dos semillas, y hay señales fuera de arXiv: una nota de seis páginas publicada en GitHub el 12 de diciembre de 2026 desde una cuenta seudónima, atribuida en el PDF a un teórico de números de Stanford, prueba las conjeturas de los primos gemelos y de Goldbach sobre cuerpos de funciones en discusión con un modelo de frontera y cita para una cota clave una nota generada por máquina de Claude y Alpöge en Hexagon (Lichtman, 2026, atribución no verificada); el tope de envíos de arXiv puede estar empujando ese trabajo hacia plataformas de alojamiento de código, fuera de la indexación habitual. Una exposición ponderada reemplazaría el conteo de ancestros no formalizados por una medida de cuánto de cada argumento se importa, usando las citas puntuales que 7 de 8 citas legibles proporcionan. Las tres son factibles con el código publicado.
+
+## 8. Conclusión
+
+Entre octubre y diciembre de 2026 apareció una literatura matemática generada por máquina que es grande, autocitante y desigualmente verificada. Medimos su deuda de verificación y encontramos que depende de la unidad de análisis, que dentro de las entregas se agrupa a lo largo de las cadenas de dependencia y que crece en profundidad conforme cada entrega construye sobre la anterior: la prueba reclamada de la hipótesis de Riemann descansa en veintinueve salidas previas de la máquina. Las medidas sobreviven a definiciones alternativas de verificación, al colapso de los ciclos de citas y a la corrección de una brecha del analizador; una afirmación anterior, que el corpus deja sin verificar sus manuscritos más citados, se cumple para los concentradores de octubre y no para el corpus en su conjunto, y la hemos debilitado. Comparamos tres regímenes de publicación y encontramos que el que produce menos resultados, el repositorio formal primero de Anthropic, es el más auditable, mientras que el que produce más, el corpus informal primero de OpenAI, carga la mayor deuda. El cuello de botella de las matemáticas se movió del descubrimiento a la verificación y la comprensión. Las medidas aquí introducidas son un primer instrumento para gestionarlo.
+
+## Disponibilidad de datos y código
+
+Las tablas procesadas (`manuscripts.csv`, `edges.csv`, `edges_augmented.csv`, `families.csv`, `waves.csv`, `headline_results.json`, `robustness.json`, `citation_audit.json`), las instantáneas crudas con hashes de commit y los scripts de análisis sintáctico, auditoría, robustez y figuras (`src/build_dataset.py`, `src/citation_audit.py`, `src/robustness.py`, `src/make_figures.py`) están disponibles en el repositorio del artículo. No se ejecutó código alguno de los repositorios analizados.
+
+## Declaración sobre el uso de inteligencia artificial
+
+El autor usó Claude (Anthropic) como asistente de investigación para scripts de extracción de datos, búsqueda bibliográfica y redacción bajo su dirección; todos los análisis, interpretaciones y el texto final son responsabilidad del autor. Ningún sistema de IA es autor de este artículo.
+
+## Semblanza del autor
+
+Luis Rodolfo Nájera Ramírez es Maestro en Ciencias Computacionales y Telecomunicaciones e Ingeniero en Sistemas Computacionales por la ESCOM del Instituto Politécnico Nacional. Es doctorando en Gestión e Innovación Tecnológica en UTEL y Director de Ingeniería de Sisvox Soft México, empresa de software para centros de contacto. Fue jefe de delegación de México en la Olimpiada Internacional de Informática (2022, 2023) y medallista de la Olimpiada Iberoamericana de Informática.
+
+## Agradecimientos
+
+El autor agradece a los mantenedores de los repositorios públicos, auditorías y tableros de verificación citados, cuyos registros hicieron posible el análisis.
+
+## Referencias
+
+
+Akshima, Bacho, R., Huang, Y., Kiltz, E., Nishaburi, A., Nooripoor, M., Tittelbach, J., & Wiedijk, F. (2026). A subexponential time algorithm for elliptic curve discrete logarithm. Version 1.0, 2 December 2026, Ruhr University Bochum and Max Planck Institute for Security and Privacy. https://github.com/bochum-crypto/subexponential-ecdl (consultado el 13 de diciembre de 2026). Also IACR ePrint 2026/3187 [identificador por verificar].
+
+Annals of Mathematics (2026). Submission guidelines, including the AI use declaration. https://annals.math.princeton.edu/submission-guidelines (consultado el 13 de diciembre de 2026).
+
+Anthropic (2026). formal-math: machine-checked Lean 4 formalizations published by Anthropic. GitHub repository, commit 6bb031d7, 2 December 2026. https://github.com/anthropics/formal-math (consultado el 13 de diciembre de 2026).
+
+arXiv (2026). Updated rate limit policy, 1 October 2026. https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/ (consultado el 13 de diciembre de 2026).
+
+Avigad, J. (2024). Mathematics and the formal turn. Bulletin of the American Mathematical Society, 61(2), 225–240.
+
+Azoulay, P., Bonatti, A., & Krieger, J. L. (2017). The career effects of scandal: evidence from scientific retractions. Research Policy, 46(9), 1552–1569.
+
+Badea, C. (2026). [Exposition of the ℓ² invariant subspace counterexample]. arXiv:2612.11974, 7 December 2026.
+
+Bastounis, A., Circelli, F., & Hansen, A. C. (2026). Navier–Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs. arXiv:2610.08144, 6 October 2026.
+
+borism (2026). Statement-level audit of 245 formalized families in openai/math. GitHub, openai-math-slop, issue 2, 5 November 2026. https://github.com/borism/openai-math-slop/issues/2 (consultado el 13 de diciembre de 2026).
+
+Bornmann, L., & Daniel, H.-D. (2008). What do citation counts measure? A review of studies on citing behavior. Journal of Documentation, 64(1), 45–80.
+
+Celik, A., & Al-Hashimi, B. M. (2026). Managing verification debt: a framework for responsible human–AI research partnerships. arXiv:2611.29434, 22 November 2026.
+
+Clay Mathematics Institute (2018). Rules for the Millennium Prizes. https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf (consultado el 13 de diciembre de 2026).
+
+Clay Mathematics Institute (2026). Millennium Prize Problems update, 4 December 2026. https://www.claymath.org/news/millennium-prize-problems-update/ (consultado el 13 de diciembre de 2026).
+
+Cunningham, W. (1992). The WyCash portfolio management system. OOPSLA '92 Addendum to the Proceedings, 29–30.
+
+Dasgupta, P., & David, P. A. (1994). Toward a new economics of science. Research Policy, 23(5), 487–521.
+
+Davies, A., Veličković, P., Buesing, L., et al. (2021). Advancing mathematics by guiding human intuition with AI. Nature, 600, 70–74.
+
+de Moura, L., & Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In Automated Deduction, CADE 28 (LNCS 12699, pp. 625–635). Springer.
+
+Eigner, G., Süli, P. P., & Hollós, R. (2026). Trust, but verify, audit and attribute: a human-in-the-loop framework for checking AI-produced research results. arXiv:2611.13042, 9 November 2026.
+
+Fang, F. C., Steen, R. G., & Casadevall, A. (2012). Misconduct accounts for the majority of retracted scientific publications. Proceedings of the National Academy of Sciences, 109(42), 17028–17033.
+
+Fortunato, S., Bergstrom, C. T., Börner, K., et al. (2018). Science of science. Science, 359(6379), eaao0185.
+
+Furman, J. L., Jensen, K., & Murray, F. (2012). Governing knowledge in the scientific community: exploring the role of retractions in biomedicine. Research Policy, 41(2), 276–290.
+
+Garfield, E. (1955). Citation indexes for science: a new dimension in documentation through association of ideas. Science, 122(3159), 108–111.
+
+Google DeepMind (2026a). Formal Conjectures: a collection of formalized conjectures in Lean (entry for the smooth four-dimensional Poincaré conjecture, December 2026). GitHub repository. https://github.com/google-deepmind/formal-conjectures (consultado el 13 de diciembre de 2026).
+
+Google DeepMind (2026b). Formal Papers and PaperLib: an open collection of machine-checked formalizations in Lean 4 (repositories formal-papers and formal-papers-2026, created 2 to 4 December 2026). https://github.com/google-deepmind/formal-papers (consultado el 13 de diciembre de 2026).
+
+Gonthier, G. (2008). Formal proof, the four-color theorem. Notices of the American Mathematical Society, 55(11), 1382–1393.
+
+Greenberg, S. A. (2009). How citation distortions create unfounded authority: analysis of a citation network. BMJ, 339, b2680.
+
+Hales, T., Adams, M., Bauer, G., et al. (2017). A formal proof of the Kepler conjecture. Forum of Mathematics, Pi, 5, e2.
+
+Imran, M. (2026). Exact quantum splitting and the structure of finite algebras. arXiv:2608.30340, version 2, 16 October 2026 [citas por verificar].
+
+Ioannidis, J. P. A. (2005). Why most published research findings are false. PLoS Medicine, 2(8), e124.
+
+Latour, B., & Woolgar, S. (1979). Laboratory Life: The Social Construction of Scientific Facts. Sage.
+
+Laufer, B. (2026). OpenAI's most cited mathematician is OpenAI: what can we learn from the citation network of 722 math papers? Applied Overthinking, 8 October 2026. https://appliedoverthinking.substack.com/p/openais-most-cited-mathematician (consultado el 13 de diciembre de 2026).
+
+Lichtman, J. D. (2026, attributed). A short proof of the twin prime and Goldbach conjectures over F_q[T]. PDF in the GitHub repository primitiveprime/TwinGoldFqt, 12 December 2026 (authorship stated in the PDF; the account is pseudonymous). https://github.com/primitiveprime/TwinGoldFqt (consultado el 13 de diciembre de 2026).
+
+Lean community (2026). The Riemann hypothesis: statement of the Lean FRO and the Mathlib Initiative, 21 November 2026. https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ (consultado el 13 de diciembre de 2026).
+
+Lu, S. F., Jin, G. Z., Uzzi, B., & Jones, B. (2013). The retraction penalty: evidence from the Web of Science. Scientific Reports, 3, 3146.
+
+Merton, R. K. (1957). Priorities in scientific discovery: a chapter in the sociology of science. American Sociological Review, 22(6), 635–659.
+
+Merton, R. K. (1968). The Matthew effect in science. Science, 159(3810), 56–63.
+
+mif4x4 (2026). Measuring the gap: formal vs semantic validity in AI-generated mathematics. Audit of the OpenAI Math Release, Zenodo, doi:10.5281/zenodo.24555576, 26 November 2026. https://github.com/mif4x4/math-openai-audit (consultado el 13 de diciembre de 2026).
+
+Moravcsik, M. J., & Murugesan, P. (1975). Some results on the function and quality of citations. Social Studies of Science, 5(1), 86–92.
+
+nasqret (2026). riemann-rev: status dashboard, guide and map of the formal proof of the Riemann hypothesis announced by Levent Alpöge on 20 November 2026. GitHub repository. https://github.com/nasqret/riemann-rev (consultado el 13 de diciembre de 2026).
+
+Nissen, S. B., Magidson, T., Gross, K., & Bergstrom, C. T. (2016). Publication bias and the canonization of false facts. eLife, 5, e21451.
+
+O'Donnell, R. (2026). Post on X, 12 December 2026: on the use of quasilinear Cook–Levin verification and self-simulation in the arithmetic tensor geometry paper. https://x.com/BooleanAnalysis/status/2131838635955687909 (consultado el 13 de diciembre de 2026).
+
+Olivier, A. (2026). Counterproof-Formal: independent, offline-reproducible audit of DeepMind's formal-papers-2026 and OpenAI's openai/math. GitHub repository, 13 December 2026. https://github.com/antoine-olivier/counterproof (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026a). History of the mathematics manuscript collection. `openai/math`, file history.md, 12 December 2026. https://github.com/openai/math/blob/main/history.md (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026b). Readme of the mathematics manuscript collection. `openai/math`, 12 December 2026. https://github.com/openai/math (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026c). formalization.yaml: catalog of papers with a formalized main result (version v0.4). `openai/math`, lean/formalization.yaml (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026d). Arithmetic tensor geometry. `openai/math`, preprint of 11 December 2026, 104 pages. https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026e). The Exponential Time Hypothesis is False. `openai/math`, preprint of 25 October 2026 (Theorem D.1, p. 53); Lean documentation lean/docs/378.md. https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf (consultado el 13 de diciembre de 2026).
+
+OpenAI (2026f). Deterministic polynomial factorization over prime fields. `openai/math`, preprint of 4 October 2026 (family 142). https://github.com/openai/math/blob/main/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026/ (consultado el 13 de diciembre de 2026).
+
+Price, D. J. de S. (1965). Networks of scientific papers. Science, 149(3683), 510–515.
+
+Price, D. J. de S. (1976). A general theory of bibliometric and other cumulative advantage processes. Journal of the American Society for Information Science, 27(5), 292–306.
+
+Romera-Paredes, B., Barekatain, M., Novikov, A., et al. (2024). Mathematical discoveries from program search with large language models. Nature, 625, 468–475.
+
+Rubinstein, M. O. (2026a). Alpöge/Claude proof of the Generalized Riemann Hypothesis: outlines, guides and checks. University of Waterloo. https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ (consultado el 13 de diciembre de 2026).
+
+Rubinstein, M. O. (2026b). Alpöge's 41 Lean files described, draft 0.5, 7 December 2026. University of Waterloo. https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/ (consultado el 13 de diciembre de 2026).
+
+Rubinstein, M. O. (2026c). Re-run of the Lean checks for OpenAI's extended Riemann hypothesis development, 12 December 2026, as reported by CellCog, "OpenAI claims proofs of abc and Riemann: what's checked". https://cellcog.ai/blog/openai-abc-riemann-proofs/ (consultado el 13 de diciembre de 2026).
+
+SECIHTI (2026). Criterios específicos de evaluación del Sistema Nacional de Investigadoras e Investigadores. Secretaría de Ciencia, Humanidades, Tecnología e Innovación, Mexico. https://secihti.mx/wp-content/uploads/2026/04/Criterios-Especificos-de-Evaluacion-del-Sistema-Nacional-de-Investigadoras-e-Investigadores.pdf (consultado el 13 de diciembre de 2026).
+
+Shen, H., Qiu, R., Zhi, L., & Gao, X.-S. (2026). MechAlign: evaluating semantic alignment at the project level in mathematical formalization. arXiv:2610.35269, 26 October 2026.
+
+Schiller, E. (2026). Does a trivially true predicate invalidate a kernel-checked proof? An independent build and dependency audit of the Alpöge Lean archive for the Riemann hypothesis. arXiv:2611.37492, 27 November 2026.
+
+Shunia, J. (2026). [Deterministic integer factorization in $2^{O(n/\sqrt{\log n})}$ time, using Theorem D.1 of the OpenAI ETH manuscript]. Hexagon preprint 2610.00711, 31 October 2026. https://hexagonmath.org/2610.00711v1 (consultado el 13 de diciembre de 2026) [título por verificar].
+
+Simkin, M. V., & Roychowdhury, V. P. (2003). Read before you cite! Complex Systems, 14(3), 269–274.
+
+Société Mathématique de France (2026). Communiqué: fermeture temporaire des journaux de probabilités, 19 October 2026. https://smf.emath.fr/actualites-smf/19-10-26-communique-fermeture-journaux-de-probabilites (consultado el 13 de diciembre de 2026).
+
+Spaenlehauer, P.-J. (2026). Deterministic root-finding over finite fields with elliptic curves. arXiv:2610.32508, 23 October 2026 [citas por verificar].
+
+Sutherland, A. V. (2026). Independent checks of the Lean libraries for the extended Riemann hypothesis, the abc conjecture and Schanuel's conjecture (openai/math, December 2026). https://math.mit.edu/~drew/erh/ , https://math.mit.edu/~drew/abc/ and https://math.mit.edu/~drew/schanuel/ (consultado el 13 de diciembre de 2026).
+
+Tao, T. (2026). Terence Tao on AI: a living summary of public statements. https://teorth.github.io/tao-web/ai-views.html (consultado el 13 de diciembre de 2026).
+
+Tao, T. (2025). Machine-assisted proof. Notices of the American Mathematical Society, 72(1), 6–13.
+
+TCS Hiring Statement (2026). A statement on hiring and evaluation in theoretical computer science after July 2026, signed by 208 faculty at 92 institutions. https://njbergam.github.io/tcs-hiring-statement/ (consultado el 13 de diciembre de 2026).
+
+Teece, D. J. (1986). Profiting from technological innovation: implications for integration, collaboration, licensing and public policy. Research Policy, 15(6), 285–305.
+
+The mathlib Community (2020). The Lean mathematical library. In Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367–381.
+
+Trinh, T. H., Wu, Y., Le, Q. V., He, H., & Luong, T. (2024). Solving olympiad geometry without human demonstrations. Nature, 625, 476–482.
+
+yuyauchuncn-dot (2026). openai-math-audit: an independent reading of openai/math (data as read 15 October 2026). GitHub repository. https://github.com/yuyauchuncn-dot/openai-math-audit (consultado el 13 de diciembre de 2026).
+
+Wikipedia contributors (2026a). OpenAI bulk release of mathematical papers. Wikipedia, revision of 12 December 2026. https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers (consultado el 13 de diciembre de 2026).
+
+Wikipedia contributors (2026b). Millennium Prize Problems. Wikipedia, revision of December 2026. https://en.wikipedia.org/wiki/Millennium_Prize_Problems (consultado el 13 de diciembre de 2026).
+
+## Pies de figura
+
+**Figura 1.** Cronología de publicaciones de las tres fuentes, 28 de septiembre a 20 de diciembre de 2026. El área del marcador de OpenAI escala con el número de manuscritos publicados. Las líneas punteadas marcan afirmaciones pareadas publicadas por ambos laboratorios.
+
+**Figura 2.** Distribución de la exposición en los 747 manuscritos vigentes del Corpus A (grafo e indicador de base). Exposición 0: resultado principal formalizado en Lean; exposición 1: no formalizado sin dependencia no formalizada; exposición k ≥ 2: no formalizado y descansando en k − 1 manuscritos no formalizados del corpus. La Sección 5 reporta la distribución bajo indicadores alternativos, con los ciclos colapsados y con las citas de solo URL añadidas.
+
+**Figura 3.** Oleadas de publicación del Corpus A: manuscritos publicados (escala logarítmica), proporción con resultado principal formalizado y número medio de dependencias transitivas sobre manuscritos previos del corpus (grafo de base; intervalos en la Tabla 4; el valor de R4 es 5.0 bajo el grafo aumentado).
+
+**Figura 4.** Dependencias transitivas de los resultados principales del 12 de diciembre de 2026 (hipótesis de Riemann extendida, abc, Schanuel) dentro del Corpus A: 32 manuscritos y 92 citas internas, ubicados por fecha de edición. Azul: resultado principal formalizado; naranja: sin formalización.
+
+**Figura 5.** Los diez manuscritos no formalizados del Corpus A con más dependientes transitivos. Los diez pertenecen a la entrega de octubre; la Sección 5.5 muestra que el corpus en su conjunto no formaliza con menor frecuencia sus manuscritos más citados.
