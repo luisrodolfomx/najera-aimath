@@ -1,0 +1,63 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 317,
+  "text": "((1 + I)**2 - (2 * I))"
+ },
+ "dag": [
+  {
+   "id": 0,
+   "kind": "alg",
+   "value": "I",
+   "text": "I"
+  },
+  {
+   "id": 45,
+   "kind": "alg",
+   "value": "Integer(2)",
+   "text": "2"
+  },
+  {
+   "id": 290,
+   "kind": "mul",
+   "args": [
+    45,
+    0
+   ]
+  },
+  {
+   "id": 316,
+   "kind": "alg",
+   "value": "Pow(Add(Integer(1), I), Integer(2))",
+   "text": "(1 + I)**2"
+  },
+  {
+   "id": 317,
+   "kind": "sub",
+   "args": [
+    316,
+    290
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Add(Mul(Integer(-1), Integer(2), I), Pow(Add(Integer(1), I), Integer(2)))",
+  "eta_text": "-2*I + (1 + I)**2",
+  "constraints": [],
+  "generators": {}
+ },
+ "precision_digits": 30,
+ "seconds": 0.0054,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

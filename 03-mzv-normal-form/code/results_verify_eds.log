@@ -1,0 +1,23 @@
+reducer=eds  dps=60  (tolerance for a pass: 1e-55)
+| weight | indices checked / total | max |zeta(k) - Hoffman combination| | worst index | time (s) |
+|---|---|---|---|---|
+| 2 | 1 / 1 | 0.0 | None | 0.0 |
+| 3 | 2 / 2 | 0.0 | None | 0.0 |
+| 4 | 4 / 4 | 3.6223e-71 | (1, 1, 2) | 0.0 |
+| 5 | 8 / 8 | 9.0557e-71 | (5,) | 0.1 |
+| 6 | 16 / 16 | 1.3584e-70 | (3, 1, 2) | 0.2 |
+| 7 | 32 / 32 | 5.4334e-71 | (4, 1, 2) | 0.3 |
+| 8 | 64 / 64 | 1.2678e-70 | (1, 1, 1, 1, 1, 1, 2) | 0.7 |
+| 9 | 128 / 128 | 7.2445e-71 | (1, 1, 1, 1, 1, 1, 1, 2) | 1.5 |
+| 10 | 256 / 256 | 1.1772e-70 | (2, 1, 1, 1, 1, 1, 1, 2) | 3.1 |
+overall max discrepancy: 1.3584e-70  -> PASS
+reducer=eds  dps=60  (tolerance for a pass: 1e-55)
+| weight | indices checked / total | max |zeta(k) - Hoffman combination| | worst index | time (s) |
+|---|---|---|---|---|
+| 11 | 512 / 512 | 9.9612e-71 | (3, 1, 1, 1, 1, 1, 1, 2) | 11.7 |
+overall max discrepancy: 9.9612e-71  -> PASS
+reducer=eds  dps=60  (tolerance for a pass: 1e-55)
+| weight | indices checked / total | max |zeta(k) - Hoffman combination| | worst index | time (s) |
+|---|---|---|---|---|
+| 12 | 1024 / 1024 | 1.2678e-70 | (3, 1, 1, 1, 1, 1, 1, 1, 2) | 40.0 |
+overall max discrepancy: 1.2678e-70  -> PASS

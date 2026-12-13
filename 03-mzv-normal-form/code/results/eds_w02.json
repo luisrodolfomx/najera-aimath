@@ -1,0 +1,35 @@
+{
+"weight": 2,
+"reducer": "regularized double shuffle + duality (CONDITIONAL on completeness in this weight)",
+"diagnostics": {
+"weight": 2,
+"n_admissible": 1,
+"n_hoffman": 1,
+"n_non_hoffman": 0,
+"n_relations_generated": 0,
+"rank_mod_p": 0,
+"expected_rank": 0,
+"time_generate": 1.4543533325195312e-05,
+"time_select": 0.20073270797729492,
+"status": "ok",
+"rank_Q_exact": 0,
+"relations_not_in_span": 0,
+"solver": "exact Fraction Gauss-Jordan",
+"time_solve": 3.5762786865234375e-06,
+"time_check": 4.76837158203125e-07,
+"time_total": 0.20079350471496582,
+"max_denominator": 1,
+"max_numerator": 1
+},
+"hoffman": [
+[
+2
+]
+],
+"coords": {
+"2": [
+"1"
+]
+},
+"relations": []
+}

@@ -1,0 +1,198 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 260,
+  "text": "(exp((log(-1) / 2)) - I)"
+ },
+ "dag": [
+  {
+   "id": 0,
+   "kind": "alg",
+   "value": "I",
+   "text": "I"
+  },
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 45,
+   "kind": "alg",
+   "value": "Integer(2)",
+   "text": "2"
+  },
+  {
+   "id": 258,
+   "kind": "div",
+   "args": [
+    2,
+    45
+   ]
+  },
+  {
+   "id": 259,
+   "kind": "exp",
+   "args": [
+    258
+   ]
+  },
+  {
+   "id": 260,
+   "kind": "sub",
+   "args": [
+    259,
+    0
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 2,
+   "role": "log_argument",
+   "child": 1,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 1,
+     "text": "-1"
+    },
+    "dag": [
+     {
+      "id": 1,
+      "kind": "alg",
+      "value": "Integer(-1)",
+      "text": "-1"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "-1.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 258,
+   "role": "divisor",
+   "child": 45,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 45,
+     "text": "2"
+    },
+    "dag": [
+     {
+      "id": 45,
+      "kind": "alg",
+      "value": "Integer(2)",
+      "text": "2"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "2.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    1,
+    -2
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    259
+   ],
+   "eliminated": 259,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "g2/2"
+   ],
+   "elimination": {
+    "mode": "exp_root_algebraic",
+    "root_index": 2,
+    "radicand": "Integer(-1)",
+    "value": "I",
+    "chosen_candidate": 0,
+    "node_ball": {
+     "re": "8.478427660368899643958701469386826e-32",
+     "im": "1.0",
+     "radius": "7.9996077e-29",
+     "digits": 30
+    }
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g2": 2,
+   "g259": 259
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0048,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

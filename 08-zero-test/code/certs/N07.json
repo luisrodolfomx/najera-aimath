@@ -1,0 +1,297 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "NONZERO",
+ "expression": {
+  "root": 205,
+  "text": "((((((((((0 + sqrt(1000001)) + 5*sqrt(40001)) + sqrt(1000031)) + 2*sqrt(250021)) + sqrt(1000087)) + 3*sqrt(111126)) + sqrt(1000158)) + sqrt(1000182)) + sqrt(1000198)) - (((((((((0 + sqrt(1000002)) + sqrt(1000018)) + sqrt(1000042)) + sqrt(1000066)) + sqrt(1000113)) + 6*sqrt(27781)) + sqrt(1000169)) + 5*sqrt(40007)) + sqrt(1000199)))"
+ },
+ "dag": [
+  {
+   "id": 168,
+   "kind": "alg",
+   "value": "Integer(0)",
+   "text": "0"
+  },
+  {
+   "id": 169,
+   "kind": "alg",
+   "value": "Pow(Integer(1000001), Rational(1, 2))",
+   "text": "sqrt(1000001)"
+  },
+  {
+   "id": 170,
+   "kind": "add",
+   "args": [
+    168,
+    169
+   ]
+  },
+  {
+   "id": 171,
+   "kind": "alg",
+   "value": "Mul(Integer(5), Pow(Integer(40001), Rational(1, 2)))",
+   "text": "5*sqrt(40001)"
+  },
+  {
+   "id": 172,
+   "kind": "add",
+   "args": [
+    170,
+    171
+   ]
+  },
+  {
+   "id": 173,
+   "kind": "alg",
+   "value": "Pow(Integer(1000031), Rational(1, 2))",
+   "text": "sqrt(1000031)"
+  },
+  {
+   "id": 174,
+   "kind": "add",
+   "args": [
+    172,
+    173
+   ]
+  },
+  {
+   "id": 175,
+   "kind": "alg",
+   "value": "Mul(Integer(2), Pow(Integer(250021), Rational(1, 2)))",
+   "text": "2*sqrt(250021)"
+  },
+  {
+   "id": 176,
+   "kind": "add",
+   "args": [
+    174,
+    175
+   ]
+  },
+  {
+   "id": 177,
+   "kind": "alg",
+   "value": "Pow(Integer(1000087), Rational(1, 2))",
+   "text": "sqrt(1000087)"
+  },
+  {
+   "id": 178,
+   "kind": "add",
+   "args": [
+    176,
+    177
+   ]
+  },
+  {
+   "id": 179,
+   "kind": "alg",
+   "value": "Mul(Integer(3), Pow(Integer(111126), Rational(1, 2)))",
+   "text": "3*sqrt(111126)"
+  },
+  {
+   "id": 180,
+   "kind": "add",
+   "args": [
+    178,
+    179
+   ]
+  },
+  {
+   "id": 181,
+   "kind": "alg",
+   "value": "Pow(Integer(1000158), Rational(1, 2))",
+   "text": "sqrt(1000158)"
+  },
+  {
+   "id": 182,
+   "kind": "add",
+   "args": [
+    180,
+    181
+   ]
+  },
+  {
+   "id": 183,
+   "kind": "alg",
+   "value": "Pow(Integer(1000182), Rational(1, 2))",
+   "text": "sqrt(1000182)"
+  },
+  {
+   "id": 184,
+   "kind": "add",
+   "args": [
+    182,
+    183
+   ]
+  },
+  {
+   "id": 185,
+   "kind": "alg",
+   "value": "Pow(Integer(1000198), Rational(1, 2))",
+   "text": "sqrt(1000198)"
+  },
+  {
+   "id": 186,
+   "kind": "add",
+   "args": [
+    184,
+    185
+   ]
+  },
+  {
+   "id": 187,
+   "kind": "alg",
+   "value": "Pow(Integer(1000002), Rational(1, 2))",
+   "text": "sqrt(1000002)"
+  },
+  {
+   "id": 188,
+   "kind": "add",
+   "args": [
+    168,
+    187
+   ]
+  },
+  {
+   "id": 189,
+   "kind": "alg",
+   "value": "Pow(Integer(1000018), Rational(1, 2))",
+   "text": "sqrt(1000018)"
+  },
+  {
+   "id": 190,
+   "kind": "add",
+   "args": [
+    188,
+    189
+   ]
+  },
+  {
+   "id": 191,
+   "kind": "alg",
+   "value": "Pow(Integer(1000042), Rational(1, 2))",
+   "text": "sqrt(1000042)"
+  },
+  {
+   "id": 192,
+   "kind": "add",
+   "args": [
+    190,
+    191
+   ]
+  },
+  {
+   "id": 193,
+   "kind": "alg",
+   "value": "Pow(Integer(1000066), Rational(1, 2))",
+   "text": "sqrt(1000066)"
+  },
+  {
+   "id": 194,
+   "kind": "add",
+   "args": [
+    192,
+    193
+   ]
+  },
+  {
+   "id": 195,
+   "kind": "alg",
+   "value": "Pow(Integer(1000113), Rational(1, 2))",
+   "text": "sqrt(1000113)"
+  },
+  {
+   "id": 196,
+   "kind": "add",
+   "args": [
+    194,
+    195
+   ]
+  },
+  {
+   "id": 197,
+   "kind": "alg",
+   "value": "Mul(Integer(6), Pow(Integer(27781), Rational(1, 2)))",
+   "text": "6*sqrt(27781)"
+  },
+  {
+   "id": 198,
+   "kind": "add",
+   "args": [
+    196,
+    197
+   ]
+  },
+  {
+   "id": 199,
+   "kind": "alg",
+   "value": "Pow(Integer(1000169), Rational(1, 2))",
+   "text": "sqrt(1000169)"
+  },
+  {
+   "id": 200,
+   "kind": "add",
+   "args": [
+    198,
+    199
+   ]
+  },
+  {
+   "id": 201,
+   "kind": "alg",
+   "value": "Mul(Integer(5), Pow(Integer(40007), Rational(1, 2)))",
+   "text": "5*sqrt(40007)"
+  },
+  {
+   "id": 202,
+   "kind": "add",
+   "args": [
+    200,
+    201
+   ]
+  },
+  {
+   "id": 203,
+   "kind": "alg",
+   "value": "Pow(Integer(1000199), Rational(1, 2))",
+   "text": "sqrt(1000199)"
+  },
+  {
+   "id": 204,
+   "kind": "add",
+   "args": [
+    202,
+    203
+   ]
+  },
+  {
+   "id": 205,
+   "kind": "sub",
+   "args": [
+    186,
+    204
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [],
+ "conclusion": {
+  "type": "ball",
+  "digits": 60,
+  "ball": {
+   "re": "-3.3134865714985754023521971449465886267502569842195406820248776056e-37",
+   "im": "0.0",
+   "radius": "3.7557752e-55",
+   "digits": 60
+  }
+ },
+ "precision_digits": 60,
+ "seconds": 0.0316,
+ "hypotheses": {
+  "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

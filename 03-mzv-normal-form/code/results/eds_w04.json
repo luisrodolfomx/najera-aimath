@@ -1,0 +1,69 @@
+{
+"weight": 4,
+"reducer": "regularized double shuffle + duality (CONDITIONAL on completeness in this weight)",
+"diagnostics": {
+"weight": 4,
+"n_admissible": 4,
+"n_hoffman": 1,
+"n_non_hoffman": 3,
+"n_relations_generated": 5,
+"rank_mod_p": 3,
+"expected_rank": 3,
+"time_generate": 0.00016880035400390625,
+"time_select": 0.0001442432403564453,
+"status": "ok",
+"rank_Q_exact": 3,
+"relations_not_in_span": 0,
+"solver": "exact Fraction Gauss-Jordan",
+"time_solve": 8.368492126464844e-05,
+"time_check": 4.38690185546875e-05,
+"time_total": 0.00048732757568359375,
+"max_denominator": 3,
+"max_numerator": 4
+},
+"hoffman": [
+[
+2,
+2
+]
+],
+"coords": {
+"2,2": [
+"1"
+],
+"1,1,2": [
+"4/3"
+],
+"1,3": [
+"1/3"
+],
+"4": [
+"4/3"
+]
+},
+"relations": [
+{
+"name": "FDS stuffle((2,),(2,)) - shuffle",
+"poly": {
+"1000": 1,
+"1100": -4
+}
+},
+{
+"name": "EDS reg_sh(w1=(1,) sh/* w0=(1, 2))",
+"poly": {
+"1110": 1,
+"1100": -1,
+"1010": -1
+}
+},
+{
+"name": "EDS reg_sh(w1=(1,) sh/* w0=(3,))",
+"poly": {
+"1100": 1,
+"1010": 1,
+"1000": -1
+}
+}
+]
+}

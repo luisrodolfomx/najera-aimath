@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ltablex}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\keepXColumns
+\setlength{\parskip}{4pt}
+\graphicspath{{../../figures/}{../figures/}{figures/}}
+\title{A certified zero test for exp-log constants after Schanuel: exportable certificates and a written termination theorem}
+\author{Luis Rodolfo Nájera Ramírez\\[4pt] \small M.Sc. in Computer Science and Telecommunications; B.Eng. in Computer Systems (ESCOM, Instituto Politécnico Nacional). Doctoral candidate, Doctorado en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México, Mexico City. Corresponding author: www.luisrodolfo@gmail.com. ORCID: 0009-0008-7239-9969}
+\date{December 2026}
+\begin{document}
+\maketitle
+\onehalfspacing
+\begin{abstract}
+We describe a zero test for constants built from algebraic numbers, the four field operations, exp and the principal logarithm, in Richardson's scheme: a certified interval evaluation proves "nonzero", an exact identity over the algebraic numbers proves "zero", and verified integer relations among the arguments of the exponentials reduce the tower of transcendental generators. Three things are new. Every decision is exported as a machine-checkable certificate (format RN-cert/0.1) that an independent checker re-verifies with exact and interval arithmetic. A termination theorem is stated and proved in full: under Schanuel's conjecture over C the procedure terminates on every exp-log constant; we say which steps use the conjecture and mark three places where the implementation falls short of the proved procedure as [gap]. Algebraic numbers may be given implicitly as a root of an integer polynomial in an isolating interval or rectangle. On 87 cases the procedure decides 84 with verified certificates and gives no wrong answer; sympy's \texttt{nsimplify} and a 30-digit numerical check give 8 and 13 wrong answers. Writing the verifier exposed a soundness defect in the prototype's branch-cut handling, now repaired. We compare with the \texttt{tca} module merged into FLINT on 13 December 2026, which has the larger implementation and test suite and states its completeness theorem as a sketch.
+
+\end{abstract}
+\noindent \textbf{Keywords:} zero recognition; exp-log constants; Schanuel's conjecture; certificates; interval arithmetic; computer algebra.
+\section{Introduction}
+The constant problem asks whether a closed-form expression denotes zero. With field operations and radicals it is decidable through separation bounds (Burnikel et al. 2009; Yap 2006). Once exp and log enter, every known procedure is conditional. Richardson (1992, 1995, 1997, 2007) gave a semi-algorithm whose answers are always correct and whose termination on every input follows from Schanuel's conjecture; Richardson and Fitch (1994) treated the identity problem for elementary functions [to verify]. Chow (1999) and the survey of Karimov, Nieuwveld, Ouaknine, Vahanwala and Worrell (2025) explain the argument. Van der Hoeven (2001) studied complexity under witness conjectures independent of Schanuel.
+
+Schanuel's conjecture (S): if z\_1, ..., z\_n are complex numbers linearly independent over Q, then Q(z\_1, ..., z\_n, e\textasciicircum{}\{z\_1\}, ..., e\textasciicircum{}\{z\_n\}) has transcendence degree at least n over Q (Lang 1966; Ax 1971 proved the power-series analogue). For a zero test it gives completeness. If the arguments of the exponentials have no Q-linear relation, their values are algebraically independent, so a zero value forces the symbolic model to vanish identically, which exact arithmetic detects. If there is a relation, its minimal instance has an exact certificate, so the tower can be reduced. These are the two "invocations" of Richardson 2007.
+
+Two events of December 2026 change the status of this conditional result. On 12 December the repository \texttt{openai/math} published a preprint "Schanuel's conjecture" (dated 9 December) whose Theorem 1.1 is exactly (S) in the form trdeg\_Q Q(z, e\textasciicircum{}z) >= rk\_Q z, together with a Lean development whose declaration \texttt{OAI.NumberTheory.Transcendence.schanuel} passed export-level checks in an independent replay (Sutherland 2026). The repository's catalogue records the review status of the result as \texttt{review: unchecked}; no human review has been published; whether the formal statement matches the paper statement is, in the words of the replay page, "a separate question". On 13 December the FLINT project merged the module \texttt{tca} ("tower arithmetic") by Fredrik Johansson (FLINT 3.7.0-dev, pull request 3010). Its documentation implements Richardson's approach, states that the zero test is complete for exp-log numbers because "Schanuel's conjecture has been proved", cites the OpenAI preprint, and reports a benchmark of 871 problems that \texttt{tca} decides completely. Its completeness statement is "Theorem 5 (Completeness)" with the hypothesis "assume that no precision or size limit is reached" and a proof labelled "(Sketch.)". The page carries a banner stating that "Parts of this text have been generated by an LLM".
+
+\texttt{tca} has a fast C implementation and a large test suite. As far as its public documentation shows, it does not provide a written termination theorem with explicit hypotheses, certificates that a third party can check outside the library, an input format for implicitly given algebraic numbers, or a benchmark that counts wrong answers of common heuristics. This note supplies those four items on top of an existing Python prototype (memo B of the plan). We call the procedure and the certificate format the Richardson-Nájera procedure; the name refers to Sections 2 and 4 and to nothing else.
+
+Contributions: the procedure as a state machine with a decision rule (Section 2); a termination theorem under (S) with a complete proof and a ledger of conditional parts (Section 3); the certificate format and an independent verifier (Section 4); implicitly given algebraic numbers and a cross benchmark with 87 cases (Section 5); two defects of the prototype found while writing the exporter and the verifier, one of them a soundness defect, both repaired (Sections 2.8 and 5).
+
+\section{The procedure}
+\subsection{Expressions}
+An exp-log expression E is a directed acyclic graph. Leaves are exact algebraic numbers: rationals, radicals, the imaginary unit, or a root of an integer polynomial isolated by an interval or rectangle (Section 5). Internal nodes are +, -, \emph{, /, exp and the principal log, with imaginary part in (-pi, pi]. Rational powers of transcendental arguments are read as exp(q log x), as in Richardson 2007. The constant i}pi is the node log(-1), present in every instance as the first generator. E is well-formed when every divisor and log argument is nonzero; the procedure decides this recursively and answers UNDEFINED otherwise.
+
+\subsection{Generators and the tower}
+Let n\_0 = log(-1), n\_1, ..., n\_k be the exp and log nodes of E, ordered so that the argument of each involves only earlier nodes and leaves. For node j write alpha\_j for the argument of an exp node or the value of a log node, beta\_j = exp(alpha\_j), and gamma\_j for the output (beta\_j for exp, alpha\_j for log). The input of node j, the other member of the pair, lies in the field generated by the earlier outputs and the algebraic numbers. The tower is K\_0 = Qbar, K\_j = K\_\{j-1\}(gamma\_j); the value of E lies in K\_k.
+
+\subsection{Symbolic model}
+The model eta assigns to each node a rational function with algebraic coefficients in symbols g\_0, ..., g\_k: eta(leaf) is its value, eta commutes with the field operations, and eta(n\_j) = g\_j. For every j, eta(alpha\_j) and eta(beta\_j) lie in Qbar(g\_0, ..., g\_j) and one of them is g\_j. Evaluating eta(E) at gamma gives the value of E.
+
+\subsection{State}
+A state consists of a set of live generators, a substitution sigma replacing each eliminated g\_j by an element of the field of the generators preceding it, and a list of constraints (g\_c, f\_c), where f\_c is a polynomial in g\_c over the field of the preceding generators with f\_c(gamma) = 0 and a leading coefficient that does not vanish at gamma. Live generators are ordered so that the resolved argument of each involves only preceding generators (the implementation sorts by dependency depth). Invariant: evaluating any sigma-resolved model expression at gamma gives the true value, and every constraint holds at gamma.
+
+\subsection{Decision rule}
+At working precision p one round does the following, in order.
+
+(R0) Exactification: a live exp node whose resolved argument is the algebraic number 0 becomes 1; a live log node whose argument is 1, is -1, or is an exact negative real a becomes 0, g\_0, or log(-a) + g\_0 with log(-a) a new node.
+
+(R1) Evaluate E with certified complex balls; if the ball excludes 0, answer NONZERO.
+
+(R2) Reduce the numerator of eta\_sigma(E) modulo the constraints (pseudo-remainder, last constraint first); if the result vanishes identically over Qbar, answer ZERO.
+
+(R3) Search for an integer relation among the alphas of the live generators, prefix by prefix in the live order; every candidate must be certified (Section 2.6); a certified relation eliminates the last generator of its prefix (Section 2.7); repeat the round at the same precision.
+
+(R4) If a log argument's ball meets the branch cut, try to resolve it (Section 2.8); on progress, repeat the round.
+
+(R5) Double p.
+
+\subsection{Relation certificates}
+Let the prefix be n\_\{j\_0\}, ..., n\_\{j\_t\} with candidate integers c\_0, ..., c\_t and c\_t different from 0. Two certificates are accepted.
+
+Type 1. sum\_s c\_s eta(alpha\_\{j\_s\}) reduces to 0 modulo the constraints: the relation holds exactly.
+
+Type 2. prod\_s eta(beta\_\{j\_s\})\textasciicircum{}\{c\_s\} reduces to +1 or -1 modulo the constraints, and the ball of S = sum\_s c\_s alpha\_\{j\_s\} has radius below pi/2. Then exp(S) is +1 or -1, so S lies in i\emph{pi}Z with the parity fixed by the sign, and the ball contains exactly one such point m\emph{i}pi; the exact relation is the candidate with c\_0 replaced by c\_0 - m. Nothing is accepted on numerical evidence alone: PSLQ proposes, the exact check decides.
+
+\subsection{Eliminations}
+Let n\_j be the last node of a certified relation with coefficient c\_j.
+
+(E1) n\_j a log node: alpha\_j = -(1/c\_j) sum\_\{s != j\} c\_s alpha\_\{j\_s\}; the generator is substituted by this element.
+
+(E2) n\_j an exp node with |c\_j| = 1: beta\_j = prod\_\{s != j\} beta\_\{j\_s\}\textasciicircum{}\{-c\_s\} or its inverse; substitution.
+
+(E3) n\_j an exp node with |c\_j| = n >= 2 and radicand R = prod\_\{s != j\} beta\_\{j\_s\}\textasciicircum{}\{-c\_s\} (or its inverse) an algebraic number: beta\_j is the unique root of x\textasciicircum{}n = R whose ball meets the ball of the node; substitution by an exact algebraic number.
+
+(E4) n\_j an exp node with |c\_j| = n >= 2 and R involving generators: the generator becomes constrained by f\_j, the irreducible factor of the numerator of g\_j\textasciicircum{}n - R that vanishes at gamma\_j. The proved procedure takes f\_j to be the minimal polynomial of gamma\_j over the field L\_\{j-1\} of the preceding live and constrained generators; the implementation factors over Q and over the number field of the radicals occurring in E (Section 3.4, [gap]).
+
+\subsection{Branch cuts and conjugation}
+When the ball of a log argument a meets the closed negative real axis at every precision, a is a negative real or a non-real number close to the axis. A recursive call on Im(a) = (a - conj(a))/(2i) decides which. If it returns ZERO and the ball shows Re(a) < 0, then log(a) = log(-a) + i*pi exactly; the node is substituted and the new node log(-a) has a positive real argument. If it returns NONZERO, more precision separates the ball from the cut.
+
+conj(a) is built syntactically: conjugate leaves, conj(exp x) = exp(conj x), and conj(log x) = log(conj x) when x is off the cut. For an argument on the cut the last rule is false: conj(log|x| + i\emph{pi) = log(x) - 2}i\emph{pi. The prototype applied the rule to every log node, including log(-1), so conj(pi) evaluated to -pi; for log(a) - log(-a) + i}pi with a = -3 - (log(-3) - log 3)/10\textasciicircum{}50, exact value 0 since a lies in the lower half-plane, it answered NONZERO. The new code records which log nodes lie on the cut (log(-1), nodes rewritten by (R0) or here) and conjugates them as log(x) - 2\emph{i}pi; the recursive call is made only when every other log node inside a has a ball off the cut. The verifier checks exactly these conditions.
+
+\subsection{What depends on what}
+\begin{table}[htbp]\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Step & Fact used & Status \\
+\midrule
+(R1) NONZERO & a certified ball excludes 0 & unconditional; the verifier re-evaluates with interval arithmetic \\
+(R2) ZERO & an identity over Qbar, modulo constraints that hold at gamma & unconditional \\
+type 1 and type 2 certificates & exact identities plus one pinned multiple of i*pi & unconditional \\
+(E1) to (E4) & exact consequences of a certified relation & unconditional \\
+branch cut rewriting & Im(a) = 0 certified, Re(a) < 0 by interval & unconditional \\
+termination when no relation exists & Lemma 2 (independence) & Schanuel over C \\
+termination when a relation exists & Lemma 4 (certificate for the first dependent prefix), through Lemma 2 & Schanuel over C \\
+termination of the relation search & Lemma 5 (enumeration) & unconditional given Lemma 4 \\
+convergence of balls & Lemma 6 & unconditional \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Real Schanuel would suffice for expressions in which every alpha, including those produced by eliminations, is real and no log of a negative number occurs; i*pi is then never needed as a generator. We do not pursue this.
+
+\section{Termination theorem}
+Throughout, (S) denotes Schanuel's conjecture over C. "The procedure" means the one of Section 2 with the following three choices, which the implementation only approximates (Section 3.4): the relation search enumerates, after PSLQ, every primitive integer vector of sup-norm at most B(p) for each prefix, with B(p) unbounded as p grows; in (E4) the constraint is the minimal polynomial of gamma\_j over L\_\{j-1\}; precision is unbounded.
+
+\subsection{Soundness}
+\textbf{Lemma 1 (unconditional).} Every answer ZERO, NONZERO or UNDEFINED is correct.
+
+\emph{Proof.} The invariant holds initially. (R0) substitutes exact identities. A type 1 certificate is an exact identity among values: the constraints hold at gamma, and a pseudo-remainder differs from the numerator by a multiple of the constraint and a power of a leading coefficient that does not vanish at gamma. A type 2 certificate gives exp(S) = +1 or -1, so S lies in i\emph{pi}Z with the stated parity, and a ball of radius below pi/2 contains one such point; the pinned relation is exact. (E1) and (E2) are algebraic consequences of the relation. In (E3) the n candidates are the n distinct roots of x\textasciicircum{}n = R; a candidate whose ball is disjoint from the node's ball is not the value, so a unique remaining candidate is the value. In (E4) the numerator of g\textasciicircum{}n - R vanishes at gamma and its irreducible factors are pairwise coprime, so exactly one vanishes at gamma, and balls select that one. Branch-cut rewriting uses log(a) = log(-a) + i*pi for negative real a, established by a certified ZERO for Im(a) and a certified sign of Re(a). With the invariant, (R2) gives a true identity and (R1) a true inequality; UNDEFINED follows from a certified ZERO for a divisor or log argument. Recursive calls are sound by induction on the measure of Section 3.3. QED
+
+\subsection{Two uses of Schanuel}
+For a state, let the live generators in the live order be j\_0 = 0 < j\_1 < ... < j\_m, write alpha\_live for (alpha\_\{j\_0\}, ..., alpha\_\{j\_m\}) and gamma\_live for the corresponding outputs.
+
+\textbf{Lemma 2 (independence; uses (S)).} If alpha\_live is Q-linearly independent, then gamma\_live is algebraically independent over Qbar, and every constrained gamma\_c is algebraic over the field generated over Qbar by the live and constrained outputs preceding c.
+
+\emph{Proof.} By induction along the live order, every alpha\_j and beta\_j of a live generator and every eliminated output lies in F := Qbar(gamma\_live, gamma\_constrained): inputs are rational functions of preceding outputs and algebraic numbers, and eliminated outputs are rational functions of preceding live and constrained outputs by (E1) to (E3) and (R0). Each constrained gamma\_c is algebraic over the field below it, since f\_c(gamma) = 0 with a nonvanishing leading coefficient. Hence trdeg\_Qbar F = trdeg\_Qbar Qbar(gamma\_live) <= m + 1. On the other hand Q(alpha\_live, exp(alpha\_live)) is a subfield of F and (S) gives it transcendence degree at least m + 1 over Q; as Qbar is algebraic over Q, trdeg\_Q F = trdeg\_Qbar F. So trdeg\_Qbar Qbar(gamma\_live) = m + 1, which is the algebraic independence of the m + 1 numbers gamma\_live. QED
+
+\textbf{Lemma 3 (completeness of the symbolic test).} Suppose alpha\_live is Q-linearly independent and every constraint f\_c is the minimal polynomial of gamma\_c over the field L\_c generated over Qbar by the live and constrained outputs preceding c. Let N be a polynomial in the live and constrained symbols with algebraic coefficients and let N' be its pseudo-remainder modulo the constraints, taken from the last constraint backwards. Then N'(gamma) = 0 if and only if N' is the zero polynomial, and N(gamma) = 0 if and only if N'(gamma) = 0.
+
+\emph{Proof.} The second equivalence holds because each pseudo-remainder step multiplies by a power of a leading coefficient nonvanishing at gamma and subtracts a multiple of a constraint vanishing at gamma. For the first, reduction against f\_c lowers the degree in g\_c below deg f\_c, and reduction against an earlier constraint, which involves only earlier symbols, does not raise the degree in a later one. Suppose N'(gamma) = 0 and write N' as a polynomial in the last constrained symbol g\_c. Its degree is below [L\_c(gamma\_c) : L\_c] = deg f\_c and the powers 1, gamma\_c, ..., gamma\_c\textasciicircum{}\{deg f\_c - 1\} are linearly independent over L\_c, so every coefficient vanishes at gamma. Repeat downwards. What remains is a polynomial over Qbar in the live symbols vanishing at gamma\_live, which is algebraically independent by Lemma 2; it is zero. The converse is trivial. QED
+
+\textbf{Lemma 4 (certificate for the first dependent prefix; uses (S)).} Suppose alpha\_live is Q-linearly dependent and let t be the least index such that alpha\_\{j\_0\}, ..., alpha\_\{j\_t\} are dependent. Assume the constraints preceding j\_t are minimal polynomials as in Lemma 3. Then there is a primitive integer vector c with c\_t != 0 and sum\_\{s<=t\} c\_s alpha\_\{j\_s\} = 0, and it has a certificate: type 1 if n\_\{j\_t\} is an exp node, type 2 with product +1 and m = 0 if n\_\{j\_t\} is a log node.
+
+\emph{Proof.} Existence and c\_t != 0 follow from minimality of t: the relation space of the dependent prefix is one-dimensional because the shorter prefix is independent. Let P be the field generated over Qbar by gamma\_\{j\_0\}, ..., gamma\_\{j\_\{t-1\}\} and the constrained outputs preceding j\_t. By Lemma 2 for the independent prefix, Lemma 3 holds for the model of P: a model element with value 0 reduces to the zero polynomial. If n\_\{j\_t\} is an exp node, alpha\_\{j\_t\} is its input, so every eta(alpha\_\{j\_s\}) with s <= t lies in the model of P and sum\_s c\_s eta(alpha\_\{j\_s\}) has value 0; it reduces to 0, a type 1 certificate. If n\_\{j\_t\} is a log node, its beta is its input, and for s < t each beta\_\{j\_s\} is the live symbol g\_\{j\_s\} (exp node) or an input (log node); so prod\_s eta(beta\_\{j\_s\})\textasciicircum{}\{c\_s\} lies in the model of P with value exp(0) = 1 and reduces to 1. The ball of S = sum c\_s alpha\_\{j\_s\} contains the true value 0 and has radius below pi/2 above a fixed precision, so m = 0 and the parity check passes. QED
+
+\subsection{Finding relations, convergence, and the theorem}
+\textbf{Lemma 5 (the relation is found).} In the situation of Lemma 4, the relation search of (R3) certifies some relation at every sufficiently high precision.
+
+\emph{Proof.} The search enumerates, for the prefix of length t + 1, every primitive integer vector with sup-norm at most B(p). Let c be the vector of Lemma 4. Once B(p) >= max |c\_s|, c is enumerated. The ball filter discards a vector only when the ball of its sum excludes 0; the ball of sum c\_s alpha\_\{j\_s\} contains the true value 0 and is never discarded. By Lemma 4 the certificate check succeeds, and (E1) to (E4) apply because c\_t != 0. A shorter prefix or a PSLQ candidate may be certified earlier; any certified relation is an exact relation by Lemma 1 and also produces an elimination. QED
+
+Note on PSLQ. Ferguson, Bailey and Arno (1999) bound the number of iterations of PSLQ in exact arithmetic when a relation of bounded norm exists. We found no theorem that guarantees detection at a stated finite precision, and we do not use one; PSLQ is an accelerator and enumeration carries the proof. The memo of the prototype treated the usual rule of thumb (about n log10 M digits) as if it were such a theorem; this is a correction.
+
+\textbf{Lemma 6 (balls converge).} Let F be a well-formed expression in a state where every log node's resolved argument is either off the closed negative real axis or an exact negative algebraic number handled by (R0). Then the radius of the ball of F tends to 0 and its centre tends to the value of F as p tends to infinity.
+
+\emph{Proof.} Induction on the DAG. Rational leaves have radius 0 or O(2\textasciicircum{}\{-p\}); algebraic leaves have radius O(2\textasciicircum{}\{-p\}) (radicals through Lipschitz bounds, implicit roots through certified rational approximations to tolerance 2\textasciicircum{}\{-p\}). Sums and products have radii bounded by continuous functions of the argument radii vanishing at 0. A quotient has a nonzero denominator value, so for small radii the division is defined and its radius tends to 0. For exp the radius is |e\textasciicircum{}c|(e\textasciicircum{}r - 1) + O(2\textasciicircum{}\{-p\})|e\textasciicircum{}c|; for log, once the argument ball is off the cut, it is -log(1 - r/|c|) + O(2\textasciicircum{}\{-p\}). Substituted generators are evaluated through their substitution, an expression of the same kind. QED
+
+\textbf{Lemma 7 (finitely many state changes).} Along any run, the number of eliminations (R0), (R3) and branch-cut rewritings (R4) is finite.
+
+\emph{Proof.} Each (R3) elimination removes one live generator and adds none. Each (R4) rewriting removes one live log node and adds one node log(-a) with a positive real argument, which never meets the cut and is never rewritten. (R0) removes a live node and adds at most one node log(a) with a positive algebraic argument different from 1, which (R0) never touches again. So (R4) and (R0) steps are at most the number of log nodes of E, and (R3) steps at most the initial number of generators plus the number of added nodes. QED
+
+\textbf{Theorem (termination under Schanuel).} Assume (S). For every exp-log expression E over Qbar, the procedure terminates and answers ZERO, NONZERO or UNDEFINED, and the answer is correct.
+
+\emph{Proof.} Correctness is Lemma 1. For termination we induct on the pair (d(E), size(E)) in lexicographic order, where d(E) is the largest number of log nodes on a path from the root to a leaf and size(E) is the number of nodes.
+
+Recursive calls. Well-formedness calls are on proper sub-DAGs: smaller size, depth not larger. A branch-cut call is on Im(a) = (a - conj(a))/(2i) with a the argument of a log node of E. Every path in a has at most d(E) - 1 log nodes; conj(a) has the same depths except where an on-cut log node x becomes x - 2 log(-1), which puts one log node at the depth of x, so at most d(E) - 1 on that path. Hence d(Im(a)) <= d(E) - 1, and by induction every recursive call terminates with a correct answer. Im(a) is well-formed because a is and conjugation preserves nonvanishing of divisors and log arguments.
+
+Main loop. If some divisor or log argument is ZERO the answer is UNDEFINED. Otherwise, by Lemma 7 the state changes finitely often; let the final state be reached at precision p\_0. In it alpha\_live is Q-linearly independent, since otherwise Lemma 4 and Lemma 5 would certify a relation above p\_0, a state change. In it no log argument lies on the open negative axis unrewritten: such an argument a has, by Lemma 6 applied to a (innermost nodes first), a ball with Re(a) + r < 0 at some precision, the call on Im(a) returns ZERO by induction and Lemma 1, and (R4) rewrites the node, a state change. Hence Lemma 6 applies to E in the final state. If E has value 0, Lemma 2 and Lemma 3 (the constraints being minimal polynomials by the choice of (E4)) show that eta\_sigma(E) reduces to the zero polynomial, so (R2) answers ZERO in the first round of the final state. If not, Lemma 6 gives a precision at which the ball of E excludes 0 and (R1) answers NONZERO. QED
+
+Where (S) enters: only through Lemma 2, applied to the final state (first use) and, inside Lemma 4, to every independent prefix (second use). Both are instances of (S) for finite tuples that include i*pi, so the complex form is needed in general.
+
+\subsection{Gaps between the proved procedure and the implementation}
+[gap 1] Constraints. (E4) in the implementation factors the numerator of g\textasciicircum{}n - R over Q and, when that is irreducible, over the number field generated by the radicals present in E, then selects a factor by balls. The proof needs the minimal polynomial over L\_\{j-1\}, which may require an algebraic number absent from E. Example: with g\_1 = exp((log 2 + 2e)/2) = sqrt(2) e\textasciicircum{}e and g\_2 = exp((log 2 + 2e\textasciicircum{}2)/2) = sqrt(2) e\textasciicircum{}\{e\textasciicircum{}2\}, the expression g\_1 e\textasciicircum{}\{e\textasciicircum{}2\} - g\_2 e\textasciicircum{}e has value 0; the implementation records the constraints g\_1\textasciicircum{}2 = 2 g\_e\textasciicircum{}2 and g\_2\textasciicircum{}2 = 2 g\_\{e\textasciicircum{}2\}\textasciicircum{}2, which are irreducible over Q, and the model g\_1 g\_\{e\textasciicircum{}2\} - g\_2 g\_e does not reduce to 0. It answers UNDECIDED (0.3 s, 120-digit budget). When sqrt(2) occurs in E the extension factoring closes the case. Factoring over finitely generated fields of characteristic zero is computable (Fröhlich and Shepherdson 1956) [to verify the exact statement], so the proved procedure is effective; implementing it with sympy's tools is future work. Soundness is unaffected: a non-minimal constraint can only cause UNDECIDED.
+
+[gap 2] Enumeration. The implementation's exhaustive search (option \texttt{exhaustive=True}, off by default) uses B(p) = p/30 and stops when (2B + 1)\textasciicircum{}k exceeds 20,000 candidates for a prefix of length k. The proof needs an unbounded search. In every case of Sections 5 and 6 PSLQ found the relation first; the fallback was exercised only in a test that disables PSLQ.
+
+[gap 3] Degree guard. The symbolic test skips the exact check when a crude bound on the degree of the number field exceeds 4096 and returns "unknown"; a zero whose certificate needs such a field would stay UNDECIDED.
+
+Numerical trust. The decider's balls cover mpmath's own evaluation error at ball centres by a fixed guard term 2\textasciicircum{}\{8-p\}|f| that is not proved. This affects only the decider's own confidence. Every NONZERO, every type 2 pin, every root selection and every cut sign is re-done by the verifier with mpmath.iv interval arithmetic, so certificate validity does not rest on the guard.
+
+\section{Certificates}
+\subsection{Format}
+A certificate is a JSON object (format RN-cert/0.1) with: the DAG of the expression (every node with its kind, its arguments or its exact algebraic value in sympy's \texttt{srepr} form); the implicit roots used, with polynomial and isolating interval; one NONZERO sub-certificate per divisor and per log argument reachable from the root; the ordered list of steps; and a conclusion. Steps are of three kinds. An \texttt{exactify} step names the rule (exp0, log1, logm1, logneg), the node and the new node if any. A \texttt{relation} step gives the prefix (node ids, first always log(-1)), the exact integer coefficients, the certificate type, for type 2 the raw coefficients, the sign of the product and the pinned integer m, the eliminated node and the elimination mode with the substituted value or the constraint polynomial. A \texttt{cut} step gives the log node, its argument, the node of the conjugate, the node of the imaginary part, the new node log(-a), and the ZERO sub-certificate of the imaginary part. The conclusion is an identity (the resolved model and the constraints), a ball (precision and the decider's centre and radius, informative only), or an undefined marker naming the culprit.
+
+Example. For log(1 + sqrt 2) + log(sqrt 2 - 1) the certificate has one relation step: prefix [log(-1), log(1 + sqrt 2), log(sqrt 2 - 1)], raw coefficients [0, 1, 1], type 2 with product sign +1 and m = 0 (the product (1 + sqrt 2)(sqrt 2 - 1) reduces to 1 exactly), final coefficients [0, 1, 1], elimination of the last log node by the value -g\_263, and the conclusion "identity, eta = 0". Its size is 4.5 KB, of which most is the two NONZERO sub-certificates for the log arguments.
+
+\subsection{What the verifier checks}
+The verifier (\texttt{verify\_certificate.py}) imports neither the decider nor the prototype. It rebuilds the DAG and the model eta itself, then checks:
+
+- well-formedness: every sub-certificate recursively; a reachable divisor or log argument without one is a rejection; - exactify steps: each rule exactly (real negativity of an algebraic a by a = conj(a) exactly and Re(a) < 0 by interval); - relation steps: type 1 by exact reduction to 0; type 2 by exact reduction to the stated sign and an interval pin of m (the sum's rectangle contains m\emph{i}pi and excludes (m +- 2)\emph{i}pi); every elimination value re-derived and compared exactly; for (E3), v\textasciicircum{}n = R exactly and the other n - 1 roots excluded by disjoint rectangles; for (E4), exact polynomial division of g\textasciicircum{}n - R by the stated constraint with zero remainder, and rectangles of the cofactor and of the leading coefficient that exclude 0; - cut steps: Re(a) < 0 by interval; the conjugate rebuilt by the rules of Section 2.8, each log(conj x) requiring a rectangle of x off the closed negative axis; the imaginary part matched node by node; the ZERO sub-certificate verified; - conclusion: exact reduction of the resolved model to 0 (ZERO); a rectangle excluding 0, precision raised up to eight times the stated one (NONZERO); a verified ZERO sub-certificate for the culprit (UNDEFINED).
+
+Its exact zero test replaces each implicit root by a symbol constrained by its polynomial, refined over the previous roots when sympy can factor there, reduces by pseudo-remainder and uses sympy's arithmetic over an algebraic extension for the radicals. This bypasses a sympy behaviour we observed: \texttt{Poly(r**2 - 2, d, extension=True).is\_zero} is False for r = CRootOf(x**2 - 2, 1) (sympy 1.14.0) [to verify against the sympy issue tracker].
+
+Trust base of a verified certificate: sympy's exact arithmetic over algebraic number fields and \texttt{CRootOf.eval\_rational}; mpmath.iv on complex rectangles (\texttt{iv.log} returned a wide result on rectangles straddling the cut and no false enclosure on 1,000 random samples; the verifier refuses to call it on such rectangles); and the verifier's own 1,000 lines. Schanuel's conjecture is not in the trust base.
+
+\subsection{Tampering}
+Tests alter certificates and require rejection: a status flipped from NONZERO to ZERO; a coefficient changed by one; a substituted value replaced by 7; all steps deleted; all well-formedness entries deleted; the pinned m shifted by 2 with the coefficients adjusted; the root of a NONZERO certificate redirected to a node with value 1 - 1. All are rejected, with the reason given.
+
+\section{Implementation and benchmark}
+The code is Python 3.14 with sympy 1.14.0 and mpmath 1.3.0, in \texttt{notes/zero\_test\_exp\_log/code/}, on top of the frozen prototype \texttt{src/prototypes/zero\_test/} (imported, not copied). \texttt{certificates.py} subclasses the prototype's decider to record steps, fix the conjugation, factor constraints over the radicals present and offer the exhaustive search. \texttt{implicit\_algebraic.py} accepts a polynomial with an isolating interval (real, checked by Sturm's theorem through sympy's \texttt{count\_roots}, endpoints excluded) or rectangle (complex, checked by certified boxes of all roots refined until each is inside or disjoint) and returns the exact root. Two more prototype defects surfaced here: its leaf constructor rejected every \texttt{CRootOf} (the bound variable of the polynomial tripped a symbol check), and sympy's extension arithmetic misreports some \texttt{CRootOf} identities, so the exact test now reduces modulo the root's polynomial.
+
+Test suites (all run on 13 December 2026, laptop, single core):
+
+\begin{table}[htbp]\small
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Suite & Tests & Result & Time \\
+\midrule
+prototype \texttt{test\_zero\_test.py} (unchanged) & 62 & all pass; 57/57 case decisions correct & 0.74 s \\
+\texttt{test\_certificates.py}: 57 cases decided, exported, verified; 9 probes; 9 tampering tests & 75 & all pass; 57/57 verified & 1.43 s (decide 0.79 s, verify 0.29 s) \\
+\texttt{test\_implicit\_algebraic.py} & 16 & all pass & 6.5 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Certificates for the 57 cases total 266 KB (1.4 KB to 15 KB each); the largest have several sub-certificates.
+
+Cross benchmark (\texttt{bench\_cross.py}): the 57 prototype cases plus 30 classical identities and near-misses, among them sqrt(2 + sqrt 3) = (sqrt 6 + sqrt 2)/2, Bombelli's cbrt(2 + sqrt 5) - cbrt(sqrt 5 - 2) = 1, 2\textasciicircum{}\{log 3/log 2\} = 3, log(e\textasciicircum{}2 e\textasciicircum{}3) = 5, e\textasciicircum{}pi = (-1)\textasciicircum{}\{-i\}, identities with implicit roots of x\textasciicircum{}2 - x - 1, x\textasciicircum{}5 - x - 1 and x\textasciicircum{}2 + x + 1, the cut probe of Section 2.8, and the nonzeros pi - (2143/22)\textasciicircum{}\{1/4\}, pi\textasciicircum{}4 + pi\textasciicircum{}5 - e\textasciicircum{}6, e\textasciicircum{}\{pi sqrt 163\} - 744 - 640320\textasciicircum{}3 and exp(10\textasciicircum{}\{-300\}) - 1 - 10\textasciicircum{}\{-300\} (full list in \texttt{bench\_cross.md}). Each sympy or numeric call runs in a fresh subprocess with a 20 s limit; the procedure has a 400-digit budget.
+
+\begin{table}[htbp]\small
+\begin{tabularx}{\linewidth}{lXXXXXX}
+\toprule
+Engine & correct ZERO (of 52) & correct NONZERO (of 33) & wrong & undecided & timeout & total time \\
+\midrule
+RN procedure, every answer verified & 52 & 32 & 0 & 1 & 0 & 2.0 s \\
+sympy \texttt{simplify(e) == 0} & 46 & 31 & 0 & 6 & 2 & 149 s \\
+sympy \texttt{e.equals(0)} & 48 & 31 & 0 & 3 & 3 & 166 s \\
+sympy \texttt{nsimplify(e) == 0} & 50 & 0 & 8 & 27 & 0 & 103 s \\
+\texttt{N(e, 30)}, abs below 1e-25 read as zero & 51 & 21 & 13 & 0 & 0 & 103 s \\
+FLINT \texttt{tca} & [not run: FLINT unavailable] &  &  &  &  & reported 871/871 on its own suite \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The one undecided case is exp(10\textasciicircum{}\{-300\}) - 1 - 10\textasciicircum{}\{-300\}, of size about 5e-601, which exceeds the 400-digit budget; with budget 1300 the procedure answers NONZERO at 960 digits in 0.09 s and the certificate verifies. The two undefined inputs (1/(e - e) and log(e\textasciicircum{}\{i pi\} + 1)) receive UNDEFINED with a ZERO sub-certificate; \texttt{simplify} and \texttt{equals} report them as nonzero (\texttt{zoo}). The wrong answers of \texttt{nsimplify} are near-zero nonzeros returned as 0 (values from 1e-31 to 1e-601); the 30-digit numerical check adds the Ramanujan-type nonzeros and one genuine zero (RZ05, large cancellation) read as nonzero. The procedure's longest decision took 0.26 s; precisions used were 30, 60, 120 and 240 digits.
+
+\section{Comparison with FLINT tca}
+\begin{table}[htbp]\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Aspect & FLINT \texttt{tca} (13 Dec 2026) & this note \\
+\midrule
+implementation & C, towers with triangular sets, dynamic evaluation, in-place elimination & Python over a frozen prototype; ball arithmetic in Python \\
+class & exp, log, pi, trigonometric and special functions, Lambert W, algebraics through \texttt{qqbar} & exp, log (principal), algebraics explicit or implicit (polynomial plus isolating interval) \\
+completeness statement & "Theorem 5 (Completeness)", hypothesis "assume that no precision or size limit is reached", proof "(Sketch.)", in documentation partly generated by an LLM & theorem with full proof under (S), ledger of conditional steps, three implementation gaps marked \\
+certificates & internal truth values T\_TRUE, T\_FALSE, T\_UNKNOWN & exportable JSON, independent verifier, tampering tests \\
+relation search & LLL with exact verification & PSLQ with exact verification; enumeration fallback carries the proof \\
+branch cuts & "angular relations" & explicit cut steps with a certified imaginary part; a conjugation defect in the prototype found and repaired \\
+test suite & 871 problems; Calcium 565 ok, SymPy 550 ok and 1 wrong, \texttt{qqbar} 314 of 353 algebraic [to verify: figures from the memo's reading of the linked benchmark section] & 87 cases; wrong answers of heuristics counted \\
+performance & 33 s for 871 cases (reported) & 2.0 s for 87 cases including verification \\
+known limits & numbers tiny or huge for structural reasons; sums of three or more disjoint parts; special-function relations conjectural & gaps 1 to 3 of Section 3.4; no special functions; no trigonometry except through exp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The honest summary: \texttt{tca} has the implementation and the test suite; this note adds the theorem, the certificates and the implicit roots. The two are complementary; a benchmark of the two on the same inputs needs FLINT installed and was not possible here.
+
+\section{Risks}
+If Schanuel's conjecture fails, or if the OpenAI proof is withdrawn, what survives? Every ZERO certificate remains valid, because it is a chain of exact identities over the algebraic numbers that the verifier re-checks without any transcendence hypothesis. Every NONZERO certificate remains valid, because it is an interval evaluation. Every UNDEFINED answer remains valid. What becomes conditional is only termination: there could be an expression on which the procedure runs forever, and by Lemma 1 such an expression would never receive a wrong answer. A counterexample to (S) with all z\_j exp-log constants would be exactly such an input. Richardson's remark, reported by Chow (1999), applies: any counterexample to the conjecture would involve only elementary numbers.
+
+Other risks. The OpenAI result is an informal AI-written preprint with a Lean development checked at export level; the correspondence between the formal statement and Theorem 1.1 is unreviewed, and the catalogue marks the result \texttt{review: unchecked}. We therefore state the theorem as conditional on (S) and do not call it unconditional. The implementation gaps of Section 3.4 can produce UNDECIDED on true zeros, never a wrong answer. The trust base of the verifier includes sympy and mpmath; a defect there would affect certificates, and we found one sympy behaviour (Section 4.2) that we route around. Richardson's original papers were not accessible to us and are cited through the survey and Chow; the attribution of each step to Richardson should be checked against the originals before publication [to verify].
+
+\section*{Data and code availability}
+Code: \texttt{notes/zero\_test\_exp\_log/code/} in the project repository: \texttt{certificates.py}, \texttt{verify\_certificate.py}, \texttt{implicit\_algebraic.py}, \texttt{bench\_cross.py}, \texttt{test\_certificates.py}, \texttt{test\_implicit\_algebraic.py}, \texttt{prototype\_path.py}; certificates of the 57 cases in \texttt{code/certs/} with \texttt{summary.json}; benchmark outputs \texttt{bench\_cross.json}, \texttt{bench\_cross.md}, \texttt{bench\_cross.log}. The prototype is \texttt{src/prototypes/zero\_test/} and is unchanged. Run \texttt{python test\_certificates.py}, \texttt{python test\_implicit\_algebraic.py}, \texttt{python bench\_cross.py 20}, and \texttt{python verify\_certificate.py certs/Z09.json} to reproduce. No external data.
+
+\section*{AI declaration}
+The code, the proofs and the text of this note were drafted by an AI assistant (Claude, Anthropic) under the direction of the author, who set the plan, the scope and the rules, and who is responsible for the content. The antecedent memos that this note builds on were produced the same way. The FLINT documentation quoted in Sections 1 and 6 discloses that parts of it were generated by an LLM; the OpenAI preprint is machine-generated. Every numerical result in Section 5 was produced by running the code on 13 December 2026; every quotation from the FLINT page was read from the page on the same day.
+
+\section*{References}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}}
+\item Ax, J. (1971). On Schanuel's conjectures. Annals of Mathematics 93, 252 to 268.
+\item Burnikel, C., Funke, S., Mehlhorn, K., Schirra, S., Schmitt, S. (2009). A separation bound for real algebraic expressions. Algorithmica 55, 14 to 28.
+\item Chow, T. Y. (1999). What is a closed-form number? American Mathematical Monthly 106(5), 440 to 448.
+\item Ferguson, H. R. P., Bailey, D. H., Arno, S. (1999). Analysis of PSLQ, an integer relation finding algorithm. Mathematics of Computation 68(225), 351 to 369.
+\item Fröhlich, A., Shepherdson, J. C. (1956). Effective procedures in field theory. Philosophical Transactions of the Royal Society of London A 248, 407 to 432. [to verify]
+\item Johansson, F. (2020). Calcium: computing in exact real and complex fields. arXiv:2011.01728.
+\item Johansson, F. (2026). Tower arithmetic: exact real and complex numbers. FLINT 3.7.0-dev, module \texttt{tca}, pull request 3010 (merged 13 December 2026); documentation pages "Zero testing", "Tower design", "Effort limits", flintlib.org/doc, generated 13 December 2026.
+\item Karimov, T., Nieuwveld, J., Ouaknine, J., Vahanwala, M., Worrell, J. (2025). Algorithmic applications of Schanuel's conjecture. Survey, people.mpi-sws.org/\textasciitilde{}jnieuwve/Papers/algorithmic-schanuel25.pdf.
+\item Lang, S. (1966). Introduction to Transcendental Numbers. Addison-Wesley.
+\item Macintyre, A., Wilkie, A. J. (1996). On the decidability of the real exponential field. In Kreiseliana: About and Around Georg Kreisel, A K Peters, 441 to 467.
+\item OpenAI (2026). Schanuel's conjecture. Preprint dated 9 December 2026, published 12 December 2026 in github.com/openai/math, folder \texttt{preprints/Schanuels-conjecture-December-11-2026}; Lean declaration \texttt{OAI.NumberTheory.Transcendence.schanuel}; catalogue status \texttt{review: unchecked}.
+\item Richardson, D. (1992). The elementary constant problem. Proceedings of ISSAC 1992, 108 to 116.
+\item Richardson, D. (1995). A simplified method of recognizing zero among elementary constants. Proceedings of ISSAC 1995, 104 to 109.
+\item Richardson, D. (1997). How to recognize zero. Journal of Symbolic Computation 24(6), 627 to 645.
+\item Richardson, D. (2007). Zero tests for constants in simple scientific computation. Mathematics in Computer Science 1(1), 21 to 37.
+\item Richardson, D., Fitch, J. (1994). The identity problem for elementary functions and constants. Proceedings of ISSAC 1994, 285 to 290. [to verify]
+\item Sutherland, A. (2026). Schanuel's conjecture: Lean verification status. math.mit.edu/\textasciitilde{}drew/schanuel/, updated 12 December 2026.
+\item van der Hoeven, J. (2001). Zero-testing, witness conjectures and differential diophantine approximation. Manuscript, texmacs.org/joris/witness/.
+\item Wilkie, A. J. (1996). Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function. Journal of the American Mathematical Society 9(4), 1051 to 1094.
+\item Yap, C. K. (2006). Is it really zero? KIAS Newsletter; cs.nyu.edu/\textasciitilde{}exact/doc/isItZero.pdf.
+\end{list}
+\end{document}

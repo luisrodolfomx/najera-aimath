@@ -1,0 +1,481 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 330,
+  "text": "(((log(((-1 * exp(2)) / (1 + I))) - 2) + log((1 + I))) - log(-1))"
+ },
+ "dag": [
+  {
+   "id": 0,
+   "kind": "alg",
+   "value": "I",
+   "text": "I"
+  },
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 45,
+   "kind": "alg",
+   "value": "Integer(2)",
+   "text": "2"
+  },
+  {
+   "id": 77,
+   "kind": "exp",
+   "args": [
+    45
+   ]
+  },
+  {
+   "id": 323,
+   "kind": "mul",
+   "args": [
+    1,
+    77
+   ]
+  },
+  {
+   "id": 324,
+   "kind": "add",
+   "args": [
+    4,
+    0
+   ]
+  },
+  {
+   "id": 325,
+   "kind": "div",
+   "args": [
+    323,
+    324
+   ]
+  },
+  {
+   "id": 326,
+   "kind": "log",
+   "args": [
+    325
+   ]
+  },
+  {
+   "id": 327,
+   "kind": "sub",
+   "args": [
+    326,
+    45
+   ]
+  },
+  {
+   "id": 328,
+   "kind": "log",
+   "args": [
+    324
+   ]
+  },
+  {
+   "id": 329,
+   "kind": "add",
+   "args": [
+    327,
+    328
+   ]
+  },
+  {
+   "id": 330,
+   "kind": "sub",
+   "args": [
+    329,
+    2
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 2,
+   "role": "log_argument",
+   "child": 1,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 1,
+     "text": "-1"
+    },
+    "dag": [
+     {
+      "id": 1,
+      "kind": "alg",
+      "value": "Integer(-1)",
+      "text": "-1"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "-1.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 325,
+   "role": "divisor",
+   "child": 324,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:06+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 324,
+     "text": "(1 + I)"
+    },
+    "dag": [
+     {
+      "id": 0,
+      "kind": "alg",
+      "value": "I",
+      "text": "I"
+     },
+     {
+      "id": 4,
+      "kind": "alg",
+      "value": "Integer(1)",
+      "text": "1"
+     },
+     {
+      "id": 324,
+      "kind": "add",
+      "args": [
+       4,
+       0
+      ]
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "1.0",
+      "im": "1.0",
+      "radius": "2.7890445e-31",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0002,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 326,
+   "role": "log_argument",
+   "child": 325,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:06+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 325,
+     "text": "((-1 * exp(2)) / (1 + I))"
+    },
+    "dag": [
+     {
+      "id": 0,
+      "kind": "alg",
+      "value": "I",
+      "text": "I"
+     },
+     {
+      "id": 1,
+      "kind": "alg",
+      "value": "Integer(-1)",
+      "text": "-1"
+     },
+     {
+      "id": 4,
+      "kind": "alg",
+      "value": "Integer(1)",
+      "text": "1"
+     },
+     {
+      "id": 45,
+      "kind": "alg",
+      "value": "Integer(2)",
+      "text": "2"
+     },
+     {
+      "id": 77,
+      "kind": "exp",
+      "args": [
+       45
+      ]
+     },
+     {
+      "id": 323,
+      "kind": "mul",
+      "args": [
+       1,
+       77
+      ]
+     },
+     {
+      "id": 324,
+      "kind": "add",
+      "args": [
+       4,
+       0
+      ]
+     },
+     {
+      "id": 325,
+      "kind": "div",
+      "args": [
+       323,
+       324
+      ]
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [
+     {
+      "node": 325,
+      "role": "divisor",
+      "child": 324,
+      "certificate": {
+       "format": "RN-cert/0.1",
+       "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+       "generated": "2026-12-13T18:16:06+00:00",
+       "status": "NONZERO",
+       "expression": {
+        "root": 324,
+        "text": "(1 + I)"
+       },
+       "dag": [
+        {
+         "id": 0,
+         "kind": "alg",
+         "value": "I",
+         "text": "I"
+        },
+        {
+         "id": 4,
+         "kind": "alg",
+         "value": "Integer(1)",
+         "text": "1"
+        },
+        {
+         "id": 324,
+         "kind": "add",
+         "args": [
+          4,
+          0
+         ]
+        }
+       ],
+       "implicit_roots": [],
+       "wellformedness": [],
+       "steps": [],
+       "conclusion": {
+        "type": "ball",
+        "digits": 30,
+        "ball": {
+         "re": "1.0",
+         "im": "1.0",
+         "radius": "2.7890445e-31",
+         "digits": 30
+        }
+       },
+       "precision_digits": 30,
+       "seconds": 0.0002,
+       "hypotheses": {
+        "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+        "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+       }
+      }
+     }
+    ],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "-3.6945280494653251136152137302876477",
+      "im": "3.6945280494653251136152137302876477",
+      "radius": "1.4528926e-28",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0016,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 328,
+   "role": "log_argument",
+   "child": 324,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:06+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 324,
+     "text": "(1 + I)"
+    },
+    "dag": [
+     {
+      "id": 0,
+      "kind": "alg",
+      "value": "I",
+      "text": "I"
+     },
+     {
+      "id": 4,
+      "kind": "alg",
+      "value": "Integer(1)",
+      "text": "1"
+     },
+     {
+      "id": 324,
+      "kind": "add",
+      "args": [
+       4,
+       0
+      ]
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "1.0",
+      "im": "1.0",
+      "radius": "2.7890445e-31",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0002,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": 2,
+   "coeffs_raw": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "product_sign": 1,
+   "m": 0,
+   "coeffs": [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   "sum_ball": {
+    "re": "0.0",
+    "im": "0.0",
+    "radius": "1.8360899e-28",
+    "digits": 30
+   },
+   "kind": "relation",
+   "prefix": [
+    2,
+    77,
+    328,
+    326
+   ],
+   "eliminated": 326,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "2",
+    "g328",
+    "g326"
+   ],
+   "elimination": {
+    "mode": "log_linear",
+    "value": "Add(Symbol('g2'), Mul(Integer(-1), Symbol('g328')), Integer(2))"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g2": 2,
+   "g77": 77,
+   "g326": 326,
+   "g328": 328
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0239,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

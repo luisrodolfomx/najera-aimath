@@ -1,0 +1,165 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:07+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 344,
+  "text": "(exp(log(-sqrt(2))) + sqrt(2))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "alg",
+   "value": "Pow(Integer(2), Rational(1, 2))",
+   "text": "sqrt(2)"
+  },
+  {
+   "id": 250,
+   "kind": "log",
+   "args": [
+    9
+   ]
+  },
+  {
+   "id": 341,
+   "kind": "alg",
+   "value": "Mul(Integer(-1), Pow(Integer(2), Rational(1, 2)))",
+   "text": "-sqrt(2)"
+  },
+  {
+   "id": 342,
+   "kind": "log",
+   "args": [
+    341
+   ]
+  },
+  {
+   "id": 343,
+   "kind": "exp",
+   "args": [
+    342
+   ]
+  },
+  {
+   "id": 344,
+   "kind": "add",
+   "args": [
+    343,
+    9
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 342,
+   "role": "log_argument",
+   "child": 341,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:06+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 341,
+     "text": "-sqrt(2)"
+    },
+    "dag": [
+     {
+      "id": 341,
+      "kind": "alg",
+      "value": "Mul(Integer(-1), Pow(Integer(2), Rational(1, 2)))",
+      "text": "-sqrt(2)"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "-1.4142135623730950488016887242097679",
+      "im": "0.0",
+      "radius": "3.6815387e-29",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0005,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "kind": "exactify",
+   "rule": "logneg",
+   "node": 342,
+   "new_node": 250,
+   "arg_value": "Mul(Integer(-1), Pow(Integer(2), Rational(1, 2)))",
+   "value": "g250 + g2"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    1,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    250,
+    343
+   ],
+   "eliminated": 343,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "g250",
+    "g2 + g250"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Mul(Integer(-1), Pow(Integer(2), Rational(1, 2)))"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g342": 342,
+   "g343": 343,
+   "g250": 250
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.2321,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

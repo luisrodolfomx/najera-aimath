@@ -1,0 +1,676 @@
+{
+ "n_current": 747,
+ "seed": 20261213,
+ "nperm": 10000,
+ "nboot": 10000,
+ "unknown_wave": [
+  "Tangent-flow-uniqueness-2026-09-24"
+ ],
+ "denominators": {
+  "D1_catalogued_main_result": {
+   "exp0": 197,
+   "exp1": 323,
+   "exp2plus": 227,
+   "max": 21,
+   "mean_all": 1.651,
+   "mean_unformalized": 2.242,
+   "n_formalized": 197,
+   "share": 0.264,
+   "unformalized_with_unformalized_ancestor": 227,
+   "formalized_with_unformalized_ancestor": 61
+  },
+  "D2_family_lean_doc": {
+   "exp0": 510,
+   "exp1": 134,
+   "exp2plus": 103,
+   "max": 16,
+   "mean_all": 0.699,
+   "mean_unformalized": 2.203,
+   "n_formalized": 510,
+   "share": 0.683,
+   "unformalized_with_unformalized_ancestor": 103,
+   "formalized_with_unformalized_ancestor": 16
+  },
+  "D3_family_any_catalogued": {
+   "exp0": 308,
+   "exp1": 255,
+   "exp2plus": 184,
+   "max": 20,
+   "mean_all": 1.327,
+   "mean_unformalized": 2.257,
+   "n_formalized": 308,
+   "share": 0.412,
+   "unformalized_with_unformalized_ancestor": 184,
+   "formalized_with_unformalized_ancestor": 41
+  },
+  "manuscripts_in_lean_doc_family_without_own_formalization": 313,
+  "families_lean_doc_without_catalogued_manuscript": 108,
+  "families_catalogued_without_lean_doc": 0
+ },
+ "scc_collapse": {
+  "nodes_in_cycles": 152,
+  "baseline": {
+   "exp0": 197,
+   "exp1": 323,
+   "exp2plus": 227,
+   "max": 21,
+   "mean_all": 1.651,
+   "mean_unformalized": 2.242
+  },
+  "collapsed": {
+   "exp0": 197,
+   "exp1": 373,
+   "exp2plus": 177,
+   "max": 21,
+   "mean_all": 1.439,
+   "mean_unformalized": 1.955
+  },
+  "manuscripts_whose_exposure_changes": 82,
+  "unformalized_with_unformalized_ancestor_collapsed": 177,
+  "formalized_with_unformalized_ancestor_collapsed": 46,
+  "cycles_with_mixed_status": 16,
+  "n_cycles": 59
+ },
+ "permutation": {
+  "observed": {
+   "T1_mean_exposure": 1.6506024096385543,
+   "T2_unformalized_on_unformalized": 227,
+   "T4_formalized_on_unformalized": 61
+  },
+  "unrestricted": {
+   "T1_mean_exposure": {
+    "observed": 1.651,
+    "null_mean": 1.742,
+    "null_sd": 0.084,
+    "null_q025": 1.582,
+    "null_q975": 1.909,
+    "z": -1.09,
+    "p_two_sided": 0.27867,
+    "p_obs_le_null": 0.13649,
+    "p_obs_ge_null": 0.86741,
+    "ratio_obs_over_null": 0.948
+   },
+   "T2_unformalized_on_unformalized": {
+    "observed": 227.0,
+    "null_mean": 223.429,
+    "null_sd": 7.079,
+    "null_q025": 210.0,
+    "null_q975": 237.0,
+    "z": 0.5,
+    "p_two_sided": 0.62604,
+    "p_obs_le_null": 0.71473,
+    "p_obs_ge_null": 0.33597,
+    "ratio_obs_over_null": 1.016
+   },
+   "T4_formalized_on_unformalized": {
+    "observed": 61.0,
+    "null_mean": 79.985,
+    "null_sd": 6.466,
+    "null_q025": 67.0,
+    "null_q975": 92.0,
+    "z": -2.94,
+    "p_two_sided": 0.0035,
+    "p_obs_le_null": 0.002,
+    "p_obs_ge_null": 0.9986,
+    "ratio_obs_over_null": 0.763
+   }
+  },
+  "within_wave": {
+   "T1_mean_exposure": {
+    "observed": 1.651,
+    "null_mean": 1.438,
+    "null_sd": 0.049,
+    "null_q025": 1.344,
+    "null_q975": 1.533,
+    "z": 4.34,
+    "p_two_sided": 0.0001,
+    "p_obs_le_null": 1.0,
+    "p_obs_ge_null": 0.0001,
+    "ratio_obs_over_null": 1.148
+   },
+   "T2_unformalized_on_unformalized": {
+    "observed": 227.0,
+    "null_mean": 217.241,
+    "null_sd": 6.787,
+    "null_q025": 204.0,
+    "null_q975": 230.0,
+    "z": 1.44,
+    "p_two_sided": 0.15998,
+    "p_obs_le_null": 0.93711,
+    "p_obs_ge_null": 0.08459,
+    "ratio_obs_over_null": 1.045
+   },
+   "T4_formalized_on_unformalized": {
+    "observed": 61.0,
+    "null_mean": 90.211,
+    "null_sd": 6.141,
+    "null_q025": 78.0,
+    "null_q975": 102.0,
+    "z": -4.76,
+    "p_two_sided": 0.0001,
+    "p_obs_le_null": 0.0001,
+    "p_obs_ge_null": 1.0,
+    "ratio_obs_over_null": 0.676
+   }
+  }
+ },
+ "waves": {
+  "R1": {
+   "n": 717,
+   "mean_ancestors": 1.27,
+   "ci95_bootstrap": [
+    1.1,
+    1.45
+   ],
+   "median_ancestors": 0.0,
+   "n_formalized": 173,
+   "share_formalized": 0.241,
+   "wilson95_formalized": [
+    0.211,
+    0.274
+   ],
+   "share_citing": 0.452,
+   "share_with_unformalized_dependency": 0.372,
+   "wilson95_unf_dep": [
+    0.338,
+    0.408
+   ]
+  },
+  "R2": {
+   "n": 2,
+   "mean_ancestors": 5.5,
+   "ci95_bootstrap": [
+    5.0,
+    6.0
+   ],
+   "median_ancestors": 5.5,
+   "n_formalized": 2,
+   "share_formalized": 1.0,
+   "wilson95_formalized": [
+    0.342,
+    1.0
+   ],
+   "share_citing": 1.0,
+   "share_with_unformalized_dependency": 1.0,
+   "wilson95_unf_dep": [
+    0.342,
+    1.0
+   ]
+  },
+  "R3": {
+   "n": 9,
+   "mean_ancestors": 14.78,
+   "ci95_bootstrap": [
+    8.44,
+    19.0
+   ],
+   "median_ancestors": 19.0,
+   "n_formalized": 9,
+   "share_formalized": 1.0,
+   "wilson95_formalized": [
+    0.701,
+    1.0
+   ],
+   "share_citing": 0.778,
+   "share_with_unformalized_dependency": 0.778,
+   "wilson95_unf_dep": [
+    0.453,
+    0.937
+   ]
+  },
+  "R4": {
+   "n": 6,
+   "mean_ancestors": 0.0,
+   "ci95_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "median_ancestors": 0.0,
+   "n_formalized": 1,
+   "share_formalized": 0.167,
+   "wilson95_formalized": [
+    0.03,
+    0.564
+   ],
+   "share_citing": 0.0,
+   "share_with_unformalized_dependency": 0.0,
+   "wilson95_unf_dep": [
+    0.0,
+    0.39
+   ]
+  },
+  "R5": {
+   "n": 12,
+   "mean_ancestors": 27.42,
+   "ci95_bootstrap": [
+    25.75,
+    28.83
+   ],
+   "median_ancestors": 27.0,
+   "n_formalized": 12,
+   "share_formalized": 1.0,
+   "wilson95_formalized": [
+    0.757,
+    1.0
+   ],
+   "share_citing": 1.0,
+   "share_with_unformalized_dependency": 1.0,
+   "wilson95_unf_dep": [
+    0.757,
+    1.0
+   ]
+  },
+  "all_citing": {
+   "n": 345,
+   "mean_ancestors": 4.01,
+   "ci95_bootstrap": [
+    3.43,
+    4.65
+   ]
+  }
+ },
+ "hubs": {
+  "spearman_indegree_formalized_all": {
+   "rho": 0.048,
+   "p": 0.191
+  },
+  "spearman_descendants_formalized_all": {
+   "rho": 0.068,
+   "p": 0.065
+  },
+  "spearman_indegree_formalized_R1": {
+   "rho": -0.004,
+   "p": 0.914
+  },
+  "spearman_descendants_formalized_R1": {
+   "rho": 0.008,
+   "p": 0.835
+  },
+  "mannwhitney_indegree_formalized_vs_unformalized": {
+   "U": 57252.5,
+   "p": 0.191,
+   "mean_indegree_formalized": 0.919,
+   "mean_indegree_unformalized": 0.758,
+   "median_formalized": 1.0,
+   "median_unformalized": 0.0
+  },
+  "fisher": [
+   {
+    "label": "in-degree >= 5",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      7,
+      7
+     ],
+     [
+      190,
+      543
+     ]
+    ],
+    "share_formalized_in": 0.5,
+    "share_formalized_out": 0.259,
+    "odds_ratio": 2.858,
+    "p_fisher_two_sided": 0.0617
+   },
+   {
+    "label": "top 15 by in-degree",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      7,
+      8
+     ],
+     [
+      190,
+      542
+     ]
+    ],
+    "share_formalized_in": 0.467,
+    "share_formalized_out": 0.26,
+    "odds_ratio": 2.496,
+    "p_fisher_two_sided": 0.0807
+   },
+   {
+    "label": "cited at least once",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      102,
+      243
+     ],
+     [
+      95,
+      307
+     ]
+    ],
+    "share_formalized_in": 0.296,
+    "share_formalized_out": 0.236,
+    "odds_ratio": 1.356,
+    "p_fisher_two_sided": 0.0677
+   },
+   {
+    "label": "descendants >= 10",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      25,
+      10
+     ],
+     [
+      172,
+      540
+     ]
+    ],
+    "share_formalized_in": 0.714,
+    "share_formalized_out": 0.242,
+    "odds_ratio": 7.849,
+    "p_fisher_two_sided": 1.39e-08
+   },
+   {
+    "label": "in-degree >= 5 within R1",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      1,
+      7
+     ],
+     [
+      172,
+      537
+     ]
+    ],
+    "share_formalized_in": 0.125,
+    "share_formalized_out": 0.243,
+    "odds_ratio": 0.446,
+    "p_fisher_two_sided": 0.687
+   },
+   {
+    "label": "cited at least once within R1",
+    "table_[[in_formalized,in_unformalized],[out_formalized,out_unformalized]]": [
+     [
+      84,
+      243
+     ],
+     [
+      89,
+      301
+     ]
+    ],
+    "share_formalized_in": 0.257,
+    "share_formalized_out": 0.228,
+    "odds_ratio": 1.169,
+    "p_fisher_two_sided": 0.382
+   }
+  ],
+  "logit_all_indegree": {
+   "n": 747,
+   "coefficients": {
+    "intercept": {
+     "beta": -0.75,
+     "se": 0.133,
+     "odds_ratio": 0.472,
+     "or_ci95": [
+      0.364,
+      0.613
+     ],
+     "z": -5.63,
+     "p": 1.76e-08
+    },
+    "log(1+in-degree)": {
+     "beta": 0.436,
+     "se": 0.19,
+     "odds_ratio": 1.546,
+     "or_ci95": [
+      1.065,
+      2.244
+     ],
+     "z": 2.29,
+     "p": 0.0218
+    },
+    "late wave (R2-R5)": {
+     "beta": 3.116,
+     "se": 0.519,
+     "odds_ratio": 22.562,
+     "or_ci95": [
+      8.155,
+      62.423
+     ],
+     "z": 6.0,
+     "p": 1.95e-09
+    },
+    "log(family size)": {
+     "beta": -0.699,
+     "se": 0.137,
+     "odds_ratio": 0.497,
+     "or_ci95": [
+      0.38,
+      0.65
+     ],
+     "z": -5.1,
+     "p": 3.47e-07
+    }
+   },
+   "loglik": -395.25,
+   "loglik_null": -430.95,
+   "LR_chi2": 71.41,
+   "LR_df": 3,
+   "LR_p": 2.13e-15,
+   "mcfadden_r2": 0.083
+  },
+  "logit_all_descendants": {
+   "n": 747,
+   "coefficients": {
+    "intercept": {
+     "beta": -0.761,
+     "se": 0.132,
+     "odds_ratio": 0.467,
+     "or_ci95": [
+      0.361,
+      0.605
+     ],
+     "z": -5.76,
+     "p": 8.48e-09
+    },
+    "log(1+descendants)": {
+     "beta": 0.352,
+     "se": 0.118,
+     "odds_ratio": 1.422,
+     "or_ci95": [
+      1.128,
+      1.792
+     ],
+     "z": 2.98,
+     "p": 0.00284
+    },
+    "late wave (R2-R5)": {
+     "beta": 2.998,
+     "se": 0.521,
+     "odds_ratio": 20.053,
+     "or_ci95": [
+      7.225,
+      55.662
+     ],
+     "z": 5.76,
+     "p": 8.58e-09
+    },
+    "log(family size)": {
+     "beta": -0.713,
+     "se": 0.134,
+     "odds_ratio": 0.49,
+     "or_ci95": [
+      0.377,
+      0.638
+     ],
+     "z": -5.3,
+     "p": 1.16e-07
+    }
+   },
+   "loglik": -393.48,
+   "loglik_null": -430.95,
+   "LR_chi2": 74.95,
+   "LR_df": 3,
+   "LR_p": 3.72e-16,
+   "mcfadden_r2": 0.087
+  },
+  "logit_R1_indegree": {
+   "n": 717,
+   "coefficients": {
+    "intercept": {
+     "beta": -0.719,
+     "se": 0.134,
+     "odds_ratio": 0.487,
+     "or_ci95": [
+      0.375,
+      0.634
+     ],
+     "z": -5.36,
+     "p": 8.3e-08
+    },
+    "log(1+in-degree)": {
+     "beta": 0.282,
+     "se": 0.199,
+     "odds_ratio": 1.326,
+     "or_ci95": [
+      0.899,
+      1.957
+     ],
+     "z": 1.42,
+     "p": 0.155
+    },
+    "log(family size)": {
+     "beta": -0.654,
+     "se": 0.137,
+     "odds_ratio": 0.52,
+     "or_ci95": [
+      0.398,
+      0.68
+     ],
+     "z": -4.77,
+     "p": 1.82e-06
+    }
+   },
+   "loglik": -383.44,
+   "loglik_null": -396.18,
+   "LR_chi2": 25.48,
+   "LR_df": 2,
+   "LR_p": 2.93e-06,
+   "mcfadden_r2": 0.032
+  },
+  "share_formalized_by_indegree_band": {
+   "0": {
+    "n": 402,
+    "formalized": 95,
+    "share": 0.236
+   },
+   "1": {
+    "n": 217,
+    "formalized": 72,
+    "share": 0.332
+   },
+   "2-4": {
+    "n": 114,
+    "formalized": 23,
+    "share": 0.202
+   },
+   "5+": {
+    "n": 14,
+    "formalized": 7,
+    "share": 0.5
+   }
+  }
+ },
+ "augmented": {
+  "edges": 619,
+  "new_edges": 21,
+  "baseline": {
+   "exp0": 197,
+   "exp1": 323,
+   "exp2plus": 227,
+   "max": 21,
+   "mean_all": 1.651,
+   "mean_unformalized": 2.242
+  },
+  "augmented": {
+   "exp0": 197,
+   "exp1": 318,
+   "exp2plus": 232,
+   "max": 21,
+   "mean_all": 1.677,
+   "mean_unformalized": 2.278
+  },
+  "manuscripts_whose_exposure_changes": 5,
+  "changed_slugs": [
+   "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026",
+   "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+   "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026",
+   "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+   "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026"
+  ],
+  "changed_exposures": [
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "unformalized_with_unformalized_ancestor": 232,
+  "cross_family_edges": 174,
+  "waves": {
+   "R1": {
+    "n": 717,
+    "share_citing": 0.452,
+    "mean_ancestors": 1.27,
+    "max_ancestors": 21,
+    "share_with_unformalized_dependency": 0.372
+   },
+   "R2": {
+    "n": 2,
+    "share_citing": 1.0,
+    "mean_ancestors": 5.5,
+    "max_ancestors": 6,
+    "share_with_unformalized_dependency": 1.0
+   },
+   "R3": {
+    "n": 9,
+    "share_citing": 0.778,
+    "mean_ancestors": 14.78,
+    "max_ancestors": 19,
+    "share_with_unformalized_dependency": 0.778
+   },
+   "R4": {
+    "n": 6,
+    "share_citing": 1.0,
+    "mean_ancestors": 5.0,
+    "max_ancestors": 5,
+    "share_with_unformalized_dependency": 1.0
+   },
+   "R5": {
+    "n": 12,
+    "share_citing": 1.0,
+    "mean_ancestors": 27.42,
+    "max_ancestors": 33,
+    "share_with_unformalized_dependency": 1.0
+   }
+  }
+ },
+ "extras": {
+  "edges_target_dated_after_source": 47,
+  "edges_same_date": 346,
+  "edges_total": 598,
+  "never_cited": 402,
+  "cited_once": 217,
+  "max_indegree": 15,
+  "unformalized_never_cited": 307
+ }
+}

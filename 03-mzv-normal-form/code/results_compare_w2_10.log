@@ -1,0 +1,15 @@
+| weight | indices | Hoffman order equal | coordinates identical (exact) | max |difference| |
+|---|---|---|---|---|
+| 2 | 1 | True | yes | 0 |
+| 3 | 2 | True | yes | 0 |
+| 4 | 4 | True | yes | 0 |
+| 5 | 8 | True | yes | 0 |
+| 6 | 16 | True | yes | 0 |
+| 7 | 32 | True | yes | 0 |
+| 8 | 64 | True | yes | 0 |
+| 9 | 128 | True | yes | 0 |
+| 10 | 256 | True | yes | 0 |
+| weight | indices | Hoffman order equal | coordinates identical (exact) | max |difference| |
+|---|---|---|---|---|
+| 11 | 512 | True | yes | 0 |
+| 12 | 1024 | True | yes | 0 |

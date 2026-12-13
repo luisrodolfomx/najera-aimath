@@ -1,0 +1,67 @@
+{
+ "format": "HHN-certificate/0.1 (Hoffman-Hirose normal form; reducer = confluence, Hirose arXiv:2610.23719 Sec. 6)",
+ "description": "zeta(1,2) - zeta(3) = 0  (Euler; zeta(2,1) = zeta(3) in the first-entry-largest convention)",
+ "input_terms": [
+  {
+   "coeff": "1",
+   "factors": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "coeff": "-1",
+   "factors": [
+    [
+     3
+    ]
+   ]
+  }
+ ],
+ "stuffle_steps": [],
+ "sign_convention": "Hirose: the word w(k) = e_1 e_0^{k_1-1}...e_1 e_0^{k_d-1} represents (-1)^{depth(k)} zeta(k); zeta(k_1..k_d) = sum_{0<n_1<...<n_d} prod n_i^{-k_i}",
+ "weights": {
+  "3": {
+   "hoffman": [
+    [
+     3
+    ]
+   ],
+   "coordinates": {
+    "1,2": [
+     "1"
+    ],
+    "3": [
+     "1"
+    ]
+   },
+   "relations": {
+    "1,2": {
+     "construction": "cf'(R(b)), b=(1, 2), Hirose Sec. 6 (element of I_CF)",
+     "poly": {
+      "100": 1,
+      "110": 1
+     }
+    }
+   },
+   "multipliers": {
+    "1,2": {
+     "1,2": "1"
+    },
+    "3": {}
+   },
+   "time_seconds": 0.00022530555725097656,
+   "linear_combination": {
+    "1,2": "1",
+    "3": "-1"
+   },
+   "result_vector": [
+    "0"
+   ],
+   "is_zero": true
+  }
+ },
+ "verdict": "equal to zero: every weight component has zero Hoffman coordinates; rests on hypothesis (A) (confluence relations hold) and the stuffle identities, both exact"
+}

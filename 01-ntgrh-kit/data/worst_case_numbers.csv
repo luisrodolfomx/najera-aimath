@@ -1,0 +1,16 @@
+function,argument,certified_worst_case,heuristic,note
+next_prime,2^32,1.279e+06,22.2,"candidates in [x, x + (22/25) sqrt(x) ln x]; heuristic column = ln x"
+next_prime,2^64,1.677e+11,44.4,"candidates in [x, x + (22/25) sqrt(x) ln x]; heuristic column = ln x"
+next_prime,2^96,1.648e+16,66.5,"candidates in [x, x + (22/25) sqrt(x) ln x]; heuristic column = ln x"
+next_prime,2^128,1.440e+21,88.7,"candidates in [x, x + (22/25) sqrt(x) ln x]; heuristic column = ln x"
+linnik_prime / ntt_prime,q=2^20,5.038e+07,6.9,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^23,5.330e+08,8.0,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^24,1.161e+09,8.3,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^26,5.449e+09,9.0,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^27,1.175e+10,9.4,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^32,5.283e+11,11.1,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^57,5.624e+19,19.8,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+linnik_prime / ntt_prime,q=2^64,9.076e+21,22.2,candidates c with c*2^k+1 <= (phi(q) ln q)^2 (LLS 2015 Cor 1.2); heuristic column = ln(q)/2
+prime_count_bounds,1000000000000,2.199e+06,,width of the Schoenfeld interval; lo=37606850878 hi=37609049684
+prime_count_bounds,1000000000000000000,3.298e+09,,width of the Schoenfeld interval; lo=24739952660585318 hi=24739955958795512
+prime_count_bounds,18446744073709551616,1.516e+10,,width of the Schoenfeld interval; lo=425656276534737119 hi=425656291696700110

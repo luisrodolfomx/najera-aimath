@@ -1,0 +1,63 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 284,
+  "text": "((sqrt(2) + sqrt(3)) - (sqrt(2*sqrt(6) + 5)))"
+ },
+ "dag": [
+  {
+   "id": 9,
+   "kind": "alg",
+   "value": "Pow(Integer(2), Rational(1, 2))",
+   "text": "sqrt(2)"
+  },
+  {
+   "id": 102,
+   "kind": "alg",
+   "value": "Pow(Integer(3), Rational(1, 2))",
+   "text": "sqrt(3)"
+  },
+  {
+   "id": 282,
+   "kind": "add",
+   "args": [
+    9,
+    102
+   ]
+  },
+  {
+   "id": 283,
+   "kind": "alg",
+   "value": "Pow(Add(Mul(Integer(2), Pow(Integer(6), Rational(1, 2))), Integer(5)), Rational(1, 2))",
+   "text": "sqrt(2*sqrt(6) + 5)"
+  },
+  {
+   "id": 284,
+   "kind": "sub",
+   "args": [
+    282,
+    283
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Add(Mul(Integer(-1), Pow(Add(Mul(Integer(2), Pow(Integer(6), Rational(1, 2))), Integer(5)), Rational(1, 2))), Pow(Integer(2), Rational(1, 2)), Pow(Integer(3), Rational(1, 2)))",
+  "eta_text": "-sqrt(2*sqrt(6) + 5) + sqrt(2) + sqrt(3)",
+  "constraints": [],
+  "generators": {}
+ },
+ "precision_digits": 30,
+ "seconds": 0.0942,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

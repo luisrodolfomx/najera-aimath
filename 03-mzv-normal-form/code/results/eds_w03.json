@@ -1,0 +1,46 @@
+{
+"weight": 3,
+"reducer": "regularized double shuffle + duality (CONDITIONAL on completeness in this weight)",
+"diagnostics": {
+"weight": 3,
+"n_admissible": 2,
+"n_hoffman": 1,
+"n_non_hoffman": 1,
+"n_relations_generated": 2,
+"rank_mod_p": 1,
+"expected_rank": 1,
+"time_generate": 8.845329284667969e-05,
+"time_select": 0.0001506805419921875,
+"status": "ok",
+"rank_Q_exact": 1,
+"relations_not_in_span": 0,
+"solver": "exact Fraction Gauss-Jordan",
+"time_solve": 1.6689300537109375e-05,
+"time_check": 4.38690185546875e-05,
+"time_total": 0.00036025047302246094,
+"max_denominator": 1,
+"max_numerator": 1
+},
+"hoffman": [
+[
+3
+]
+],
+"coords": {
+"3": [
+"1"
+],
+"1,2": [
+"1"
+]
+},
+"relations": [
+{
+"name": "EDS reg_sh(w1=(1,) sh/* w0=(2,))",
+"poly": {
+"110": 1,
+"100": -1
+}
+}
+]
+}

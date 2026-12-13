@@ -1,0 +1,23 @@
+date_utc,actor,event,evidence
+2026-08-06,Anthropic,anthropics/formal-math repository created (zeta23 formalization of Alpöge–Furman),GitHub API created_at
+2026-09-11,28 Fields medalists,Declaration "A Severe Misalignment of AI in Mathematics",Wikipedia: OpenAI bulk release of mathematical papers
+2026-09-21,OpenAI,Blog: internal frontier model resolved more than 100 open problems,Wikipedia
+2026-10-06,OpenAI,openai/math created; initial release of 722 manuscripts in 372 families (R1),GitHub API created_at; history.md
+2026-10-06T04:00Z,Anthropic,3sum-apsp formalization added (human preprint by Alman–Vassilevska Williams),formal-math commit
+2026-10-07,OpenAI,Three manuscripts withdrawn (sign error in Weil classes paper); 14 revised; 13 citation updates,history.md
+2026-10-26,OpenAI,R2: Local smoothing (Kakeya) and "The Exponential Time Hypothesis is False"; independent working group Impagliazzo–Paturi–Williams,history.md
+2026-10-27T03:07Z,Anthropic,eth: "A 2^o(n) Time Algorithm for 3-SAT" by Claude + Lean (about 1 day after OpenAI),formal-math commit
+2026-11-06,OpenAI,VP != VNP result obtained (per history.md),history.md
+2026-11-20,Alpöge (with Claude),Riemann hypothesis and GRH announced as 17.4M-line Lean archive (175187 files) + 4-page note,Rubinstein page; nasqret/riemann-rev
+2026-11-21,Rubinstein; Lean FRO + Mathlib Initiative,Independent kernel checks pass (nanoda 1484729 declarations); joint certification statement,Rubinstein page; leanprover-community.github.io/blog/posts/riemann-hypothesis/
+2026-11-23T20:04Z,Anthropic,vp-vnp: VP != VNP paper by Claude + Lean,formal-math commit
+2026-11-24T01:14Z,OpenAI,"VP and VNP are different" manuscript + Lean pushed (same calendar day in US time as Anthropic),openai/math commit
+2026-11-25T00:04Z,OpenAI,R3: nine manuscripts (Euclidean tensor geometry; matrix multiplication exponent 9/4; strongly polynomial LP; polynomial Hirsch false; sunflowers),openai/math commit; history.md
+2026-11-25T20:38Z,Sernau (Anthropic) with Claude,Compact rewrite of the GRH proof: 112827 lines (154x shorter),nasqret/riemann-rev
+2026-11-30T20:54Z,Anthropic,lattices: four papers + Lean (not submitted to Palomar),formal-math commit
+2026-12-02T18:08Z,Anthropic,isp-hilbert-spaces: negative answer to the invariant subspace problem on l^2 by Claude + Lean,formal-math commit
+2026-12-03,B. Liu (arXiv 2612.00545),ERH for totally real and CM fields (AI-assisted),cited in OpenAI ERH paper
+2026-12-05T00:56Z,OpenAI,R4: six manuscripts on exotic four-spheres (smooth 4D Poincaré false) + Lean,openai/math commit
+2026-12-07,Alpöge (with Claude),Announcement: abc; effective Roth/Mordell; Vojta; Bombieri–Lang; Zilber–Pink; ERH + Artin + Dedekind; 41 statement-only Lean files (7424 lines),X post; alpo.ge/statements_only.tar.gz; Rubinstein notes
+2026-12-12T16:59Z,OpenAI,R5: twelve manuscripts: Schanuel; Mumford–Tate; odd zeta values; Leopoldt; abc; Vojta; Zilber–Pink; ERH for Dedekind zeta (Riemann hypothesis); cites Alpöge's statements and disclaims priority,openai/math commit; history.md; ERH paper section 1.1
+2026-12-12,Rubinstein,Re-runs OpenAI ERH Lean checks: "No check failed",cellcog.ai summary of Rubinstein footer

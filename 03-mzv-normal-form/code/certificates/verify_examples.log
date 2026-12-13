@@ -1,0 +1,65 @@
+example_equality_mixed_weights_products.json
+  zeta(2)^2 - 5/2 zeta(4) + zeta(1,1,2) - zeta(4): two weight-4 identities at once (zeta(2)^2 = 5/2 zeta(4); zeta(1,1,2) = zeta(4) by duality)
+  [ok] stuffle expansion of [(2,), (2,)] recomputed and matches
+  [ok] weights present [4] match the certificate
+  [ok] weight 4: linear combination matches linearization
+  [ok] weight 4: Hoffman list is the canonical one (1 indices)
+  [ok] weight 4: relation 4 is a homogeneous admissible word polynomial (3 terms)
+  [ok] weight 4: relation 1,1,2 is a homogeneous admissible word polynomial (2 terms)
+  [ok] weight 4: relation 1,3 is a homogeneous admissible word polynomial (4 terms)
+  [ok] weight 4: relation cf'(R(4)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: relation cf'(R(1,1,2)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: relation cf'(R(1,3)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: word identity for zeta(1,1,2) = ['4/3'] . Hoffman holds exactly (3 relations used)
+  [ok] weight 4: word identity for zeta(2,2) = ['1'] . Hoffman holds exactly (0 relations used)
+  [ok] weight 4: word identity for zeta(4) = ['4/3'] . Hoffman holds exactly (3 relations used)
+  [ok] weight 4: every index of the combination has coordinates
+  [ok] weight 4: result vector ['0'] recomputed and matches
+  [ok] weight 4: is_zero flag consistent
+  [ok] verdict 'equal to zero' consistent with the result vectors
+  => VERIFIED; verdict: equal to zero
+example_equality_zeta12_minus_zeta3.json
+  zeta(1,2) - zeta(3) = 0  (Euler; zeta(2,1) = zeta(3) in the first-entry-largest convention)
+  [ok] weights present [3] match the certificate
+  [ok] weight 3: linear combination matches linearization
+  [ok] weight 3: Hoffman list is the canonical one (1 indices)
+  [ok] weight 3: relation 1,2 is a homogeneous admissible word polynomial (2 terms)
+  [ok] weight 3: relation cf'(R(1,2)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 3: word identity for zeta(1,2) = ['1'] . Hoffman holds exactly (1 relations used)
+  [ok] weight 3: word identity for zeta(3) = ['1'] . Hoffman holds exactly (0 relations used)
+  [ok] weight 3: every index of the combination has coordinates
+  [ok] weight 3: result vector ['0'] recomputed and matches
+  [ok] weight 3: is_zero flag consistent
+  [ok] verdict 'equal to zero' consistent with the result vectors
+  => VERIFIED; verdict: equal to zero
+example_equality_zeta13_minus_quarter_zeta4.json
+  zeta(1,3) - zeta(4)/4 = 0  (zeta(3,1) = zeta(4)/4 in the other convention)
+  [ok] weights present [4] match the certificate
+  [ok] weight 4: linear combination matches linearization
+  [ok] weight 4: Hoffman list is the canonical one (1 indices)
+  [ok] weight 4: relation 4 is a homogeneous admissible word polynomial (3 terms)
+  [ok] weight 4: relation 1,1,2 is a homogeneous admissible word polynomial (2 terms)
+  [ok] weight 4: relation 1,3 is a homogeneous admissible word polynomial (4 terms)
+  [ok] weight 4: relation cf'(R(4)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: relation cf'(R(1,1,2)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: relation cf'(R(1,3)) rebuilt from Hirose Sec. 6 and identical
+  [ok] weight 4: word identity for zeta(1,3) = ['1/3'] . Hoffman holds exactly (3 relations used)
+  [ok] weight 4: word identity for zeta(4) = ['4/3'] . Hoffman holds exactly (3 relations used)
+  [ok] weight 4: every index of the combination has coordinates
+  [ok] weight 4: result vector ['0'] recomputed and matches
+  [ok] weight 4: is_zero flag consistent
+  [ok] verdict 'equal to zero' consistent with the result vectors
+  => VERIFIED; verdict: equal to zero
+example_inequality_zeta5_minus_zeta3zeta2.json
+  zeta(5) - zeta(3) zeta(2): the product is linearized by the stuffle zeta(3)zeta(2) = zeta(3,2)+zeta(2,3)+zeta(5); the weight-5 Hoffman coordinates do not vanish
+  [ok] stuffle expansion of [(3,), (2,)] recomputed and matches
+  [ok] weights present [5] match the certificate
+  [ok] weight 5: linear combination matches linearization
+  [ok] weight 5: Hoffman list is the canonical one (2 indices)
+  [ok] weight 5: word identity for zeta(2,3) = ['1', '0'] . Hoffman holds exactly (0 relations used)
+  [ok] weight 5: word identity for zeta(3,2) = ['0', '1'] . Hoffman holds exactly (0 relations used)
+  [ok] weight 5: every index of the combination has coordinates
+  [ok] weight 5: result vector ['-1', '-1'] recomputed and matches
+  [ok] weight 5: is_zero flag consistent
+  [ok] verdict 'nonzero' consistent with the result vectors
+  => VERIFIED; verdict: nonzero

@@ -1,0 +1,24 @@
+table,key1,key2,count
+by_code,A,,16
+by_code,O,,25
+by_code,X,,2
+by_code,N,,4
+by_code,U,,4
+by_family,Dedekind general,,7
+by_family,Dirichlet,,9
+by_family,Hecke finite order,,17
+by_family,Kummer (Dedekind zeta of Kummer fields),,3
+by_family,Riemann zeta (RH),,7
+by_family,none (unconditional routine),,4
+by_family,not determined,,4
+by_code_and_family,A,Dirichlet,9
+by_code_and_family,A,Riemann zeta (RH),7
+by_code_and_family,N,not determined,4
+by_code_and_family,O,Dedekind general,7
+by_code_and_family,O,Hecke finite order,15
+by_code_and_family,O,Kummer (Dedekind zeta of Kummer fields),3
+by_code_and_family,U,none (unconditional routine),4
+by_code_and_family,X,Hecke finite order,2
+by_leading_grade,[S],,24
+by_leading_grade,[V],,27
+total_rows,,,51

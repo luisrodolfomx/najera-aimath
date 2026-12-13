@@ -1,0 +1,716 @@
+# -*- coding: utf-8 -*-
+"""Build ledger.csv, ledger.md and coverage_summary.csv for article 5
+("Which GRH?"). One row per audited result or software routine.
+
+Run from anywhere:  python build_ledger.py
+Outputs are written next to this file.
+
+Column order (see schema.md):
+id; result; reference; hypothesis_quoted; family; coverage; lean_artefact;
+grade; software; assuming_rh; notes
+"""
+import csv
+import io
+import os
+from collections import Counter, OrderedDict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+COLS = ["id", "result", "reference", "hypothesis_quoted", "family",
+        "coverage", "lean_artefact", "grade", "software", "assuming_rh",
+        "notes"]
+
+ALP = "LFunction_eq_zero_re (leanprover-community/riemann-hypothesis, Alpoge with Claude, certified 21 Nov 2026)"
+RHL = "riemannHypothesis (leanprover-community/riemann-hypothesis, Alpoge with Claude, certified 21 Nov 2026)"
+OAI_ERH = "OAI.NumberTheory.ERH.extended_riemann_hypothesis (openai/math, 12 Dec 2026; comparator ExtendedRiemannHypothesis.lean; catalogue review: unchecked)"
+OAI_HECKE = "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction (openai/math, 12 Dec 2026; comparator HeckeArtin.lean; existential statement; catalogue review: unchecked)"
+OAI_ARTIN = "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction (openai/math, 12 Dec 2026; comparator HeckeArtin.lean; poles on the critical line not excluded)"
+NONE = "none"
+
+R = []  # rows
+
+
+def row(*vals):
+    assert len(vals) == len(COLS), (vals[0], len(vals))
+    R.append(OrderedDict(zip(COLS, vals)))
+
+
+# ---------------------------------------------------------------------------
+# Part 1. Algorithms and theorems (memo 01, 25 results, with three splits)
+# ---------------------------------------------------------------------------
+row("L01",
+    "Deterministic primality test: an odd n is prime iff it has no Miller witness below c (ln n)^2; running time O~((log n)^4)",
+    "Miller, G. L. Riemann's hypothesis and tests for primality. J. Comput. System Sci. 13 (1976), 300-317",
+    '"assuming the Extended Riemann Hypothesis (ERH)"; Appendix: "(ERH). The zeros of [L(s, chi)] in the critical strip lie on the line" Re s = 1/2, for chi the Legendre and Jacobi symbols and one further character',
+    "Dirichlet", "A",
+    ALP + "; downstream: Bach.prime_iff_no_miller_witness_lt (amrehan/grh-miller, commit e3e573a104d3, constant 2, millerPrime executable)",
+    "[V] scanned PDF read",
+    "Not used by PARI (isprime is APRCL/ECPP; ispseudoprime is Miller-Rabin plus Lucas); implemented in libmiller and det-prime (memo 09)",
+    "miller-deterministic-primality (GRH-Dirichlet, unlocked, lean-verified)",
+    "Miller's ERH names Dirichlet L-functions only. Removing the hypothesis changes certainty and leaves the running time unchanged. Successor: L30 (Qin and Sun 2026).")
+
+row("L02",
+    "Least prime outside a proper subgroup H of (Z/qZ)* is O((log q)^2); least quadratic non-residue mod p is O((log p)^2)",
+    "Ankeny, N. C. The least quadratic non residue. Ann. of Math. 55 (1952), 65-72",
+    '[S] Lamzouri, Li and Soundararajan 2015: "Assuming GRH, Ankeny [1] established that the least prime lying outside a proper subgroup H of (Z/qZ)* is O((log q)^2)"',
+    "Dirichlet", "A",
+    ALP + "; downstream: Bach.bach_char (amrehan/grh-miller; constant 2 implies Ankeny's O-bound); AssumingRH.exists_small_not_mem_subgroup (assuming-rh lean/SmallGenerators.lean, prime modulus)",
+    "[S] secondary (LLS 2015); Ankeny 1952 not read by us nor by the catalogue",
+    "Deterministic Tonelli-Shanks (non-residue search) in any library that documents it; none of PARI, Sage, FLINT documents a dependence",
+    "least-quadratic-nonresidue (GRH-Dirichlet, unlocked, lean-verified)",
+    "Catalogue entry notes that Ankeny's paper was not read there either.")
+
+row("L03",
+    "Explicit witness bound: for a nonprincipal character chi mod m there is a < 2 (ln m)^2 with chi(a) != 1; hence a Miller witness below 2 (ln n)^2 (Theorem 2)",
+    "Bach, E. Explicit bounds for primality testing and related problems. Math. Comp. 55 (1990), 355-380",
+    '[S] Jerabek 2016, Theorem 2.5 (quoting Bach, under GRH_q): "If chi is a nonprincipal quadratic character with modulus n, there exists 0 < a < 2 (ln n)^2 such that chi(a) != 1"; assuming-rh: "Section 3 defines ERH as the statement for all Hecke L-functions. The bound is Theorem 4"',
+    "Dirichlet", "A",
+    ALP + "; downstream: Bach.bach_char (amrehan/grh-miller)",
+    "[S] AMS returned 403; statement taken from Jerabek 2016 and the catalogue",
+    "libmiller, det-prime; the constant 2 is what the Lean millerPrime uses",
+    "least-quadratic-nonresidue; miller-deterministic-primality",
+    "Bach's global ERH is for all Hecke L-functions; Theorem 2 only needs Dirichlet characters. The proof of Theorem 2 must be read to confirm that only Dirichlet L-functions enter its explicit formula [to verify].")
+
+row("L04",
+    "Class group generators: Cl(K) is generated by the prime ideals of norm at most 12 (ln |Delta_K|)^2 (Theorem 4); 6 (ln |Delta|)^2 for quadratic fields [S]",
+    "Bach, E. Explicit bounds for primality testing and related problems. Math. Comp. 55 (1990), 355-380",
+    '[S] Grenie and Molteni 2018: "Assuming Generalized Riemann\'s Hypothesis, Bach proved that the class group may be generated using prime ideals whose norm is bounded by 12 log^2 Delta_K"; alkahest PR 569: "GRH for the Hecke L-functions of the field"; assuming-rh: "Section 3 defines ERH as the statement for all Hecke L-functions"; Allombert, pari-users 6 Dec 2026: "Yes"',
+    "Hecke finite order (characters of Cl(K))", "O",
+    OAI_HECKE + "; no certified artefact",
+    "[S] four secondary sources plus the maintainer's confirmation; primary not read",
+    "PARI bnfinit (parameters c1, c2; Grenie-Molteni c2 = 4), PARI quadclassunit, Magma BachBound, Sage proof=False, CSI-FiSh, Hafner-McCurley descendants",
+    "bach-class-group-generators (GRH-Hecke, still-conditional); class-group-generators-norm-bound-4-01; class-group-generators-norm-bound-below-4",
+    "The trap: K abelian over Q does not help, because class group characters are Hecke characters whose L-functions are dihedral Artin L-functions over Q. Only the genus characters reduce to Dirichlet L-functions (Lemma 1 of the paper).")
+
+row("L05",
+    "Least quadratic non-residue below (log q)^2 for prime q >= 5 (Cor. 1.1); least prime p = a mod q at most (phi(q) log q)^2 for q > 3 (Cor. 1.2)",
+    "Lamzouri, Y., Li, X., Soundararajan, K. Conditional bounds for the least quadratic non-residue and related problems. Math. Comp. 84 (2015), 2391-2412; corrigendum 86 (2017), 2551-2554",
+    '"we assume the truth of the Generalized Riemann Hypothesis" for L(s, chi), chi primitive mod q',
+    "Dirichlet", "A",
+    ALP + "; the explicit constants of LLS are not formalized",
+    "[V] arXiv 1309.3595v3 read",
+    "None documented",
+    "least-prime-in-arithmetic-progression (unlocked); least-quadratic-nonresidue",
+    "Corrigendum of 2017 reported not to affect Cor. 1.2 [S].")
+
+row("L06",
+    "Least prime in an arithmetic progression a mod m is below 2 (m log m)^2; asymptotically (1 + o(1)) (phi(m) log m)^2 (Cor. 3.4, Thm 5.3)",
+    "Bach, E., Sorenson, J. Explicit bounds for primes in residue classes. Math. Comp. 65 (1996), 1717-1735",
+    '[S] Lamzouri, Li and Soundararajan 2015: "Under the assumption of the Generalized Riemann Hypothesis, Bach and Sorenson [4] showed that" P(a, q) <= 2 (q log q)^2',
+    "Dirichlet", "A",
+    ALP + "; statement not formalized",
+    "[S] AMS returned 403",
+    "None documented",
+    "least-prime-in-arithmetic-progression (unlocked)",
+    "Rational case of the paper. The ray class case is L07.")
+
+row("L07",
+    "Least prime ideal of K with a given Artin symbol in an abelian extension L/K: explicit bound of the form (4 log d_L + 2.5 n_L + 5)^2 [constant from memory, to verify] (Thm 3.1 asymptotic, Thm 5.1 explicit)",
+    "Bach, E., Sorenson, J. Explicit bounds for primes in residue classes. Math. Comp. 65 (1996), 1717-1735",
+    '[S] assuming-rh: "The proof factors the Dedekind zeta function of E into Hecke L-functions of characters of the Galois group and assumes the hypothesis for them"; the paper "writes ERH without restating its definition"',
+    "Hecke finite order (ray class characters of K); Dirichlet when K = Q", "O",
+    OAI_HECKE + "; for K = Q and L abelian over Q: " + ALP,
+    "[S] AMS returned 403; constant quoted from memory",
+    "None directly; the analytic input of Proposition 2 (genus lemma) of the paper",
+    "least-prime-ideal-with-given-artin-symbol (ERH-Dedekind, partial)",
+    "Coverage A when L is abelian over Q (the Dedekind zeta of L is a product of Dirichlet L-functions). This is the case used by Proposition 2 with L = Q(sqrt d1, sqrt d2).")
+
+row("L08",
+    "Deterministic construction of irreducible polynomials of degree n over F_p in time polynomial in n and log p",
+    "Shoup, V. New algorithms for finding irreducible polynomials over finite fields. Math. Comp. 54 (1990), 435-447",
+    '[S] inherits Adleman and Lenstra 1986: "give a deterministic algorithm that runs in polynomial time assuming the Extended Riemann Hypothesis"',
+    "Kummer (through Adleman-Lenstra Prop. 3) [I]", "O",
+    OAI_ERH + " applied to the Kummer fields Q(zeta_n, p^(1/l)); or " + OAI_ARTIN,
+    "[S] PDF with Type 3 fonts, no extractable text; [I] for the family",
+    "PARI ffinit uses 'a fast variant of Adleman and Lenstra's algorithm' and documents no GRH (see S06)",
+    "none found",
+    "Shoup also gives an unconditional algorithm with a p^(1/2) factor; which part is conditional must be read in the paper [to verify].")
+
+row("L09",
+    "Least primitive root mod p is O(r^4 (log r + 1)^4 (log p)^2), r = number of distinct prime factors of p - 1 (Theorem 1.3)",
+    "Shoup, V. Searching for primitive roots in finite fields. Math. Comp. 58 (1992), 369-380",
+    '[S] assuming-rh: "Theorem 1.3, proved in Section 6 from Proposition 4.1, a character sum estimate for Dirichlet characters"',
+    "Dirichlet", "A",
+    ALP + "; statement not formalized",
+    "[S] PDF unreadable; catalogue reading",
+    "Primitive-root search in NTT libraries (memo 09 kit); none documents the dependence",
+    "shoup-least-primitive-root (GRH-Dirichlet, unlocked)",
+    "Same paper, Theorem 1.2, is L10 and is not covered.")
+
+row("L10",
+    "Deterministic search for primitive roots in F_(p^2) (Theorem 1.2)",
+    "Shoup, V. Searching for primitive roots in finite fields. Math. Comp. 58 (1992), 369-380",
+    '[S] assuming-rh: "Its proof uses characters of an imaginary quadratic field, so that result is not covered"',
+    "Hecke finite order (characters of an imaginary quadratic field)", "O",
+    OAI_HECKE,
+    "[S] catalogue reading",
+    "None documented",
+    "shoup-least-primitive-root (status note)",
+    "Illustrates one paper with two different families.")
+
+row("L11",
+    "Deterministic construction of non-residues in F_(p^n)",
+    "Buchmann, J., Shoup, V. Constructing nonresidues in finite fields and the Extended Riemann Hypothesis. Math. Comp. 65 (1996), 1311-1326",
+    '[S] title only: "and the Extended Riemann Hypothesis"; text not read',
+    "not determined (Kummer or Hecke expected) [I]", "N",
+    NONE,
+    "[S] title only",
+    "None documented",
+    "none found",
+    "Must be read in a library before any coverage code is assigned.")
+
+row("L12",
+    "Finding irreducible polynomials of degree d over F_p deterministically in (d log p)^c steps; Prop. 3 supplies an auxiliary prime q",
+    "Adleman, L. M., Lenstra, H. W. Finding irreducible polynomials over finite fields. STOC 18 (1986), 350-355",
+    '"Assuming extended Riemann hypothesis, halts within (d log p)^c steps"; Prop. 3: a prime q = 1 (mod n), q < c n^4 (log np)^2, such that "p is inert in the (unique) subfield K of Q(zeta_q) with [K:Q] = n"',
+    "Kummer: Q(zeta_n, p^(1/l) : l | n prime) [I, Lemma 2]", "O",
+    OAI_ERH + " for the Kummer field of Lemma 2; equivalently " + OAI_ARTIN,
+    "[V] statement read (Leiden preprint 1986a); [I] for the family",
+    "PARI ffinit (variant without GRH, S06); Shoup 1990 (L08)",
+    "none (the catalogue's deterministic-polynomial-factoring entry lists Huang, Ronyai and Evdokimov only)",
+    "Lemma 2: p inert in K iff p is not an l-th power mod q for every prime l | n; a Chebotarev condition in a non-abelian Kummer field when n has an odd prime factor. When n is a power of 2 the field is abelian and coverage is A [I]. The shape n^4 (log np)^2 matches (log d_L)^2 for a field of degree at most n^2.")
+
+row("L13",
+    "Factoring f in F_p[x] with abelian Galois group in deterministic polynomial time",
+    "Huang, M.-D. Riemann hypothesis and finding roots over finite fields. STOC 17 (1985), 121-130; Generalized Riemann hypothesis and factoring polynomials over finite fields. J. Algorithms 12 (1991), 464-481",
+    '[S] Ivanyos, Karpinski, Ronyai, Saxena: "showed under GRH that f(x) can be factored in deterministic polynomial time if it has an Abelian Galois group"',
+    "not determined; power non-residues in extension fields point to Kummer or Hecke [I]", "N",
+    NONE,
+    "[S] secondary (IKRS)",
+    "None documented",
+    "deterministic-polynomial-factoring (GRH-Dirichlet and GRH-Hecke, still-conditional)",
+    "Catalogue open question: the abelian case may need less. Read the primary source.")
+
+row("L14",
+    "Nontrivial factor of f in F_p[x] in deterministic time polynomial in the input and in |Gal(f)|",
+    "Ronyai, L. Factoring polynomials over finite fields. J. Algorithms 9 (1988); Galois groups and factoring polynomials over finite fields. SIAM J. Discrete Math. 5 (1992), 345-365; Combinatorica 9 (1989)",
+    '[S] Ivanyos, Karpinski, Ronyai, Saxena: "under GRH one can find a nontrivial factor of f(x) in deterministic polynomial time"',
+    "not determined [I]", "N",
+    NONE,
+    "[S] SIAM returned 403",
+    "None documented",
+    "deterministic-polynomial-factoring",
+    "Family 142 (L38) cites Ronyai 'under GRH'.")
+
+row("L15",
+    "1989: deterministic factoring of solvable polynomials; 1994: factoring in (n^(log n) log q)^O(1) operations",
+    "Evdokimov, S. A. Factorization of a solvable polynomial over finite fields and the generalized Riemann hypothesis. Zap. Nauchn. Sem. LOMI 176 (1989); Factorization of polynomials over finite fields in subexponential time under GRH. ANTS I, LNCS 877 (1994), 209-219",
+    '1989: "Assuming the Generalized Riemann Hypothesis (GRH) we construct a deterministic algorithm"; 1994 [S] IKRS: GRH is used so that "one can find primitive r-th nonresidues" in k',
+    "not determined (Dirichlet when k = F_p; Kummer or Hecke when k is an extension field) [I]", "N",
+    "For the prime-field subcase only: " + ALP + " [I]",
+    "[V] 1989 (mathnet.ru); [S] 1994 (Springer blocked)",
+    "None documented",
+    "deterministic-polynomial-factoring",
+    "Coded N because the family for extension fields is not determined from the primary source; A for the prime-field subcase is an inference.")
+
+row("L16",
+    "Class group of an imaginary quadratic field in expected time L_Delta[1/2, sqrt 2]",
+    "Hafner, J. L., McCurley, K. S. A rigorous subexponential algorithm for computation of class groups. J. Amer. Math. Soc. 2 (1989), 837-850",
+    '[S] assuming-rh: "Theorem 2 (generators of the class group, quoted from Schoof)"; the paper "does not say which L-functions its ERH covers"',
+    "Hecke finite order (characters of Cl(K))", "O",
+    OAI_HECKE,
+    "[S] AMS returned 403",
+    "PARI quadclassunit (Buchmann and McCurley style relation search)",
+    "hafner-mccurley-class-groups (GRH-Hecke, still-conditional)",
+    "The catalogue records that Schoof's proof of the generator bound was not read.")
+
+row("L17",
+    "Subexponential computation of class group and regulator of a general number field",
+    "Buchmann, J. A subexponential algorithm for the determination of class groups and regulators of algebraic number fields. Sem. Theor. Nombres Paris 1988-89, Progr. Math. 91 (1990), 27-41",
+    '[S] "under GRH"; two uses: Bach Theorem 4 and the residue of zeta_K at s = 1',
+    "Hecke finite order (generators) and Dedekind general (residue)", "O",
+    OAI_HECKE + " and " + OAI_ERH,
+    "[S] not read",
+    "PARI bnfinit implements this algorithm (S01, S02)",
+    "none found",
+    "The residue step alone is A for K abelian over Q (Page, pari-users 6 Dec 2026).")
+
+row("L18",
+    "Provable subexponential computation of class groups and unit groups of arbitrary number fields (Theorem 1.3)",
+    "de Boer, K., Pellet-Mary, A., Wesolowski, B. Rigorous methods for computational number theory. arXiv 2512.01588v2 (2026)",
+    '"assuming the Extended Riemann Hypothesis (ERH)"; [S] assuming-rh: "its Extended Riemann Hypothesis means the Riemann Hypothesis for Hecke L-functions", needed "for all Hecke characters of K"',
+    "Hecke (all Hecke characters of K, finite order not stated) and Dedekind general", "O",
+    OAI_HECKE + " covers finite-order characters only; if infinite-order characters are needed, no 2026 artefact covers them [to verify]",
+    "[V] abstract read; Section 2.2 not read",
+    "Candidate replacement for the heuristic parts of bnfinit",
+    "class-group-unit-group-subexponential-all-number-fields (GRH-Hecke, still-conditional)",
+    "Fidelity gap: the OpenAI HeckeCharacter structure requires finite order.")
+
+row("L19",
+    "Effective Chebotarev density theorem: pi_C(x) = (|C|/|G|) li(x) + O(x^(1/2) log(d_L x^(n_L)))",
+    "Lagarias, J. C., Odlyzko, A. M. Effective versions of the Chebotarev density theorem. Algebraic Number Fields (Durham 1975), Academic Press (1977), 409-464",
+    '[S] arXiv 2508.09480: "The Generalized Riemann Hypothesis (GRH) is the assertion that within the critical strip" the zeros of zeta_L lie on Re s = 1/2',
+    "Dedekind general (zeta_L of the Galois extension)", "O",
+    OAI_ERH + " (direct match of statement shape)",
+    "[S] not read",
+    "Tool behind Koiran, Burgisser, Adleman-Lenstra type bounds and Sutherland's CRT method",
+    "effective-chebotarev (ERH-Dedekind, partial)",
+    "Coverage A when L is abelian over Q, where the theorem reduces to primes in arithmetic progressions.")
+
+row("L20",
+    "Artin's primitive root conjecture with Artin's density",
+    "Hooley, C. On Artin's conjecture. J. Reine Angew. Math. 225 (1967), 209-220",
+    '[S] Moree (arXiv math/0412262): "if the Riemann Hypothesis holds for the number fields Q(zeta_k, g^(1/k)) with k squarefree, then"',
+    "Kummer (Dedekind zeta of Q(zeta_k, g^(1/k)))", "O",
+    OAI_ERH + " applied to each Kummer field",
+    "[S] read in Moree's survey; Hooley's paper not read",
+    "None",
+    "artin-primitive-root-conjecture (ERH-Dedekind, still-conditional)",
+    "The canonical Kummer case; the catalogue read Hooley in a Russian translation.")
+
+row("L21",
+    "Hilbert's Nullstellensatz over C is in RP^NP, hence in Pi_2 (journal); in AM (DIMACS TR 96-27)",
+    "Koiran, P. Hilbert's Nullstellensatz is in the polynomial hierarchy. J. Complexity 12 (1996), 273-286; DIMACS TR 96-27",
+    '"if the Generalized Riemann Hypothesis is true, [HN] is in the second level of the polynomial hierarchy (in fact, this problem is in RP^NP)"; Theorem 9 "relies on GRH through an effective version of the Chebotarev density theorem (Lagarias and Odlyzko, 1977) (in fact, only the effective prime ideal theorem is used)"',
+    "Dedekind general (zeta_K, K = Q[X]/(f), degree up to exponential in the input)", "O",
+    OAI_ERH,
+    "[V] journal PDF read",
+    "None",
+    "nullstellensatz-polynomial-hierarchy (ERH-Dedekind, still-conditional); parametric-nullstellensatz-in-am",
+    "The published class is RP^NP; AM is in the revised report. Alderliefste (L41) and Rojas-Zhu (L42) weaken the hypothesis.")
+
+row("L22",
+    "If VP_C = VNP_C then nonuniform NC and PH coincide and PH collapses to its second level (characteristic 0 under GRH)",
+    "Burgisser, P. Cook's versus Valiant's hypothesis. Theoret. Comput. Sci. 235 (2000), 71-88; DMTCS 3 (1999)",
+    '"in the second case [characteristic zero] we assume a generalized Riemann hypothesis"',
+    "Dedekind general (inherits Koiran's prime-density estimate) [I]", "O",
+    OAI_ERH,
+    "[V] DMTCS 1999; [S] TCS 2000 (ScienceDirect 403); [I] family",
+    "None",
+    "none found",
+    "Under Anthropic's VP != VNP (23 Nov 2026) the antecedent is false and the statement is vacuous; the contrapositive has a known conclusion.")
+
+row("L23",
+    "VP_nb = VNP_nb iff VP = VNP over C, under GRH in characteristic zero",
+    "Koiran, P., Perifel, S. Interpolation in Valiant's theory. Comput. Complexity 20 (2011), 1-20",
+    '[S] "under GRH" in characteristic zero (reading of the pit_hn_corollaries note; primary not read)',
+    "presumably Dedekind general [I]", "O",
+    OAI_ERH + " [to verify]",
+    "[S] not read; [I] family",
+    "None",
+    "none found",
+    "Which GRH is used must be read in the paper [to verify].")
+
+row("L24",
+    "Integer factoring is in PPA and in PPP by deterministic reductions",
+    "Jerabek, E. Integer factoring and modular square roots. J. Comput. System Sci. 82 (2016), 380-394; arXiv 1207.5220",
+    '"Both reductions can be derandomized under the assumption of the generalized Riemann hypothesis"; "Let GRH_q denote the special case of GRH for quadratic characters"',
+    "Dirichlet (quadratic characters)", "A",
+    ALP + "; ingredient Bach.bach_char formalized; the derandomized reductions are not",
+    "[V] arXiv read",
+    "None",
+    "integer-factoring-in-ppa-and-pwpp (GRH-Dirichlet, unlocked)",
+    "Model row: the author names the exact special case he needs.")
+
+row("L25",
+    "Quantum polynomial-time class group, unit group and principal ideal problem in arbitrary degree; Props. 8 and 9 use GRH for generation by norms at most 48 (ln |Delta|)^2",
+    "Biasse, J.-F., Song, F. Efficient quantum algorithms for computing class groups and solving the principal ideal problem in arbitrary degree number fields. SODA 2016; arXiv 2510.02280v2 (2025)",
+    '"Under the Generalized Riemann Hypothesis, Algorithm 5 [7] is correct and runs in polynomial time"',
+    "Hecke finite order (class group generation) and Dedekind general", "O",
+    OAI_HECKE + " and " + OAI_ERH,
+    "[V] arXiv v2 read",
+    "None (quantum)",
+    "none found",
+    "The S-unit and PIP parts are stated without GRH.")
+
+row("L26",
+    "Any nontrivial subgroup H of G = (Z/mZ)* is generated by the primes p with p mod m in H and p at most 16 ([G:H] log m)^2 (Theorem 1.3, K = Q)",
+    "Wesolowski, B. Generating subgroups of ray class groups with small prime ideals. ANTS XIII, Open Book Series 2 (2019), 461-478; arXiv 1807.01561",
+    '"The ERH implies that all Hecke L-functions are zero-free in the half-plane Re(s) > 1/2"',
+    "Dirichlet (ray class characters of Q)", "A",
+    ALP + "; statement not formalized",
+    "[V] arXiv read",
+    "None",
+    "ray-class-subgroup-generators-small-primes (GRH-Hecke, partial)",
+    "Catalogue notes that the K = Q derivation cites Bach's Theorem 3, whose hypothesis was not checked there [to verify].")
+
+row("L27",
+    "Subgroups of ray class groups of a number field K generated by prime ideals of small norm (Theorem 1.2, general K)",
+    "Wesolowski, B. Generating subgroups of ray class groups with small prime ideals. ANTS XIII, Open Book Series 2 (2019), 461-478; arXiv 1807.01561",
+    '"The ERH implies that all Hecke L-functions are zero-free in the half-plane Re(s) > 1/2"',
+    "Hecke finite order (ray class characters of K)", "O",
+    OAI_HECKE,
+    "[V] arXiv read",
+    "Used in lattice-based cryptanalysis (ideal-SVP reductions)",
+    "ray-class-subgroup-generators-small-primes",
+    "Same paper as L26; the family depends on the base field.")
+
+row("L28",
+    "Security parameters for cryptosystems in class groups of imaginary quadratic orders, derived from the Hafner-McCurley running time",
+    "Hamdy, S., Moller, B. Security of cryptosystems based on class groups of imaginary quadratic orders. ASIACRYPT 2000, LNCS 1976, 234-247",
+    "Not read; inherits the hypothesis of Hafner-McCurley and Bach Theorem 4 [I]",
+    "Hecke finite order [I]", "O",
+    OAI_HECKE,
+    "[S] Springer blocked; [I]",
+    "Parameter choices in class-group cryptography",
+    "none found",
+    "A coverage code here is an inference about an inheritance.")
+
+row("L29",
+    "CSI-FiSh: class group of the CSIDH-512 order computed, enabling signatures",
+    "Beullens, W., Kleinjung, T., Vercauteren, F. CSI-FiSh: efficient isogeny based signatures through class group computations. ASIACRYPT 2019, LNCS 11921, 227-247",
+    '"We now assume that the ideal classes of the prime ideals in F generate the class group. [...] it follows from GRH if F is chosen appropriately"',
+    "Hecke finite order (class group of an imaginary quadratic order)", "O",
+    OAI_HECKE,
+    "[V] PDF read",
+    "CSI-FiSh reference implementation; CSIDH parameter sets",
+    "none found (quantum-subexponential-isogeny-construction is the related Childs-Jao-Soukharev entry)",
+    "The computed structure can be certified by other means; the running-time claim is what GRH supports.")
+
+row("L30",
+    "Deterministic primality test in almost cubic time",
+    "Qin, Y., Sun, Z. [title as posted]. arXiv 2612.17054 (10 Dec 2026)",
+    '"Under the generalized Riemann hypothesis for Dirichlet L-functions (GRH)"',
+    "Dirichlet", "A",
+    ALP + "; statement not formalized",
+    "[V] arXiv read",
+    "None yet",
+    "none found",
+    "Posted 20 days after the certified proof; still written as conditional and does not cite Alpoge. Certainty changes, running time does not.")
+
+# ---------------------------------------------------------------------------
+# Part 2. Prime distribution bounds under RH (retos/01, section 3)
+# ---------------------------------------------------------------------------
+row("L31",
+    "|pi(x) - li(x)| < sqrt(x) log x / (8 pi) for x >= 2657; |psi(x) - x| < sqrt(x) (log x)^2 / (8 pi) for x >= 73.2; |theta(x) - x| likewise for x >= 599 (Cor. 1, (6.18))",
+    "Schoenfeld, L. Sharper bounds for the Chebyshev functions theta(x) and psi(x). II. Math. Comp. 30 (1976), 337-360",
+    "[S] stated under RH; constants and thresholds agree across Wikipedia, Buthe (arXiv 1410.7015), Lee and Nosal (eq. (1)), the catalogue and the schoenfeld-rh README; primary not read",
+    "Riemann zeta (RH)", "A",
+    RHL + "; downstream: Schoenfeld.schoenfeld_of_RH and schoenfeld_statement (senamakel/schoenfeld-rh; 24 native_decide per README, 23 per catalogue); axiom-clean weak version schoenfeld_weak_of_RH with constant 9/20",
+    "[S] AMS returned 403",
+    "None (prime counting codes do not use it)",
+    "schoenfeld-prime-counting-error (RH, unlocked, ai-classified; not lean-verified because of native_decide)",
+    "Discrepancy in the native_decide count between README (24) and catalogue (23) [to verify].")
+
+row("L32",
+    "p_(n+1) - p_n = O(sqrt(p_n) log p_n)",
+    "Cramer, H. Some theorems concerning prime numbers. Ark. Mat. Astr. Fys. 15, no. 5 (1920), 1-32",
+    "[S] under RH, as cited by Carneiro, Milinovich and Soundararajan (ref. [14]); primary not read",
+    "Riemann zeta (RH)", "A",
+    RHL + "; downstream: Cramer.cramer_of_RH and cramer_gapBound (senamakel/cramer-rh, commit c465db4c64dc)",
+    "[S] secondary (CMS 2019)",
+    "None",
+    "cramer-prime-gap-bound (RH, unlocked, lean-verified)",
+    "Wikipedia dates the conditional result 1936; CMS and the catalogue cite 1920.")
+
+row("L33",
+    "A prime in (x - (4/pi) sqrt(x) log x, x] for every x >= 2 (Theorem 2)",
+    "Dudek, A. W. On the Riemann hypothesis and the difference between primes. Int. J. Number Theory 11 (2015), 771-778; arXiv 1402.6417",
+    "Abstract: the result is proved assuming the Riemann hypothesis",
+    "Riemann zeta (RH)", "A",
+    RHL + "; downstream: AssumingRH.dudek_of_RH (assuming-rh lean/Dudek.lean) resting on Cramer.primeInShortInterval_107_of_RH (senamakel/cramer-rh)",
+    "[V] abstract read",
+    "next_prime worst-case bound (memo 09 kit)",
+    "dudek-primes-short-intervals (RH, unlocked, lean-verified)",
+    "Dudek's primes-between-cubes result (arXiv 1401.4233) is unconditional and must not be confused with this one.")
+
+row("L34",
+    "A prime in (x, x + c(x) sqrt(x) log x] with c(x) = 1 + 4 / log x (Theorem 1.1)",
+    "Dudek, A. W., Grenie, L., Molteni, G. Primes in explicit short intervals on RH. Int. J. Number Theory 12 (2016), 1391-1407",
+    "[S] under RH, as cited by Carneiro, Milinovich and Soundararajan; primary not read",
+    "Riemann zeta (RH)", "A",
+    RHL + "; statement not formalized",
+    "[S] secondary (CMS 2019)",
+    "None",
+    "primes-short-intervals-dudek-grenie-molteni (RH, unlocked)",
+    "")
+
+row("L35",
+    "Theorem 5: a prime in [x, x + (22/25) sqrt(x) log x] for x >= 4; Corollary 4: limsup (p_(n+1) - p_n) / (sqrt(p_n) log p_n) < 21/25",
+    "Carneiro, E., Milinovich, M. B., Soundararajan, K. Fourier optimization and prime gaps. Comment. Math. Helv. 94 (2019), 533-568; arXiv 1708.04122",
+    '"Assume the Riemann hypothesis. Then, for x >= 4, there is always a prime number in the interval [x, x + (22/25) sqrt(x) log x]"',
+    "Riemann zeta (RH)", "A",
+    RHL + "; downstream: Cramer.cmsPrimeInterval_of_RH and cramer_cmsPrimeInterval (senamakel/cramer-rh)",
+    "[V] ar5iv read",
+    "next_prime worst-case bound (memo 09 kit)",
+    "prime-gaps-limsup-below-21-25-sqrt-p-log-p; dudek-primes-short-intervals (status note)",
+    "The proof reduces to x >= 4 * 10^18 by the verification of gaps below (log p)^2 up to that height.")
+
+row("L36",
+    "A prime in [x^(2 + delta), (x + 1)^(2 + delta)] for every real x >= 1 when delta >= 1/4, and for x >= x_0(delta) when 0 < delta < 1/4 (Theorem 1.2)",
+    "Chamberland, M., Straub, A. Weakening the Legendre conjecture. arXiv 2602.22502 (26 Feb 2026)",
+    "Abstract: under the Riemann hypothesis, combining CMS 2019 with the computation of Sorenson and Webster",
+    "Riemann zeta (RH)", "A",
+    RHL + "; statement not formalized",
+    "[V] abstract read",
+    "None",
+    "primes-between-consecutive-powers-above-squares (RH, unlocked)",
+    "With delta = 1 this gives a prime between n^3 and (n+1)^3 for every n >= 1 [I].")
+
+row("L37",
+    "|p_n - li^(-1)(n)| < (1/pi) sqrt(n) (log n)^(5/2) for n >= 11; the bound is equivalent to RH (Theorem 6.2)",
+    "Arias de Reyna, J., Toulisse, J. The n-th prime asymptotically. J. Theor. Nombres Bordeaux 25 (2013), 521-555; arXiv 1203.5413",
+    "[S] under RH; the explicit constant comes from the catalogue, the arXiv abstract does not state it",
+    "Riemann zeta (RH)", "A",
+    RHL + "; statement not formalized",
+    "[S] abstract read; constant from the catalogue",
+    "None",
+    "nth-prime-inverse-logarithmic-integral-explicit-bound (RH, unlocked)",
+    "")
+
+# ---------------------------------------------------------------------------
+# Part 3. OpenAI families 142 and 029 (memo 10)
+# ---------------------------------------------------------------------------
+row("L38",
+    "Unconditional deterministic factorization of any f in F_p[x] in O(((n + 1) log_2 p)^(10^12)) bit operations (Theorem 1.1)",
+    "OpenAI. Deterministic Polynomial Factorization over Prime Fields. openai/math preprint, family 142, 4 Oct 2026",
+    'No hypothesis claimed. Analytic input Theorem 11.1 = [21, Theorem 1.2]: "For every cyclotomic number field K containing the twelfth roots of unity, and every finite-order Hecke character chi of K, the Hecke L-function L_K(s, chi) has no zero in Re s > 1 - delta, delta = 10^(-6)"',
+    "Hecke finite order over cyclotomic fields (zero-free strip, weaker than GRH)", "X",
+    NONE + " (lean_doc 0; 0 of 1 results formalized)",
+    "[V] PDF pp. 1-6 and 44-48 read",
+    "None (exponent 10^12)",
+    "none found",
+    "Exposure 6: rests on 5 unformalized ancestors including family 029 (L40). Imran (arXiv 2608.30340) and Spaenlehauer (arXiv 2610.32508) cite it as unverified. Zero descendants in the corpus.")
+
+row("L39",
+    "The algebraic reduction (Theorem 1.2) alone gives deterministic polynomial-time factorization under GRH for finite-order Hecke L-functions",
+    "OpenAI. Deterministic Polynomial Factorization over Prime Fields. openai/math preprint, family 142, 4 Oct 2026",
+    '"GRH for finite-order Hecke L-functions places their nontrivial zeros on Re s = 1/2, and therefore implies the strip used above. Thus the reduction yields deterministic polynomial-time factorization under GRH independently of the companion\'s proof of Theorem 11.1"',
+    "Hecke finite order (cyclotomic fields with zeta_12)", "O",
+    OAI_HECKE + "; the reduction itself has no Lean",
+    "[V] PDF read",
+    "None",
+    "none found",
+    "The same manuscript appears under X (L38) and O (L39): the only algorithm in the corpus that removes the hypothesis does so on an unformalized analytic input.")
+
+row("L40",
+    "Artin's primitive root conjecture for every admissible integer base, unconditionally; contains the uniform zero-free strip Theorem 1.2",
+    "OpenAI. Primitive roots for every admissible integer base. openai/math preprint, family 029, 4 Oct 2026",
+    "[S] No hypothesis claimed; Theorem 1.2 (quoted in L38) is proved there; read through the quotation in family 142 and the dataset CONTENTS.md",
+    "Hecke finite order over cyclotomic fields", "X",
+    NONE + " (0 of 2 results formalized)",
+    "[S] via family 142 and data/raw/openai_math/CONTENTS.md",
+    "None",
+    "artin-primitive-root-conjecture (the catalogue does not record this claim)",
+    "Exposure 5; 4 unformalized ancestors; 1 descendant (family 142). Would supersede Hooley (L20) if accepted.")
+
+# ---------------------------------------------------------------------------
+# Part 4. Related complexity rows (memo 02)
+# ---------------------------------------------------------------------------
+row("L41",
+    "HN_C in AM from a common zero-free half-plane for all Dedekind zeta functions (no GRH)",
+    "Alderliefste. [AI-generated note]. Hexagon hexagon:2611.01018v2 (25 Nov 2026; v2 2 Dec 2026), cs.CC, labelled 'Primarily AI-generated text'",
+    "[S] a zero-free half-plane Re s > 7/8 (Hu) or Re s > 31/32 (Cureton and Thorner) for every Dedekind zeta function",
+    "Dedekind general (zero-free half-plane)", "O",
+    OAI_ERH + " implies the half-plane; the Hexagon note itself has no Lean",
+    "[S] Hexagon listing read; proof not checked",
+    "None",
+    "none found",
+    "Weakens Koiran's hypothesis (L21). AI-generated and unreviewed.")
+
+row("L42",
+    "Dimension of complex algebraic sets in P^(NP^NP) under the Minimalist Dedekind Zero Hypothesis",
+    "Rojas, J. M., Zhu, Y. Dedekind zeta zeroes and faster complex dimension computation. Preprint (2018)",
+    "[S] assuming-rh: a zero-free region of the shape beta >= 1 - 1 / ((log(d log(3 Delta)))^C log(|gamma| + 2)) for every Dedekind zeta function, plus two clauses on real zeros and small |gamma|",
+    "Dedekind general (zero-free region)", "O",
+    OAI_ERH + " implies the region",
+    "[S] catalogue reading",
+    "None",
+    "complex-dimension-polynomial-hierarchy-zero-free-region (ERH-Dedekind, still-conditional)",
+    "Weaker conclusion than Koiran under a weaker hypothesis.")
+
+# ---------------------------------------------------------------------------
+# Part 5. Software
+# ---------------------------------------------------------------------------
+row("S01",
+    "PARI/GP bnfinit, step 1: factor base generates Cl(K) (Buchmann's algorithm with Bach / Grenie-Molteni bound)",
+    "PARI/GP documentation, General number fields, bnfinit (dochtml, read 13 Dec 2026)",
+    '"The result is conditional on the GRH, hence any output from functions requiring a bnf may be wrong"; "We want S(B1) to generate Cl(K) and hope that S(B2) can be proven to generate Cl(K)"; "the algorithm increases them until one can prove under GRH that S(B2) generates Cl(K)"; "A uniform result of Grenie and Molteni says that c2 = 4 is always suitable"',
+    "Hecke finite order (characters of Cl(K))", "O",
+    OAI_HECKE,
+    "[V] documentation read; [V] Allombert, pari-users 6 Dec 2026",
+    "PARI/GP bnfinit; every function taking a bnf (bnfisprincipal, bnfisnorm, bnfisunit, ...)",
+    "Software caveats page (ai-classified)",
+    "Allombert, 6 Dec 2026, to the Hecke description: 'Yes'. Proposed flag: GRH-Hecke-claimed.")
+
+row("S02",
+    "PARI/GP bnfinit, step 2: residue of zeta_K at s = 1 to fix the number of Euler factors",
+    "pari-users thread of 6 Dec 2026 (msg00003, msg00005); not described in the bnfinit documentation page",
+    'Allombert: "there is another use of the GRH: to compute the residue of the Dedekind zeta function with the required accuracy with the right number of Euler Factor"; Page: "this computation only assumes RH for the Dedekind zeta function. Therefore, this part of the computation is now unconditionally valid for every number field that is abelian over Q"',
+    "Dedekind general; Dedekind abelian for K abelian over Q", "O",
+    OAI_ERH + "; for K abelian over Q: " + ALP + " (zeta_K is a product of Dirichlet L-functions)",
+    "[V] thread read in full",
+    "PARI/GP bnfinit",
+    "Software caveats page does not separate the two uses",
+    "Coverage A for abelian K. The two uses of GRH in bnfinit must be labelled separately. Proposed flag for this step: ERH-Dedekind-claimed, with RH-Dirichlet-certified for abelian K.")
+
+row("S03",
+    "PARI/GP quadclassunit: class group and regulator of a quadratic field",
+    "PARI/GP documentation, Arithmetic functions, quadclassunit (read 13 Dec 2026)",
+    '"By default, the results are conditional on the GRH"',
+    "Hecke finite order (characters of Cl(K), K quadratic)", "O",
+    OAI_HECKE + "; the odd-index part: " + ALP + " via Lemma 1 and Proposition 2",
+    "[V] documentation read",
+    "PARI/GP quadclassunit; Sage QuadraticField.class_group(proof=False)",
+    "Software caveats page",
+    "Quadratic does not mean covered (the trap). Under certified Dirichlet GRH the small primes generate a subgroup of odd index (Lemma 1 with Proposition 2), nothing more.")
+
+row("S04",
+    "PARI/GP bnfcertify: removes the GRH assumption from a bnf",
+    "PARI/GP documentation, General number fields, bnfcertify (read 13 Dec 2026)",
+    '"checks whether the result is correct, i.e. whether it is possible to remove the assumption of the Generalized Riemann Hypothesis"',
+    "none (unconditional check)", "U",
+    "not applicable",
+    "[V] documentation read",
+    "PARI/GP bnfcertify; Sage proof=True path",
+    "Software caveats page",
+    "Still needed after the 2026 proofs for every non-abelian field and for class group generation in every field. Hoshi and Iida (arXiv 2603.18802) use it field by field.")
+
+row("S05",
+    "PARI/GP isprime (APRCL and ECPP) and ispseudoprime (Miller-Rabin plus Lucas)",
+    "PARI/GP documentation, Arithmetic functions, isprime and ispseudoprime (read 13 Dec 2026)",
+    "No Riemann-type hypothesis is stated for isprime; ispseudoprime is probabilistic",
+    "none", "U",
+    "not applicable",
+    "[V] documentation read",
+    "PARI/GP isprime, ispseudoprime",
+    "none",
+    "Miller's deterministic bound (L01, L03) is not used by PARI; the practical effect of certifying it on PARI is nil.")
+
+row("S06",
+    "PARI/GP ffinit: irreducible polynomial over F_p of given degree",
+    "PARI/GP documentation, ffinit (read 13 Dec 2026)",
+    '"a fast variant of Adleman and Lenstra\'s algorithm"; no GRH stated',
+    "none", "U",
+    "not applicable",
+    "[V] documentation read",
+    "PARI/GP ffinit",
+    "none",
+    "Contrast with L08 and L12: the implemented variant does not carry the hypothesis of the original analysis.")
+
+row("S07",
+    "SageMath NumberField.class_group(proof=False) and unit_group(proof=False)",
+    "SageMath documentation, number_field, class_group, unit_group, hilbert_symbol_negative_at_S (read 13 Dec 2026)",
+    '"Unlike in PARI/GP, class group computations in Sage do not by default assume the Generalized Riemann Hypothesis"; proof=False: "assume the GRH in computing the class group"; "It can easily take 1000s of times longer to do computations with proof=True (the default)"; hilbert_symbol_negative_at_S: "class and unit groups are computed using the generalized Riemann hypothesis. If it is false, this may result in an infinite loop"',
+    "Hecke finite order and Dedekind general (wraps PARI bnfinit)", "O",
+    OAI_HECKE + " and " + OAI_ERH,
+    "[V] documentation read",
+    "SageMath class_group, unit_group, S_class_group, hilbert_symbol_negative_at_S",
+    "Software caveats page",
+    "Zero issues mentioning GRH since 15 Nov 2026. Proposed flag: proof='GRH-Hecke-claimed' in place of the boolean.")
+
+row("S08",
+    "Magma ClassGroup(K : Proof := \"GRH\") and BachBound",
+    "Magma Handbook 2.19.8 (mirror math.uzh.ch; the current handbook refused the connection); Elsenhans and Voight, arXiv 2510.05501",
+    '"If Proof := "Full" (the default) a guaranteed result is computed"; with Proof := "GRH", "The result will hence be correct under the GRH"; BachBound "(proven under GRH)"; Elsenhans and Voight: "Calling ClassGroup with proof level GRH will result in a GRH-conditional rigorous computation"',
+    "Hecke finite order (characters of Cl(K))", "O",
+    OAI_HECKE,
+    "[V] old handbook read; current version not read",
+    "Magma ClassGroup, BachBound, and everything downstream of a GRH-level class group",
+    "Software caveats page (reports fixes in version 2.29)",
+    "Elsenhans and Voight: 'There is no known unconditional bound for the norms of a set of generators'. Proposed flag: Proof := \"GRH-Hecke-claimed\".")
+
+row("S09",
+    "FLINT fmpz_is_prime (returns a proof) and aprcl (Jacobi sums)",
+    "FLINT documentation, fmpz and aprcl modules (read 13 Dec 2026)",
+    "No Riemann-type hypothesis stated",
+    "none", "U",
+    "not applicable",
+    "[V] documentation read",
+    "FLINT fmpz_is_prime, aprcl; Hecke.jl (no GRH issues)",
+    "none",
+    "Listed for contrast: integer primality in the main libraries is already unconditional.")
+
+
+# ---------------------------------------------------------------------------
+# Writers
+# ---------------------------------------------------------------------------
+def write_csv(path):
+    with io.open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS, quoting=csv.QUOTE_ALL)
+        w.writeheader()
+        for r in R:
+            w.writerow(r)
+
+
+def md_cell(s):
+    return s.replace("|", "/").replace("\n", " ")
+
+
+def write_md(path, summary):
+    lines = []
+    lines.append("# Ledger: which Riemann hypothesis does each result need, and which 2026 artefact covers it")
+    lines.append("")
+    lines.append("Generated by `build_ledger.py` from the same row list as `ledger.csv`. Column meanings and the coverage codes are in `schema.md`. Snapshot of 13 December 2026. Every hypothesis in quotation marks is quoted verbatim from the source named in the cell; cells beginning with [S] quote a secondary source. Grades: [V] primary source read; [S] secondary source; [I] inference of the auditor.")
+    lines.append("")
+    lines.append("## Counts by coverage code")
+    lines.append("")
+    lines.append("| Code | Meaning | Rows |")
+    lines.append("|---|---|---|")
+    meaning = {"A": "certified (Alpoge with Claude, Dirichlet L-functions)",
+               "O": "OpenAI claim with Lean, review unchecked (Dedekind, Hecke, Artin)",
+               "X": "OpenAI claim without Lean",
+               "N": "no artefact, or family not determined",
+               "U": "no Riemann-type hypothesis used (listed for contrast; not a coverage code)"}
+    for code in ["A", "O", "X", "N", "U"]:
+        lines.append("| %s | %s | %d |" % (code, meaning[code], summary["by_code"].get(code, 0)))
+    lines.append("")
+    lines.append("## Rows")
+    lines.append("")
+    lines.append("| " + " | ".join(COLS) + " |")
+    lines.append("|" + "---|" * len(COLS))
+    for r in R:
+        lines.append("| " + " | ".join(md_cell(r[c]) for c in COLS) + " |")
+    lines.append("")
+    with io.open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def family_key(fam):
+    f = fam.lower()
+    if f.startswith("none") or f.startswith("not applicable"):
+        return "none (unconditional routine)"
+    if "not determined" in f:
+        return "not determined"
+    if "riemann zeta" in f:
+        return "Riemann zeta (RH)"
+    if f.startswith("dirichlet"):
+        return "Dirichlet"
+    if f.startswith("kummer"):
+        return "Kummer (Dedekind zeta of Kummer fields)"
+    if f.startswith("hecke"):
+        return "Hecke finite order"
+    if f.startswith("dedekind general"):
+        return "Dedekind general"
+    if f.startswith("dedekind abelian"):
+        return "Dedekind abelian"
+    if f.startswith("presumably dedekind"):
+        return "Dedekind general"
+    return fam
+
+
+def summarize():
+    by_code = Counter(r["coverage"] for r in R)
+    by_family = Counter(family_key(r["family"]) for r in R)
+    by_both = Counter((r["coverage"], family_key(r["family"])) for r in R)
+    by_grade = Counter(r["grade"][:3] for r in R)
+    return {"by_code": by_code, "by_family": by_family, "by_both": by_both,
+            "by_grade": by_grade}
+
+
+def write_summary(path, s):
+    with io.open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["table", "key1", "key2", "count"])
+        for code in ["A", "O", "X", "N", "U"]:
+            w.writerow(["by_code", code, "", s["by_code"].get(code, 0)])
+        for fam, n in sorted(s["by_family"].items()):
+            w.writerow(["by_family", fam, "", n])
+        for (code, fam), n in sorted(s["by_both"].items()):
+            w.writerow(["by_code_and_family", code, fam, n])
+        for g, n in sorted(s["by_grade"].items()):
+            w.writerow(["by_leading_grade", g, "", n])
+        w.writerow(["total_rows", "", "", len(R)])
+
+
+if __name__ == "__main__":
+    s = summarize()
+    write_csv(os.path.join(HERE, "ledger.csv"))
+    write_md(os.path.join(HERE, "ledger.md"), s)
+    write_summary(os.path.join(HERE, "coverage_summary.csv"), s)
+    print("rows:", len(R))
+    print("by code:", dict(s["by_code"]))
+    print("by family:", dict(s["by_family"]))
+    print("by leading grade:", dict(s["by_grade"]))
+    for (code, fam), n in sorted(s["by_both"].items()):
+        print("  %s x %s: %d" % (code, fam, n))

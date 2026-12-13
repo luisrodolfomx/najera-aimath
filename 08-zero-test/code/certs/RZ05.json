@@ -1,0 +1,343 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 67,
+  "text": "(exp((exp((exp((3/2)) + exp(1))) + exp(exp(log(5))))) - (exp(exp((exp((3/2)) + exp(1)))) * exp(exp(exp(log(5))))))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 5,
+   "kind": "exp",
+   "args": [
+    4
+   ]
+  },
+  {
+   "id": 54,
+   "kind": "alg",
+   "value": "Rational(3, 2)",
+   "text": "3/2"
+  },
+  {
+   "id": 55,
+   "kind": "exp",
+   "args": [
+    54
+   ]
+  },
+  {
+   "id": 56,
+   "kind": "add",
+   "args": [
+    55,
+    5
+   ]
+  },
+  {
+   "id": 57,
+   "kind": "exp",
+   "args": [
+    56
+   ]
+  },
+  {
+   "id": 58,
+   "kind": "alg",
+   "value": "Integer(5)",
+   "text": "5"
+  },
+  {
+   "id": 59,
+   "kind": "log",
+   "args": [
+    58
+   ]
+  },
+  {
+   "id": 60,
+   "kind": "exp",
+   "args": [
+    59
+   ]
+  },
+  {
+   "id": 61,
+   "kind": "exp",
+   "args": [
+    60
+   ]
+  },
+  {
+   "id": 62,
+   "kind": "add",
+   "args": [
+    57,
+    61
+   ]
+  },
+  {
+   "id": 63,
+   "kind": "exp",
+   "args": [
+    62
+   ]
+  },
+  {
+   "id": 64,
+   "kind": "exp",
+   "args": [
+    57
+   ]
+  },
+  {
+   "id": 65,
+   "kind": "exp",
+   "args": [
+    61
+   ]
+  },
+  {
+   "id": 66,
+   "kind": "mul",
+   "args": [
+    64,
+    65
+   ]
+  },
+  {
+   "id": 67,
+   "kind": "sub",
+   "args": [
+    63,
+    66
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 59,
+   "role": "log_argument",
+   "child": 58,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 58,
+     "text": "5"
+    },
+    "dag": [
+     {
+      "id": 58,
+      "kind": "alg",
+      "value": "Integer(5)",
+      "text": "5"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "5.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    3,
+    -2
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    55
+   ],
+   "eliminated": 55,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "3/2"
+   ],
+   "elimination": {
+    "mode": "exp_root_constraint",
+    "root_index": 2,
+    "radicand": "Pow(Symbol('g5'), Integer(3))",
+    "constraint": "Add(Mul(Integer(-1), Pow(Symbol('g5'), Integer(3))), Pow(Symbol('g55'), Integer(2)))",
+    "full_polynomial": "Add(Mul(Integer(-1), Pow(Symbol('g5'), Integer(3))), Pow(Symbol('g55'), Integer(2)))",
+    "factored_over": "Q"
+   },
+   "found_by": "pslq"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    0,
+    1,
+    0,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    59,
+    57,
+    60
+   ],
+   "eliminated": 60,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "g59",
+    "g5 + g55",
+    "g59"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Integer(5)"
+   },
+   "found_by": "pslq"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    5,
+    0,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    59,
+    61
+   ],
+   "eliminated": 61,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "g59",
+    "5"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Pow(Symbol('g5'), Integer(5))"
+   },
+   "found_by": "pslq"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    0,
+    0,
+    0,
+    -1,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    59,
+    57,
+    65,
+    63,
+    64
+   ],
+   "eliminated": 64,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "g59",
+    "g5 + g55",
+    "g5**5",
+    "g5**5 + g57",
+    "g57"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Mul(Symbol('g63'), Pow(Symbol('g65'), Integer(-1)))"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [
+   [
+    "g55",
+    "Add(Mul(Integer(-1), Pow(Symbol('g5'), Integer(3))), Pow(Symbol('g55'), Integer(2)))"
+   ]
+  ],
+  "generators": {
+   "g5": 5,
+   "g55": 55,
+   "g57": 57,
+   "g59": 59,
+   "g60": 60,
+   "g61": 61,
+   "g63": 63,
+   "g64": 64,
+   "g65": 65
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.1395,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

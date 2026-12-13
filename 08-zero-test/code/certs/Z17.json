@@ -1,0 +1,198 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 299,
+  "text": "(exp((log(-1) / 3)) - (1/2 + sqrt(3)*I/2))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 34,
+   "kind": "alg",
+   "value": "Integer(3)",
+   "text": "3"
+  },
+  {
+   "id": 296,
+   "kind": "div",
+   "args": [
+    2,
+    34
+   ]
+  },
+  {
+   "id": 297,
+   "kind": "exp",
+   "args": [
+    296
+   ]
+  },
+  {
+   "id": 298,
+   "kind": "alg",
+   "value": "Add(Rational(1, 2), Mul(Rational(1, 2), Pow(Integer(3), Rational(1, 2)), I))",
+   "text": "1/2 + sqrt(3)*I/2"
+  },
+  {
+   "id": 299,
+   "kind": "sub",
+   "args": [
+    297,
+    298
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 2,
+   "role": "log_argument",
+   "child": 1,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 1,
+     "text": "-1"
+    },
+    "dag": [
+     {
+      "id": 1,
+      "kind": "alg",
+      "value": "Integer(-1)",
+      "text": "-1"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "-1.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 296,
+   "role": "divisor",
+   "child": 34,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 34,
+     "text": "3"
+    },
+    "dag": [
+     {
+      "id": 34,
+      "kind": "alg",
+      "value": "Integer(3)",
+      "text": "3"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "3.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    1,
+    -3
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    297
+   ],
+   "eliminated": 297,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "g2/3"
+   ],
+   "elimination": {
+    "mode": "exp_root_algebraic",
+    "root_index": 3,
+    "radicand": "Integer(-1)",
+    "value": "Pow(Integer(-1), Rational(1, 3))",
+    "chosen_candidate": 0,
+    "node_ball": {
+     "re": "0.50000000000000000000000000000009861",
+     "im": "0.86602540378443864676372317075291844",
+     "radius": "6.1745234e-29",
+     "digits": 30
+    }
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Add(Rational(-1, 2), Mul(Integer(-1), Rational(1, 2), Pow(Integer(3), Rational(1, 2)), I), Pow(Integer(-1), Rational(1, 3)))",
+  "eta_text": "-1/2 - sqrt(3)*I/2 + (-1)**(1/3)",
+  "constraints": [],
+  "generators": {
+   "g2": 2,
+   "g297": 297
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0992,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

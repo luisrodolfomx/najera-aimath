@@ -1,0 +1,114 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "UNDEFINED",
+ "expression": {
+  "root": 234,
+  "text": "(1 / (exp(1) - exp(1)))"
+ },
+ "dag": [
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 5,
+   "kind": "exp",
+   "args": [
+    4
+   ]
+  },
+  {
+   "id": 233,
+   "kind": "sub",
+   "args": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": 234,
+   "kind": "div",
+   "args": [
+    4,
+    233
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 234,
+   "role": "divisor",
+   "child": 233,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "ZERO",
+    "expression": {
+     "root": 233,
+     "text": "(exp(1) - exp(1))"
+    },
+    "dag": [
+     {
+      "id": 4,
+      "kind": "alg",
+      "value": "Integer(1)",
+      "text": "1"
+     },
+     {
+      "id": 5,
+      "kind": "exp",
+      "args": [
+       4
+      ]
+     },
+     {
+      "id": 233,
+      "kind": "sub",
+      "args": [
+       5,
+       5
+      ]
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "identity",
+     "digits": 30,
+     "eta": "Integer(0)",
+     "eta_text": "0",
+     "constraints": [],
+     "generators": {
+      "g5": 5
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0006,
+    "hypotheses": {
+     "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [],
+ "conclusion": {
+  "type": "undefined",
+  "node": 234,
+  "role": "divisor",
+  "child": 233
+ },
+ "precision_digits": 0,
+ "seconds": 0.0007,
+ "hypotheses": {
+  "this_answer": "unconditional: a divisor or log argument has a ZERO certificate",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 281,
+  "text": "((exp(3) * exp(3)) - ((exp(2) * exp(2)) * exp(2)))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 34,
+   "kind": "alg",
+   "value": "Integer(3)",
+   "text": "3"
+  },
+  {
+   "id": 45,
+   "kind": "alg",
+   "value": "Integer(2)",
+   "text": "2"
+  },
+  {
+   "id": 77,
+   "kind": "exp",
+   "args": [
+    45
+   ]
+  },
+  {
+   "id": 277,
+   "kind": "exp",
+   "args": [
+    34
+   ]
+  },
+  {
+   "id": 278,
+   "kind": "mul",
+   "args": [
+    277,
+    277
+   ]
+  },
+  {
+   "id": 279,
+   "kind": "mul",
+   "args": [
+    77,
+    77
+   ]
+  },
+  {
+   "id": 280,
+   "kind": "mul",
+   "args": [
+    279,
+    77
+   ]
+  },
+  {
+   "id": 281,
+   "kind": "sub",
+   "args": [
+    278,
+    280
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    3,
+    -2
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    77,
+    277
+   ],
+   "eliminated": 277,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "2",
+    "3"
+   ],
+   "elimination": {
+    "mode": "exp_root_constraint",
+    "root_index": 2,
+    "radicand": "Pow(Symbol('g77'), Integer(3))",
+    "constraint": "Add(Pow(Symbol('g277'), Integer(2)), Mul(Integer(-1), Pow(Symbol('g77'), Integer(3))))",
+    "full_polynomial": "Add(Pow(Symbol('g277'), Integer(2)), Mul(Integer(-1), Pow(Symbol('g77'), Integer(3))))",
+    "factored_over": "Q"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Add(Pow(Symbol('g277'), Integer(2)), Mul(Integer(-1), Pow(Symbol('g77'), Integer(3))))",
+  "eta_text": "g277**2 - g77**3",
+  "constraints": [
+   [
+    "g277",
+    "Add(Pow(Symbol('g277'), Integer(2)), Mul(Integer(-1), Pow(Symbol('g77'), Integer(3))))"
+   ]
+  ],
+  "generators": {
+   "g77": 77,
+   "g277": 277
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0136,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

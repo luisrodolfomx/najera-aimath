@@ -1,0 +1,38 @@
+{
+"weight": 3,
+"reducer": "confluence (Hirose arXiv:2610.23719, Sec. 6): cf'(R(k)), M_N, M'_N",
+"hoffman": [
+[
+3
+]
+],
+"coords": {
+"3": [
+"1"
+],
+"1,2": [
+"1"
+]
+},
+"relations": {
+"1,2": {
+"100": 1,
+"110": 1
+}
+},
+"diagnostics": {
+"n_admissible": 2,
+"n_hoffman": 1,
+"n_non_hoffman": 1,
+"triangular_mod2": true,
+"M_nnz": 1,
+"M_max_abs_entry": 1,
+"max_terms_R": 1,
+"max_denominator": 1,
+"max_numerator": 1,
+"time_relations": 0.0001804828643798828,
+"time_solve": 1.9550323486328125e-05,
+"time_total": 0.00030303001403808594,
+"solver": "exact Fraction Gauss-Jordan"
+}
+}

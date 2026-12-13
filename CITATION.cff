@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the article you used (each folder has its own citation) or this repository as a whole."
+title: "najera-aimath: research articles on machine-generated mathematics (2026)"
+authors:
+  - family-names: "Nájera Ramírez"
+    given-names: "Luis Rodolfo"
+    orcid: "https://orcid.org/0009-0008-7239-9969"
+    affiliation: "Universidad Tecnológica Latinoamericana en Línea (UTEL); Sisvox Soft México"
+date-released: "2026-12-13"
+version: "0.1.0"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/<usuario>/najera-aimath"

@@ -1,0 +1,347 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 17,
+  "text": "(exp(((4/9) + log((log(9) + sqrt(2))))) - (exp((4/9)) * exp(log((log(9) + sqrt(2))))))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "kind": "alg",
+   "value": "Rational(4, 9)",
+   "text": "4/9"
+  },
+  {
+   "id": 7,
+   "kind": "alg",
+   "value": "Integer(9)",
+   "text": "9"
+  },
+  {
+   "id": 8,
+   "kind": "log",
+   "args": [
+    7
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "alg",
+   "value": "Pow(Integer(2), Rational(1, 2))",
+   "text": "sqrt(2)"
+  },
+  {
+   "id": 10,
+   "kind": "add",
+   "args": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": 11,
+   "kind": "log",
+   "args": [
+    10
+   ]
+  },
+  {
+   "id": 12,
+   "kind": "add",
+   "args": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": 13,
+   "kind": "exp",
+   "args": [
+    12
+   ]
+  },
+  {
+   "id": 14,
+   "kind": "exp",
+   "args": [
+    6
+   ]
+  },
+  {
+   "id": 15,
+   "kind": "exp",
+   "args": [
+    11
+   ]
+  },
+  {
+   "id": 16,
+   "kind": "mul",
+   "args": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": 17,
+   "kind": "sub",
+   "args": [
+    13,
+    16
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [
+  {
+   "node": 8,
+   "role": "log_argument",
+   "child": 7,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 7,
+     "text": "9"
+    },
+    "dag": [
+     {
+      "id": 7,
+      "kind": "alg",
+      "value": "Integer(9)",
+      "text": "9"
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "9.0",
+      "im": "0.0",
+      "radius": "0.0",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0001,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  },
+  {
+   "node": 11,
+   "role": "log_argument",
+   "child": 10,
+   "certificate": {
+    "format": "RN-cert/0.1",
+    "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+    "generated": "2026-12-13T18:16:05+00:00",
+    "status": "NONZERO",
+    "expression": {
+     "root": 10,
+     "text": "(log(9) + sqrt(2))"
+    },
+    "dag": [
+     {
+      "id": 7,
+      "kind": "alg",
+      "value": "Integer(9)",
+      "text": "9"
+     },
+     {
+      "id": 8,
+      "kind": "log",
+      "args": [
+       7
+      ]
+     },
+     {
+      "id": 9,
+      "kind": "alg",
+      "value": "Pow(Integer(2), Rational(1, 2))",
+      "text": "sqrt(2)"
+     },
+     {
+      "id": 10,
+      "kind": "add",
+      "args": [
+       8,
+       9
+      ]
+     }
+    ],
+    "implicit_roots": [],
+    "wellformedness": [
+     {
+      "node": 8,
+      "role": "log_argument",
+      "child": 7,
+      "certificate": {
+       "format": "RN-cert/0.1",
+       "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+       "generated": "2026-12-13T18:16:05+00:00",
+       "status": "NONZERO",
+       "expression": {
+        "root": 7,
+        "text": "9"
+       },
+       "dag": [
+        {
+         "id": 7,
+         "kind": "alg",
+         "value": "Integer(9)",
+         "text": "9"
+        }
+       ],
+       "implicit_roots": [],
+       "wellformedness": [],
+       "steps": [],
+       "conclusion": {
+        "type": "ball",
+        "digits": 30,
+        "ball": {
+         "re": "9.0",
+         "im": "0.0",
+         "radius": "0.0",
+         "digits": 30
+        }
+       },
+       "precision_digits": 30,
+       "seconds": 0.0001,
+       "hypotheses": {
+        "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+        "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+       }
+      }
+     }
+    ],
+    "steps": [],
+    "conclusion": {
+     "type": "ball",
+     "digits": 30,
+     "ball": {
+      "re": "3.6114381397093144315921791980545006",
+      "im": "0.0",
+      "radius": "1.171213e-28",
+      "digits": 30
+     }
+    },
+    "precision_digits": 30,
+    "seconds": 0.0007,
+    "hypotheses": {
+     "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+     "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    0,
+    1,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    8,
+    14,
+    11,
+    13
+   ],
+   "eliminated": 13,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "g8",
+    "4/9",
+    "g11",
+    "g11 + 4/9"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Mul(Symbol('g14'), Add(Symbol('g8'), Pow(Integer(2), Rational(1, 2))))"
+   },
+   "found_by": "pslq"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    0,
+    0,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    8,
+    14,
+    11,
+    15
+   ],
+   "eliminated": 15,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "g8",
+    "4/9",
+    "g11",
+    "g11"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Add(Symbol('g8'), Pow(Integer(2), Rational(1, 2)))"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g8": 8,
+   "g11": 11,
+   "g13": 13,
+   "g14": 14,
+   "g15": 15
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0371,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

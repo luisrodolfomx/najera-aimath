@@ -1,0 +1,80 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "NONZERO",
+ "expression": {
+  "root": 229,
+  "text": "(exp(exp(1)) - exp((exp(1) + (1/10000000000000000000000000000000000000000))))"
+ },
+ "dag": [
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 5,
+   "kind": "exp",
+   "args": [
+    4
+   ]
+  },
+  {
+   "id": 81,
+   "kind": "exp",
+   "args": [
+    5
+   ]
+  },
+  {
+   "id": 226,
+   "kind": "alg",
+   "value": "Rational(1, 10000000000000000000000000000000000000000)",
+   "text": "1/10000000000000000000000000000000000000000"
+  },
+  {
+   "id": 227,
+   "kind": "add",
+   "args": [
+    5,
+    226
+   ]
+  },
+  {
+   "id": 228,
+   "kind": "exp",
+   "args": [
+    227
+   ]
+  },
+  {
+   "id": 229,
+   "kind": "sub",
+   "args": [
+    81,
+    228
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [],
+ "conclusion": {
+  "type": "ball",
+  "digits": 60,
+  "ball": {
+   "re": "-1.515426224147926418974254696805357782732463128893643865517026069e-39",
+   "im": "0.0",
+   "radius": "2.25059e-57",
+   "digits": 60
+  }
+ },
+ "precision_digits": 60,
+ "seconds": 0.0095,
+ "hypotheses": {
+  "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

@@ -1,0 +1,11 @@
+    weight 12: 126/1012 relations built (18.4s)
+    weight 12: 252/1012 relations built (30.4s)
+    weight 12: 378/1012 relations built (80.9s)
+    weight 12: 504/1012 relations built (189.5s)
+    weight 12: 630/1012 relations built (387.7s)
+    weight 12: 756/1012 relations built (608.3s)
+    weight 12: 882/1012 relations built (2265.3s)
+    weight 12: 1008/1012 relations built (14139.9s)
+weight 12: adm=1024 hoff=12 non=1012 | tri_mod2=True | M nnz=630638 maxabs=903567144 | maxden=173834855221458375 maxnum=591555898214971813031 | rel 14171.9s solve 90.9s total 14263.9s | modular+CRT, primes=[2147483647, 2147483629, 2147483587, 2147483579, 2147483563], verified exactly
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w12.json
+EXIT_W12 0

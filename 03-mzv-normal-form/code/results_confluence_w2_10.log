@@ -1,0 +1,75 @@
+weight  2: adm=   1 hoff= 1 non=   0 | tri_mod2=True | M nnz=0 maxabs=0 | maxden=1 maxnum=1 | rel 0.0s solve 0.0s total 0.0s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w02.json
+    weight 3: 1/1 relations built (0.0s)
+weight  3: adm=   2 hoff= 1 non=   1 | tri_mod2=True | M nnz=1 maxabs=1 | maxden=1 maxnum=1 | rel 0.0s solve 0.0s total 0.0s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w03.json
+    weight 4: 1/3 relations built (0.0s)
+    weight 4: 2/3 relations built (0.0s)
+    weight 4: 3/3 relations built (0.0s)
+weight  4: adm=   4 hoff= 1 non=   3 | tri_mod2=True | M nnz=7 maxabs=19 | maxden=3 maxnum=4 | rel 0.0s solve 0.0s total 0.0s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w04.json
+    weight 5: 1/6 relations built (0.0s)
+    weight 5: 2/6 relations built (0.0s)
+    weight 5: 3/6 relations built (0.0s)
+    weight 5: 4/6 relations built (0.0s)
+    weight 5: 5/6 relations built (0.0s)
+    weight 5: 6/6 relations built (0.0s)
+weight  5: adm=   8 hoff= 2 non=   6 | tri_mod2=True | M nnz=17 maxabs=57 | maxden=5 maxnum=6 | rel 0.0s solve 0.0s total 0.0s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w05.json
+    weight 6: 1/14 relations built (0.0s)
+    weight 6: 2/14 relations built (0.0s)
+    weight 6: 3/14 relations built (0.0s)
+    weight 6: 4/14 relations built (0.0s)
+    weight 6: 5/14 relations built (0.0s)
+    weight 6: 6/14 relations built (0.0s)
+    weight 6: 7/14 relations built (0.0s)
+    weight 6: 8/14 relations built (0.0s)
+    weight 6: 9/14 relations built (0.0s)
+    weight 6: 10/14 relations built (0.0s)
+    weight 6: 11/14 relations built (0.0s)
+    weight 6: 12/14 relations built (0.0s)
+    weight 6: 13/14 relations built (0.0s)
+    weight 6: 14/14 relations built (0.0s)
+weight  6: adm=  16 hoff= 2 non=  14 | tri_mod2=True | M nnz=104 maxabs=159 | maxden=9 maxnum=59 | rel 0.0s solve 0.0s total 0.0s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w06.json
+    weight 7: 3/29 relations built (0.0s)
+    weight 7: 6/29 relations built (0.0s)
+    weight 7: 9/29 relations built (0.0s)
+    weight 7: 12/29 relations built (0.0s)
+    weight 7: 15/29 relations built (0.0s)
+    weight 7: 18/29 relations built (0.0s)
+    weight 7: 21/29 relations built (0.0s)
+    weight 7: 24/29 relations built (0.1s)
+    weight 7: 27/29 relations built (0.1s)
+weight  7: adm=  32 hoff= 3 non=  29 | tri_mod2=True | M nnz=460 maxabs=1536 | maxden=453 maxnum=889 | rel 0.1s solve 0.1s total 0.1s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w07.json
+    weight 8: 7/60 relations built (0.0s)
+    weight 8: 14/60 relations built (0.0s)
+    weight 8: 21/60 relations built (0.1s)
+    weight 8: 28/60 relations built (0.1s)
+    weight 8: 35/60 relations built (0.1s)
+    weight 8: 42/60 relations built (0.2s)
+    weight 8: 49/60 relations built (0.3s)
+    weight 8: 56/60 relations built (0.5s)
+weight  8: adm=  64 hoff= 4 non=  60 | tri_mod2=True | M nnz=1956 maxabs=15512 | maxden=4125 maxnum=74264 | rel 0.6s solve 0.6s total 1.2s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w08.json
+    weight 9: 15/123 relations built (0.1s)
+    weight 9: 30/123 relations built (0.2s)
+    weight 9: 45/123 relations built (0.4s)
+    weight 9: 60/123 relations built (0.7s)
+    weight 9: 75/123 relations built (1.1s)
+    weight 9: 90/123 relations built (1.4s)
+    weight 9: 105/123 relations built (2.1s)
+    weight 9: 120/123 relations built (3.9s)
+weight  9: adm= 128 hoff= 5 non= 123 | tri_mod2=True | M nnz=8668 maxabs=150884 | maxden=43785 maxnum=598324 | rel 4.4s solve 8.1s total 12.6s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w09.json
+    weight 10: 31/249 relations built (0.6s)
+    weight 10: 62/249 relations built (1.4s)
+    weight 10: 93/249 relations built (2.1s)
+    weight 10: 124/249 relations built (3.2s)
+    weight 10: 155/249 relations built (7.7s)
+    weight 10: 186/249 relations built (14.4s)
+    weight 10: 217/249 relations built (19.5s)
+    weight 10: 248/249 relations built (40.1s)
+weight 10: adm= 256 hoff= 7 non= 249 | tri_mod2=True | M nnz=35998 maxabs=3002268 | maxden=591734421 maxnum=125350208272 | rel 41.3s solve 81.8s total 123.3s | exact Fraction Gauss-Jordan
+   -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\results\confluence_w10.json

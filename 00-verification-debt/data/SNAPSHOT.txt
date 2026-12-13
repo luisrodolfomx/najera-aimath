@@ -1,0 +1,7 @@
+snapshot_date_utc: 2026-12-13T06:16Z
+openai_math_head: 0a7d702ba75db81ba09de7600adeefcd637588c1
+openai_math_head_date: 2026-12-12T09:28:30-08:00
+anthropic_formal_math_head: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+anthropic_formal_math_head_date: 2026-12-02T10:16:55-08:00
+alpoge_statements_only_sha256: 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796
+alpoge_statements_only_lines: 7424

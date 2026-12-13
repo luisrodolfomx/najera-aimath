@@ -1,0 +1,165 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 315,
+  "text": "(exp(exp(exp(0))) - exp(exp(1)))"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 5,
+   "kind": "exp",
+   "args": [
+    4
+   ]
+  },
+  {
+   "id": 81,
+   "kind": "exp",
+   "args": [
+    5
+   ]
+  },
+  {
+   "id": 168,
+   "kind": "alg",
+   "value": "Integer(0)",
+   "text": "0"
+  },
+  {
+   "id": 312,
+   "kind": "exp",
+   "args": [
+    168
+   ]
+  },
+  {
+   "id": 313,
+   "kind": "exp",
+   "args": [
+    312
+   ]
+  },
+  {
+   "id": 314,
+   "kind": "exp",
+   "args": [
+    313
+   ]
+  },
+  {
+   "id": 315,
+   "kind": "sub",
+   "args": [
+    314,
+    81
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [
+  {
+   "kind": "exactify",
+   "rule": "exp0",
+   "node": 312,
+   "value": "1"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    313
+   ],
+   "eliminated": 313,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "1"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Symbol('g5')"
+   },
+   "found_by": "pslq"
+  },
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    0,
+    1,
+    -1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    81,
+    314
+   ],
+   "eliminated": 314,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "g5",
+    "g5"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Symbol('g81')"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g5": 5,
+   "g81": 81,
+   "g312": 312,
+   "g313": 313,
+   "g314": 314
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0119,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

@@ -1,0 +1,524 @@
+{
+ "coverage": {
+  "counts": {
+   "no_latex": 63,
+   "bibliography_only": 512,
+   "body_shipped": 172
+  },
+  "by_wave": {
+   "R1": {
+    "no_latex": 63,
+    "bibliography_only": 509,
+    "body_shipped": 145
+   },
+   "R2": {
+    "bibliography_only": 1,
+    "body_shipped": 1
+   },
+   "R3": {
+    "body_shipped": 8,
+    "bibliography_only": 1
+   },
+   "R4": {
+    "body_shipped": 6
+   },
+   "R5": {
+    "body_shipped": 12
+   },
+   "unknown": {
+    "bibliography_only": 1
+   }
+  },
+  "edges_with_body_shipped_source": 168,
+  "no_latex_cited_internally": 17,
+  "no_latex_formalized": 13
+ },
+ "precision": {
+  "seed": 20261213,
+  "n": 30,
+  "entry_found": 30,
+  "source_ships_body": 8,
+  "body_cited_given_body_shipped": 7,
+  "edges": [
+   {
+    "source": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "target": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "OddZeta"
+    ],
+    "source_ships_body": true,
+    "body_citations": 1,
+    "contexts": [
+     "algebraic vector supplies the coefficients. The same group element acts on every summand, so the row assertion gives the polynomial assertion. For iterated integrals on a punctured line, the proof in \\cite[\\S5]{OddZeta} uses this orbit bound. \\par\\addvspace{"
+    ]
+   },
+   {
+    "source": "Random-subspace-tests-and-trace-smoothing-for-coordinate-sweeps-September-26-2026",
+    "target": "Routing-densities-and-representation-contraction-for-Thorp-sweeps-September-26-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAI2026Routing"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "target": "Schanuels-conjecture-December-11-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "ComplexSchanuel"
+    ],
+    "source_ships_body": true,
+    "body_citations": 2,
+    "contexts": [
+     "ohomology. \\par\\addvspace{.5\\baselineskip} \\noindent\\textbf{Mean orders of vanishing.}\\hspace{.5em}% To handle varying endpoints of integration, as in the proof of Schanuel's conjecture over $\\C$ in \\cite[Theorem~1.1 and \\S6.1]{ComplexSchanuel}, we need to control orders of vanishing",
+     ". At a point there is no derivative condition. The mean would be $n/\\dim U$ for a system $U$, whereas our bound is independent of $n$. For logarithms with algebraic endpoints this is the test used in \\cite[\\S3.3]{ComplexSchanuel}. For the orbit bound, first make a fin"
+    ]
+   },
+   {
+    "source": "Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026",
+    "target": "An-Almost-Linear-Approximation-Scheme-for-Edit-Distance-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "OpenAIEditApprox2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026",
+    "target": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "MatrixExponent"
+    ],
+    "source_ships_body": true,
+    "body_citations": 1,
+    "contexts": [
+     "\\log s\\le\\tfrac32\\log R$, giving $R\\ge s^2$. The proof of the stronger lower bound $9/4$ for the exponent of matrix multiplication uses the geometry of the same spectrum on more general metric spaces~\\cite[Theorem~1.1, \\S\\S1.3 and~3]{MatrixExponent}. \\subsection{The adelic comparison}\\la"
+    ]
+   },
+   {
+    "source": "The-critical-logarithmic-correction-for-the-planar-XY-model-October-5-2026",
+    "target": "The-critical-correlation-exponent-of-the-planar-XY-model-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "C"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Conditional-information-under-deterministic-coordinate-sweeps-September-26-2026",
+    "target": "Optimal-order-mixing-of-the-Thorp-shuffle-September-26-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "optimalThorp"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "A-Sharp-Threshold-Bound-for-Monotone-Graph-Properties-September-25-2026",
+    "target": "The-second-Kahn-Kalai-conjecture-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "SecondKahnKalai2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026",
+    "target": "Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "OpenAIVanDerWaerden2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Fontaine-Mazur-modularity-at-the-prime-2-October-6-2026",
+    "target": "Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAIH10Q2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026",
+    "target": "L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "Treewidth108"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Computing-the-Random-3-SAT-Threshold-September-27-2026",
+    "target": "The-Mezard-Parisi-formula-for-diluted-spin-glasses-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAIDilutedPressure2026"
+    ],
+    "source_ships_body": true,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "target": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "OGeometry"
+    ],
+    "source_ships_body": true,
+    "body_citations": 4,
+    "contexts": [
+     "lar coordinates this is an average of projection widths, normalized to give a segment its length. On a Euclidean flat this width times the log alphabet size gives the value of $H$ on the shared label \\cite[Theorem~5.3]{OGeometry}. Bryant and Tupper pointed out this con",
+     "used below. The first converts inequalities into linear maps. The other two let us vary the positions of the points while controlling the resulting change in the functional. For strict comparison see \\cite[Lemma~2.2]{OGeometry} and \\cite[Proposition~\\href{https://git",
+     "t=proposition.3.3}{3.3} and Theorems~3.4 and~\\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\\#nameddest=theorem.4.2}{4.2}]{Transfer} and \\cite[Proposition~3.3, Corollary~3.4 and Theorems~4.3 and~5.3]{OGeometry}. At fixed distances multiply the base-t"
+    ]
+   },
+   {
+    "source": "A-Cyclic-Polytabloid-Proof-of-Saxls-Conjecture-September-24-2026",
+    "target": "Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "universaltensorsquares2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Ambiently-homeomorphic-isolated-hypersurfaces-of-multiplicities-two-and-three-September-24-2026",
+    "target": "Topological-triviality-of-mu-constant-families-of-surface-singularities-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAIMuConstant2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Cardys-formula-for-critical-Poisson-Voronoi-percolation-September-23-2026",
+    "target": "Square-lattice-FK-interfaces-and-nested-loops-for-1-leq-q-lt-4-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAISquareBond2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026",
+    "target": "Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAIQuadratic2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Ramanujan-Arthur-Decompositions-of-Cuspidal-Functions-at-Full-Finite-Level-September-24-2026",
+    "target": "Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "ArthurRationality"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "The-spacetime-Penrose-inequality-with-charge-and-original-data-rigidity-October-5-2026",
+    "target": "The-spacetime-Penrose-inequality-and-enclosing-area-September-27-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "NeutralEnclosingArea2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "A-pointwise-2-converse-for-elliptic-curves-with-rational-two-torsion-October-7-2026",
+    "target": "Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "OpenAIGoldfeldTwoConverse2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Mass-and-covering-exponents-for-fixed-length-honeycomb-walks-September-26-2026",
+    "target": "Critical-strip-crossing-mass-on-the-honeycomb-lattice-September-26-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "StripCompanion"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026",
+    "target": "Universal-optimality-of-the-triangular-lattice-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "UniversalTriangular2026"
+    ],
+    "source_ships_body": true,
+    "body_citations": 5,
+    "contexts": [
+     "f{thm:universal} imposes no assumption that the competitor is a bounded perturbation of a lattice. A separate companion develops a modulo-$12$ interpolation construction for the same energy endpoint \\cite{UniversalTriangular2026}. Its finite part uses $168$ positive-no",
+     "on construction for the same energy endpoint \\cite{UniversalTriangular2026}. Its finite part uses $168$ positive-node coordinates in each block, frequency quadrature, and Gaussian-parameter intervals \\cite[Section~3, especially Proposition~3.3]{UniversalTriangular2026}. The construction here uses modulo-$36$",
+     "end{equation} Both $Q_n$ and $D_n$ are periodic with period $36$. The rational tail columns and their Gaussian spectral treatment below adapt \\cite[Lemma~2.1 and Proposition~2.2]{SharpPlanar2026} and \\cite[Lemmas~2.2 and~2.4]{UniversalTriangular2026}. The paired double and simple poles als"
+    ]
+   },
+   {
+    "source": "Continuum-Coulomb-hardness-with-binary-nuclear-charges-September-24-2026",
+    "target": "QMA-hardness-of-continuum-Coulomb-energy-with-unit-nuclear-charges-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "UnitCoulomb2026"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "A-Linear-Clock-for-Random-Walk-on-Tree-Weighted-Planar-Maps-October-5-2026",
+    "target": "Canonical-conformal-limits-of-subcritical-FK-planar-maps-September-24-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "ConformalMaps"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Uniform-indices-for-semi-log-canonical-log-Calabi-Yau-pairs-October-5-2026",
+    "target": "Uniform-effective-log-Iitaka-fibrations-for-fourfolds-September-26-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "U4"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Termination-of-generalized-log-canonical-flips-on-compact-Kahler-fourfolds-October-7-2026",
+    "target": "Termination-of-generalized-canonical-flips-on-compact-Kahler-fourfolds-October-6-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "CanonicalKahler"
+    ],
+    "source_ships_body": true,
+    "body_citations": 6,
+    "contexts": [
+     "o its good-model construction; the dependency is in that direction. Thus the use of \\cite{KahlerAuxiliary} here does not require its absolute contraction or minimal-model theorems. The imports from \\cite{CanonicalKahler} are likewise restricted to its common-m",
+     "or is called \\emph{relatively nef} here if it has nonnegative degree on every compact irreducible curve contracted by the morphism. We use the analytic negativity lemma in the following precise form \\cite[Lemma~2.2]{CanonicalKahler}: if $r:V\\to T$ is a projective bimeromo",
+     "s permits all comparisons in a finite part of the argument to be made on one compact K\\\"ahler resolution. We give the construction for the diagrams used here; compare the common-model construction of \\cite[Proposition~2.1]{CanonicalKahler}. \\begin{lemma}[Common models with proj"
+    ]
+   },
+   {
+    "source": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "target": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "motif"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Quantitative-Near-Kerr-Evolution-and-Generic-C2-Future-Inextendibility-September-23-2026",
+    "target": "Generic-C1-Future-Inextendibility-Near-Rotating-Subextremal-Kerr-Spacetimes-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "KerrCOne"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   },
+   {
+    "source": "Computation-under-Rapidly-Vanishing-Navier-Stokes-Forcing-September-27-2026",
+    "target": "A-Fixed-Particle-Test-for-Computation-in-a-Forced-Viscous-Flow-September-27-2026",
+    "entry_found": true,
+    "entry_kind": "bibitem",
+    "bibkeys": [
+     "CompanionA"
+    ],
+    "source_ships_body": true,
+    "body_citations": 2,
+    "contexts": [
+     "abel{eq:residual} \\mathcal R_\\nu[U]=U_t+(U\\cdot\\nabla)U-\\nu\\Delta U. \\end{equation} We use the following two analytic facts in their exact stated classes. The realization and uniqueness statement is \\cite[Lemma~3, Appendix~A.1]{CompanionA}, whose proof includes the noncompact cu",
+     "r exact stated classes. The realization and uniqueness statement is \\cite[Lemma~3, Appendix~A.1]{CompanionA}, whose proof includes the noncompact cutoff argument. The effective periodic projection is \\cite[Lemma~1]{CompanionA}, proved using quantitative Fourier tail"
+    ]
+   },
+   {
+    "source": "Generic-C1-Future-Inextendibility-Near-Rotating-Subextremal-Kerr-Spacetimes-September-23-2026",
+    "target": "Quantitative-Near-Kerr-Evolution-and-Generic-C2-Future-Inextendibility-September-23-2026",
+    "entry_found": true,
+    "entry_kind": "bib",
+    "bibkeys": [
+     "Foundation"
+    ],
+    "source_ships_body": false,
+    "body_citations": 0,
+    "contexts": []
+   }
+  ]
+ },
+ "recall": {
+  "bibliography_entries_with_url_and_oai_key": 617,
+  "url_only_entries_duplicating_an_oai_edge": 0,
+  "url_only_entries_target_not_current": 0,
+  "new_edges": 21,
+  "new_edges_by_wave": {
+   "R4": 21
+  },
+  "new_edges_same_family": 21,
+  "manuscripts_with_new_out_edges": 6,
+  "new_edge_list": [
+   [
+    "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026",
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   ],
+   [
+    "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026",
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026"
+   ],
+   [
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+    "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026"
+   ],
+   [
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026"
+   ],
+   [
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026"
+   ],
+   [
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026"
+   ],
+   [
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+    "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026"
+   ],
+   [
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026",
+    "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026"
+   ],
+   [
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026",
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   ],
+   [
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026",
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026"
+   ],
+   [
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   ],
+   [
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026"
+   ],
+   [
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026"
+   ],
+   [
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+    "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026"
+   ],
+   [
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+    "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026"
+   ],
+   [
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   ],
+   [
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+    "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026"
+   ],
+   [
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026"
+   ],
+   [
+    "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+    "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026"
+   ],
+   [
+    "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026",
+    "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+   ],
+   [
+    "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026",
+    "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026"
+   ]
+  ]
+ }
+}

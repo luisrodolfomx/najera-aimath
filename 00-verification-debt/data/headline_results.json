@@ -1,0 +1,1682 @@
+[
+ {
+  "slug": "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026",
+  "family_id": 384,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 29,
+  "n_unformalized_ancestors": 4,
+  "exposure": 0,
+  "internal_cites_in": 0,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Quasi-Riemann-Hypothesis-October-5-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "The-abc-conjecture-December-11-2026",
+  "family_id": 383,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 29,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 1,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "Schanuels-conjecture-December-11-2026",
+  "family_id": 382,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 27,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 3,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+  "family_id": 379,
+  "wave": "R3",
+  "formalized_main_result": 1,
+  "n_ancestors": 19,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 6,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   }
+  ]
+ },
+ {
+  "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+  "family_id": 378,
+  "wave": "R2",
+  "formalized_main_result": 1,
+  "n_ancestors": 5,
+  "n_unformalized_ancestors": 1,
+  "exposure": 0,
+  "internal_cites_in": 4,
+  "ancestors": [
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   }
+  ]
+ },
+ {
+  "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+  "family_id": 379,
+  "wave": "R3",
+  "formalized_main_result": 1,
+  "n_ancestors": 19,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 7,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   }
+  ]
+ },
+ {
+  "slug": "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+  "family_id": 381,
+  "wave": "R4",
+  "formalized_main_result": 0,
+  "n_ancestors": 0,
+  "n_unformalized_ancestors": 0,
+  "exposure": 1,
+  "internal_cites_in": 0,
+  "ancestors": []
+ },
+ {
+  "slug": "Strongly-polynomial-linear-programming-November-24-2026",
+  "family_id": 380,
+  "wave": "R3",
+  "formalized_main_result": 1,
+  "n_ancestors": 0,
+  "n_unformalized_ancestors": 0,
+  "exposure": 0,
+  "internal_cites_in": 0,
+  "ancestors": []
+ },
+ {
+  "slug": "The-Quasi-Riemann-Hypothesis-October-5-2026",
+  "family_id": 3,
+  "wave": "R1",
+  "formalized_main_result": 0,
+  "n_ancestors": 0,
+  "n_unformalized_ancestors": 0,
+  "exposure": 1,
+  "internal_cites_in": 5,
+  "ancestors": []
+ },
+ {
+  "slug": "Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026",
+  "family_id": 79,
+  "wave": "R2",
+  "formalized_main_result": 1,
+  "n_ancestors": 6,
+  "n_unformalized_ancestors": 6,
+  "exposure": 0,
+  "internal_cites_in": 0,
+  "ancestors": [
+   {
+    "slug": "The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Every-four-dimensional-Kakeya-set-has-full-Hausdorff-dimension-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Elliptic-capacity-propagation-and-Fourier-restriction-to-the-sphere-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   }
+  ]
+ },
+ {
+  "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+  "family_id": 382,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 27,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 1,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+  "family_id": 379,
+  "wave": "R3",
+  "formalized_main_result": 1,
+  "n_ancestors": 19,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 13,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   }
+  ]
+ },
+ {
+  "slug": "Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026",
+  "family_id": 380,
+  "wave": "R3",
+  "formalized_main_result": 1,
+  "n_ancestors": 0,
+  "n_unformalized_ancestors": 0,
+  "exposure": 0,
+  "internal_cites_in": 0,
+  "ancestors": []
+ },
+ {
+  "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+  "family_id": 382,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 27,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 1,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026",
+  "family_id": 383,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 29,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 1,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-abc-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026",
+  "family_id": 383,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 33,
+  "n_unformalized_ancestors": 8,
+  "exposure": 0,
+  "internal_cites_in": 0,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Quaternionic-Division-Points-on-Curves-in-the-Siegel-Threefold-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Abelian-Zilber-Pink-Conjecture-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-E-times-CM-Component-of-Zilber-Pink-for-Curves-in-A2-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Elliptic-Squares-and-Zilber-Pink-for-Curves-in-A2-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Quasi-Riemann-Hypothesis-October-5-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ },
+ {
+  "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+  "family_id": 382,
+  "wave": "R5",
+  "formalized_main_result": 1,
+  "n_ancestors": 27,
+  "n_unformalized_ancestors": 3,
+  "exposure": 0,
+  "internal_cites_in": 1,
+  "ancestors": [
+   {
+    "slug": "Integer-multiplication-below-n-log-n-September-23-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Unique-Games-Theorem-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Perfect-completeness-for-2-to-1-games-September-23-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026",
+    "formalized": 0,
+    "wave": "R1"
+   },
+   {
+    "slug": "Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "Matrix-Multiplication-Nine-Fourths-October-2-2026",
+    "formalized": 1,
+    "wave": "R1"
+   },
+   {
+    "slug": "The-Exponential-Time-Hypothesis-is-False-October-25-2026",
+    "formalized": 1,
+    "wave": "R2"
+   },
+   {
+    "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "formalized": 1,
+    "wave": "R3"
+   },
+   {
+    "slug": "Arithmetic-tensor-geometry-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Schanuels-conjecture-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   },
+   {
+    "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+    "formalized": 1,
+    "wave": "R5"
+   }
+  ]
+ }
+]

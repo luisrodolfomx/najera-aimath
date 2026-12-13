@@ -1,0 +1,6 @@
+wave,label,n_manuscripts,n_families,n_formalized,share_formalized,n_families_lean,share_with_internal_ref,mean_internal_refs,mean_ancestors,max_ancestors,share_depending_on_unformalized
+R1,R1 (6-7 Oct),717,371,173,0.241,245,0.452,0.71,1.27,21,0.372
+R2,R2 (26-29 Oct),2,2,2,1.0,2,1.0,2.0,5.5,6,1.0
+R3,R3 (23-24 Nov),9,2,9,1.0,2,0.778,3.89,14.78,19,0.778
+R4,R4 (4 Dec),6,1,1,0.167,1,0.0,0.0,0.0,0,0.0
+R5,R5 (12 Dec),12,3,12,1.0,3,1.0,4.42,27.42,33,1.0

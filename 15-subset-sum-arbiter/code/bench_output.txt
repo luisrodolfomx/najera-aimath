@@ -1,0 +1,77 @@
+| n | family | label | mitm | skeleton | agree | t_mitm (s) | t_skel (s) | preliminary | alias recall | visited pairs | 2^(n/2) | max abs B_hat | isolated bins |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | rand_n | YES | True | True | ok | 0.0001 | 1.47 | CONTINUE | 0.9664 | 2,424,416 | 256 | 5.429 | 1 |
+| 16 | rand_n | NO | False | True | DISAGREE | 0.0002 | 1.27 | CONTINUE | 0.9761 | 1,985,235 | 256 | 4.881 | 0 |
+| 16 | rand_half | YES | True | True | ok | 0.0001 | 1.91 | CONTINUE | 0.9799 | 2,879,046 | 256 | 4.700 | 79 |
+| 16 | rand_half | NO | False | True | DISAGREE | 0.0002 | 1.60 | CONTINUE | 0.9692 | 2,205,315 | 256 | 7.533 | 0 |
+| 16 | ones | YES | True | True | ok | 0.0002 | 1.48 | CONTINUE | 0.9675 | 2,443,869 | 256 | 6.630 | 185 |
+| 16 | ones | NO | False | True | DISAGREE | 0.0001 | 1.14 | CONTINUE | 0.9784 | 1,928,595 | 256 | 4.290 | 0 |
+| 16 | pow2 | YES | True | True | ok | 0.0002 | 1.43 | CONTINUE | 0.9810 | 1,927,647 | 256 | 3.733 | 1 |
+| 16 | pow2 | NO | False | True | DISAGREE | 0.0002 | 1.11 | CONTINUE | 0.9717 | 2,061,125 | 256 | 4.741 | 0 |
+| 16 | twovals | YES | True | True | ok | 0.0001 | 1.47 | CONTINUE | 0.9790 | 2,687,528 | 256 | 10.480 | 194 |
+| 16 | twovals | NO | False | True | DISAGREE | 0.0002 | 1.17 | CONTINUE | 0.9849 | 2,054,881 | 256 | 6.813 | 0 |
+| 18 | rand_n | YES | True | True | ok | 0.0003 | 2.48 | CONTINUE | 0.9917 | 4,358,224 | 512 | 4.473 | 1 |
+| 18 | rand_n | NO | False | True | DISAGREE | 0.0002 | 3.95 | CONTINUE | 0.9707 | 7,516,016 | 512 | 9.135 | 0 |
+| 18 | rand_half | YES | True | True | ok | 0.0004 | 2.41 | CONTINUE | 0.9788 | 4,326,122 | 512 | 6.526 | 70 |
+| 18 | rand_half | NO | False | True | DISAGREE | 0.0003 | 2.38 | CONTINUE | 0.9678 | 4,421,926 | 512 | 8.033 | 0 |
+| 18 | ones | YES | True | True | ok | 0.0002 | 2.27 | CONTINUE | 0.9564 | 4,575,814 | 512 | 17.540 | 70 |
+| 18 | ones | NO | False | False | ok | 0.0002 | 0.00 | NO |  |  | 512 |  |  |
+| 18 | pow2 | YES | True | True | ok | 0.0001 | 2.36 | CONTINUE | 0.9583 | 5,305,213 | 512 | 12.090 | 1 |
+| 18 | pow2 | NO | False | True | DISAGREE | 0.0002 | 1.89 | CONTINUE | 0.9814 | 4,155,363 | 512 | 6.717 | 0 |
+| 18 | twovals | YES | True | True | ok | 0.0002 | 3.20 | CONTINUE | 0.9805 | 6,802,115 | 512 | 15.914 | 39 |
+| 18 | twovals | NO | False | False | ok | 0.0002 | 2.23 | CONTINUE | 1.0000 | 4,521,550 | 512 | 0.000 | 0 |
+| 20 | rand_n | YES | True | True | ok | 0.0006 | 7.35 | CONTINUE | 0.9747 | 14,484,030 | 1024 | 10.618 | 1 |
+| 20 | rand_n | NO | False | True | DISAGREE | 0.0010 | 9.86 | CONTINUE | 0.9810 | 15,094,211 | 1024 | 11.596 | 0 |
+| 20 | rand_half | YES | True | True | ok | 0.0006 | 10.81 | CONTINUE | 0.9869 | 11,730,072 | 1024 | 7.768 | 158 |
+| 20 | rand_half | NO | False | True | DISAGREE | 0.0009 | 9.27 | CONTINUE | 0.9780 | 10,533,996 | 1024 | 9.515 | 0 |
+| 20 | ones | YES | True | True | ok | 0.0012 | 10.58 | CONTINUE | 0.9766 | 11,446,985 | 1024 | 22.094 | 73 |
+| 20 | ones | NO | False | True | DISAGREE | 0.0009 | 11.81 | CONTINUE | 0.9649 | 14,512,484 | 1024 | 13.377 | 0 |
+| 20 | pow2 | YES | True | True | ok | 0.0006 | 7.83 | CONTINUE | 0.9824 | 9,576,078 | 1024 | 7.491 | 1 |
+| 20 | pow2 | NO | False | True | DISAGREE | 0.0008 | 8.31 | CONTINUE | 0.9780 | 9,294,320 | 1024 | 8.411 | 0 |
+| 20 | twovals | YES | True | True | ok | 0.0006 | 9.55 | CONTINUE | 0.9769 | 10,081,569 | 1024 | 28.394 | 65 |
+| 20 | twovals | NO | False | True | DISAGREE | 0.0010 | 10.69 | CONTINUE | 0.9725 | 10,592,899 | 1024 | 17.128 | 0 |
+| 22 | rand_n | YES | True | True | ok | 0.0037 | 29.08 | CONTINUE | 0.9561 | 32,149,111 | 2048 | 15.997 | 1 |
+| 22 | rand_n | NO | False | True | DISAGREE | 0.0118 | 45.75 | CONTINUE | 0.9590 | 48,593,194 | 2048 | 21.880 | 0 |
+| 22 | rand_half | YES | True | True | ok | 0.0212 | 20.78 | CONTINUE | 0.8887 | 33,612,811 | 2048 | 29.631 | 238 |
+| 22 | rand_half | NO | False | True | DISAGREE | 0.0020 | 15.96 | CONTINUE | 0.9492 | 30,568,837 | 2048 | 22.173 | 0 |
+| 22 | ones | YES | True | True | ok | 0.0006 | 20.05 | CONTINUE | 0.9487 | 39,373,872 | 2048 | 43.691 | 128 |
+| 22 | ones | NO | False | True | DISAGREE | 0.0044 | 14.19 | CONTINUE | 0.9561 | 27,171,096 | 2048 | 16.587 | 0 |
+| 22 | pow2 | YES | True | True | ok | 0.0013 | 20.85 | CONTINUE | 0.9268 | 42,862,653 | 2048 | 25.859 | 1 |
+| 22 | pow2 | NO | False | True | DISAGREE | 0.0008 | 18.96 | CONTINUE | 0.9805 | 34,750,113 | 2048 | 11.952 | 0 |
+| 22 | twovals | YES | True | True | ok | 0.0007 | 17.02 | CONTINUE | 0.9512 | 30,401,065 | 2048 | 18.471 | 164 |
+| 22 | twovals | NO | False | True | DISAGREE | 0.0011 | 15.97 | CONTINUE | 0.9589 | 25,196,937 | 2048 | 19.517 | 0 |
+
+Deficiency d(V) of a random half, by family (paper (2.2); Prop. 2.4 fires when E d(V) > 0.01004 n):
+  n=16 rand_n     d(V)=0.000  threshold 0.01004n=0.161  cap 2^(0.489985n)=229  2^(n/2)=256
+  n=16 rand_half  d(V)=0.000  threshold 0.01004n=0.161  cap 2^(0.489985n)=229  2^(n/2)=256
+  n=16 ones       d(V)=0.023  threshold 0.01004n=0.161  cap 2^(0.489985n)=229  2^(n/2)=256
+  n=16 pow2       d(V)=0.000  threshold 0.01004n=0.161  cap 2^(0.489985n)=229  2^(n/2)=256
+  n=16 twovals    d(V)=0.000  threshold 0.01004n=0.161  cap 2^(0.489985n)=229  2^(n/2)=256
+  n=18 rand_n     d(V)=0.000  threshold 0.01004n=0.181  cap 2^(0.489985n)=451  2^(n/2)=512
+  n=18 rand_half  d(V)=0.000  threshold 0.01004n=0.181  cap 2^(0.489985n)=451  2^(n/2)=512
+  n=18 ones       d(V)=0.117  threshold 0.01004n=0.181  cap 2^(0.489985n)=451  2^(n/2)=512
+  n=18 pow2       d(V)=0.000  threshold 0.01004n=0.181  cap 2^(0.489985n)=451  2^(n/2)=512
+  n=18 twovals    d(V)=0.199  threshold 0.01004n=0.181  cap 2^(0.489985n)=451  2^(n/2)=512
+  n=20 rand_n     d(V)=0.000  threshold 0.01004n=0.201  cap 2^(0.489985n)=891  2^(n/2)=1024
+  n=20 rand_half  d(V)=0.000  threshold 0.01004n=0.201  cap 2^(0.489985n)=891  2^(n/2)=1024
+  n=20 ones       d(V)=0.430  threshold 0.01004n=0.201  cap 2^(0.489985n)=891  2^(n/2)=1024
+  n=20 pow2       d(V)=0.000  threshold 0.01004n=0.201  cap 2^(0.489985n)=891  2^(n/2)=1024
+  n=20 twovals    d(V)=0.093  threshold 0.01004n=0.201  cap 2^(0.489985n)=891  2^(n/2)=1024
+  n=22 rand_n     d(V)=0.000  threshold 0.01004n=0.221  cap 2^(0.489985n)=1757  2^(n/2)=2048
+  n=22 rand_half  d(V)=0.000  threshold 0.01004n=0.221  cap 2^(0.489985n)=1757  2^(n/2)=2048
+  n=22 ones       d(V)=0.269  threshold 0.01004n=0.221  cap 2^(0.489985n)=1757  2^(n/2)=2048
+  n=22 pow2       d(V)=0.000  threshold 0.01004n=0.221  cap 2^(0.489985n)=1757  2^(n/2)=2048
+  n=22 twovals    d(V)=0.095  threshold 0.01004n=0.221  cap 2^(0.489985n)=1757  2^(n/2)=2048
+
+Isolation lemma (2.1): fraction of YES instances (rand_n) with some transformed bin of size exactly 1 (paper: >= 11/12):
+  n=12: 40/40 = 1.000
+  n=14: 40/40 = 1.000
+  n=16: 40/40 = 1.000
+
+Naive uniform-frequency estimator of V_tau (the one the paper rejects, Section 1.3): |error| vs predicted RMS sqrt(2^n/N)
+  n=12 N=      64  |V_tau|=7.410  |est-V|=3.582  predicted RMS=8.000
+  n=12 N=    4096  |V_tau|=7.410  |est-V|=0.954  predicted RMS=1.000
+  n=16 N=     256  |V_tau|=3.245  |est-V|=22.870  predicted RMS=16.000
+  n=16 N=   65536  |V_tau|=3.245  |est-V|=0.229  predicted RMS=1.000
+  n=20 N=    1024  |V_tau|=23.779  |est-V|=8.015  predicted RMS=32.000
+  n=20 N= 1048576  |V_tau|=23.779  |est-V|=0.616  predicted RMS=1.000

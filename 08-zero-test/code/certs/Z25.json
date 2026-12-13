@@ -1,0 +1,108 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:06+00:00",
+ "status": "ZERO",
+ "expression": {
+  "root": 333,
+  "text": "((exp(1) * exp(-1)) - 1)"
+ },
+ "dag": [
+  {
+   "id": 1,
+   "kind": "alg",
+   "value": "Integer(-1)",
+   "text": "-1"
+  },
+  {
+   "id": 2,
+   "kind": "log",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "kind": "alg",
+   "value": "Integer(1)",
+   "text": "1"
+  },
+  {
+   "id": 5,
+   "kind": "exp",
+   "args": [
+    4
+   ]
+  },
+  {
+   "id": 331,
+   "kind": "exp",
+   "args": [
+    1
+   ]
+  },
+  {
+   "id": 332,
+   "kind": "mul",
+   "args": [
+    5,
+    331
+   ]
+  },
+  {
+   "id": 333,
+   "kind": "sub",
+   "args": [
+    332,
+    4
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [
+  {
+   "type": 1,
+   "coeffs": [
+    0,
+    1,
+    1
+   ],
+   "kind": "relation",
+   "prefix": [
+    2,
+    5,
+    331
+   ],
+   "eliminated": 331,
+   "digits": 30,
+   "alphas": [
+    "g2",
+    "1",
+    "-1"
+   ],
+   "elimination": {
+    "mode": "exp_product",
+    "value": "Pow(Symbol('g5'), Integer(-1))"
+   },
+   "found_by": "pslq"
+  }
+ ],
+ "conclusion": {
+  "type": "identity",
+  "digits": 30,
+  "eta": "Integer(0)",
+  "eta_text": "0",
+  "constraints": [],
+  "generators": {
+   "g5": 5,
+   "g331": 331
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0062,
+ "hypotheses": {
+  "this_answer": "unconditional: every step is an exact identity over the algebraic numbers, checked by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}

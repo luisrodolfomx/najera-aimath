@@ -1,0 +1,12 @@
+equality_zeta12_minus_zeta3 -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\certificates\example_equality_zeta12_minus_zeta3.json
+   weight 3: result vector ['0'] (Hoffman [[3]])
+   verdict: equal to zero
+equality_zeta13_minus_quarter_zeta4 -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\certificates\example_equality_zeta13_minus_quarter_zeta4.json
+   weight 4: result vector ['0'] (Hoffman [[2, 2]])
+   verdict: equal to zero
+inequality_zeta5_minus_zeta3zeta2 -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\certificates\example_inequality_zeta5_minus_zeta3zeta2.json
+   weight 5: result vector ['-1', '-1'] (Hoffman [[2, 3], [3, 2]])
+   verdict: nonzero
+equality_mixed_weights_products -> C:\Users\wwwlu\paper-aimath-provenance\notes\mzv_normal_form\code\certificates\example_equality_mixed_weights_products.json
+   weight 4: result vector ['0'] (Hoffman [[2, 2]])
+   verdict: equal to zero

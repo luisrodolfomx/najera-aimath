@@ -1,0 +1,84 @@
+{
+ "format": "HHN-certificate/0.1 (Hoffman-Hirose normal form; reducer = confluence, Hirose arXiv:2610.23719 Sec. 6)",
+ "description": "zeta(5) - zeta(3) zeta(2): the product is linearized by the stuffle zeta(3)zeta(2) = zeta(3,2)+zeta(2,3)+zeta(5); the weight-5 Hoffman coordinates do not vanish",
+ "input_terms": [
+  {
+   "coeff": "1",
+   "factors": [
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "coeff": "-1",
+   "factors": [
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ]
+  }
+ ],
+ "stuffle_steps": [
+  {
+   "factors": [
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "coeff": "-1",
+   "stuffle_expansion": {
+    "2,3": 1,
+    "3,2": 1,
+    "5": 1
+   }
+  }
+ ],
+ "sign_convention": "Hirose: the word w(k) = e_1 e_0^{k_1-1}...e_1 e_0^{k_d-1} represents (-1)^{depth(k)} zeta(k); zeta(k_1..k_d) = sum_{0<n_1<...<n_d} prod n_i^{-k_i}",
+ "weights": {
+  "5": {
+   "hoffman": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "coordinates": {
+    "2,3": [
+     "1",
+     "0"
+    ],
+    "3,2": [
+     "0",
+     "1"
+    ]
+   },
+   "relations": {},
+   "multipliers": {
+    "2,3": {},
+    "3,2": {}
+   },
+   "time_seconds": 0.0035064220428466797,
+   "linear_combination": {
+    "2,3": "-1",
+    "3,2": "-1"
+   },
+   "result_vector": [
+    "-1",
+    "-1"
+   ],
+   "is_zero": false
+  }
+ },
+ "verdict": "nonzero: some weight component has nonzero Hoffman coordinates; the meaning 'the real number is nonzero' rests on hypotheses (B) and (C) of the note (Hirose Theorem 4; Hoffman basis theorem)"
+}

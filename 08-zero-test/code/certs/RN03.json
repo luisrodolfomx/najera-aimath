@@ -1,0 +1,107 @@
+{
+ "format": "RN-cert/0.1",
+ "procedure": "Richardson-Najera zero test for exp-log constants (note 8)",
+ "generated": "2026-12-13T18:16:05+00:00",
+ "status": "NONZERO",
+ "expression": {
+  "root": 110,
+  "text": "((exp((sqrt(3) * sqrt(6))) + exp(((9/7) + (4/3)))) - 2)"
+ },
+ "dag": [
+  {
+   "id": 21,
+   "kind": "alg",
+   "value": "Pow(Integer(6), Rational(1, 2))",
+   "text": "sqrt(6)"
+  },
+  {
+   "id": 45,
+   "kind": "alg",
+   "value": "Integer(2)",
+   "text": "2"
+  },
+  {
+   "id": 102,
+   "kind": "alg",
+   "value": "Pow(Integer(3), Rational(1, 2))",
+   "text": "sqrt(3)"
+  },
+  {
+   "id": 103,
+   "kind": "mul",
+   "args": [
+    102,
+    21
+   ]
+  },
+  {
+   "id": 104,
+   "kind": "exp",
+   "args": [
+    103
+   ]
+  },
+  {
+   "id": 105,
+   "kind": "alg",
+   "value": "Rational(9, 7)",
+   "text": "9/7"
+  },
+  {
+   "id": 106,
+   "kind": "alg",
+   "value": "Rational(4, 3)",
+   "text": "4/3"
+  },
+  {
+   "id": 107,
+   "kind": "add",
+   "args": [
+    105,
+    106
+   ]
+  },
+  {
+   "id": 108,
+   "kind": "exp",
+   "args": [
+    107
+   ]
+  },
+  {
+   "id": 109,
+   "kind": "add",
+   "args": [
+    104,
+    108
+   ]
+  },
+  {
+   "id": 110,
+   "kind": "sub",
+   "args": [
+    109,
+    45
+   ]
+  }
+ ],
+ "implicit_roots": [],
+ "wellformedness": [],
+ "steps": [],
+ "conclusion": {
+  "type": "ball",
+  "digits": 30,
+  "ball": {
+   "re": "81.314026641586050411012940978008815",
+   "im": "0.0",
+   "radius": "9.8358854e-27",
+   "digits": 30
+  }
+ },
+ "precision_digits": 30,
+ "seconds": 0.0058,
+ "hypotheses": {
+  "this_answer": "unconditional: an interval evaluation excludes 0, re-done by verify_certificate.py",
+  "termination": "Schanuel's conjecture over C (claimed proved by OpenAI, 11-12 Dec 2026, human review pending); not needed for the validity of this certificate"
+ }
+}
