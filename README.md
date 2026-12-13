@@ -1,5 +1,7 @@
 # najera-aimath
 
+Public repository: https://github.com/luisrodolfomx/najera-aimath · Academic page: https://luisrodolfo.com/investigacion.html (in preparation)
+
 Research articles by Luis Rodolfo Nájera Ramírez on the 2026 wave of machine-generated mathematics: what is verified, what follows from it, and what can be checked by computation. Texts are preprints unless a DOI or journal is listed in each folder's README. Spanish versions (`main_es.*`) accompany the English ones where available.
 
 Author: Luis Rodolfo Nájera Ramírez · ORCID [0009-0008-7239-9969](https://orcid.org/0009-0008-7239-9969) · UTEL (doctoral program in Technology Management and Innovation) · Sisvox Soft México (CTO).
