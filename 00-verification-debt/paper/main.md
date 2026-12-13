@@ -1,6 +1,8 @@
 % Verification debt in machine-generated mathematics: provenance, release regimes and trust in the OpenAI and Anthropic corpora (October to December 2026)
 % Luis Rodolfo Nájera Ramírez
-% M.Sc. in Computer Science and Telecommunications; B.Eng. in Computer Systems (ESCOM, Instituto Politécnico Nacional). Doctoral candidate, Doctorado en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México, Mexico City. Corresponding author: [email]
+% M.Sc. in Computer Science and Telecommunications; B.Eng. in Computer Systems (ESCOM, Instituto Politécnico Nacional). Doctoral candidate, Doctorado en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México, Mexico City. Corresponding author: www.luisrodolfo@gmail.com. ORCID: 0009-0008-7239-9969
+
+Version 1.0, 13 December 2026. Preprint.
 
 ## Abstract
 
@@ -223,7 +225,7 @@ These facts describe the October release and the specific hubs named. They do no
 
 The provenance graph stops at the boundary of the corpus. Two cases show that unverified machine results have already crossed it into human-authored preprints, in both directions of trust.
 
-*Family 142: deterministic factoring over prime fields.* The manuscript "Deterministic polynomial factorization over prime fields" (4 October, family 142, release R1) claims an unconditional deterministic algorithm that fully factors any polynomial over $\mathbb{F}_p$ in polynomial time, with exponent $10^{12}$, and states that its analytic input is a uniform zero-free region for Hecke L-functions proved in a companion manuscript of the same release, "Primitive roots for every admissible integer base" (family 29). In our data the manuscript has no catalogued formal result, its family has no Lean documentation page, and its exposure is 6: all five of its ancestors are unformalized (the family-29 manuscript, itself of exposure 5; three manuscripts of family 11 on prime predecessors; and "The quasi-Riemann hypothesis", whose family is covered while the manuscript's own main theorem is not catalogued). No manuscript of the corpus cites it (in-degree 0, zero descendants). Outside the corpus, two human-authored preprints cite it with an explicit trust statement: Imran (2026) notes that the claim and its companion have not been peer reviewed and that the paper does not rely on either, and Spaenlehauer (2026) records that the claim has not been reviewed or validated by the community and that no formalization of its proof is available [quotations to verify against the PDFs]. A claim that would close a problem open since Berlekamp's work of 1967 has thus spent ten weeks in the corpus with exposure 6, no formal proof, no descendants and two human citations that treat "no formalization available" as the operative criterion.
+*Family 142: deterministic factoring over prime fields.* The manuscript "Deterministic polynomial factorization over prime fields" (4 October, family 142, release R1) claims an unconditional deterministic algorithm that fully factors any polynomial over $\mathbb{F}_p$ in polynomial time, with exponent $10^{12}$, and states that its analytic input is a uniform zero-free region for Hecke L-functions proved in a companion manuscript of the same release, "Primitive roots for every admissible integer base" (family 29). In our data the manuscript has no catalogued formal result, its family has no Lean documentation page, and its exposure is 6: all five of its ancestors are unformalized (the family-29 manuscript, itself of exposure 5; three manuscripts of family 11 on prime predecessors; and "The quasi-Riemann hypothesis", whose family is covered while the manuscript's own main theorem is not catalogued). No manuscript of the corpus cites it (in-degree 0, zero descendants). Outside the corpus, two human-authored preprints cite it with an explicit trust statement: Imran (2026) notes that the claim and its companion have not been peer reviewed and that the paper does not rely on either, and Spaenlehauer (2026) records that the claim has not been reviewed or validated by the community and that no formalization of its proof is available. Both statements are paraphrased from a reading of the two preprints; quotation marks are omitted. A claim that would close a problem open since Berlekamp's work of 1967 has thus spent ten weeks in the corpus with exposure 6, no formal proof, no descendants and two human citations that treat the absence of a formalization as the operative criterion.
 
 *Theorem D.1 of the ETH manuscript.* "The Exponential Time Hypothesis is False" (25 October, family 378, release R2) has a catalogued formal main result, which covers a weaker counting bound; its Appendix D states Theorem D.1, a contraction algorithm for Boolean tensor networks, which is not among the comparator statements of the family's Lean documentation. Inside the corpus the manuscript has in-degree 4 and 19 descendants: 7 of the 9 November manuscripts and all 12 of the December manuscripts, including every headline of Table 5. Outside the corpus, a line of human cryptanalysis rests on Theorem D.1: Akshima et al. (2026) prove a subexponential-time algorithm for the elliptic-curve discrete logarithm over prime fields conditional on it, state that the result is asymptotic, conditional and galactic, and give no improvement for curves in deployed use; Shunia (2026) uses the same theorem for a deterministic factoring bound. Here the formal proof of the manuscript's main result confers no verification on the theorem that others use: trust propagates along the informal statement and bypasses the kernel-checked one. The two cases are small in number and large in stakes, and they motivate the diffusion study proposed in Section 7.5.
 
@@ -372,7 +374,7 @@ Between October and December 2026 a machine-generated mathematical literature ap
 
 ## Data and code availability
 
-The processed tables (`manuscripts.csv`, `edges.csv`, `edges_augmented.csv`, `families.csv`, `waves.csv`, `headline_results.json`, `robustness.json`, `citation_audit.json`), raw snapshots with commit hashes, and the parsing, audit, robustness and figure scripts (`src/build_dataset.py`, `src/citation_audit.py`, `src/robustness.py`, `src/make_figures.py`) are available in the article's repository. No code from the analysed repositories was executed.
+The processed tables (`manuscripts.csv`, `edges.csv`, `edges_augmented.csv`, `families.csv`, `waves.csv`, `headline_results.json`, `robustness.json`, `citation_audit.json`), raw snapshots with commit hashes, and the parsing, audit, robustness and figure scripts (`src/build_dataset.py`, `src/citation_audit.py`, `src/robustness.py`, `src/make_figures.py`) are available in the article's public repository, https://github.com/luisrodolfomx/najera-aimath (folder `00-verification-debt`), and are linked from the author's academic page, https://luisrodolfo.com/investigacion.html. No code from the analysed repositories was executed.
 
 ## Declaration on the use of artificial intelligence
 
@@ -388,7 +390,7 @@ The author thanks the maintainers of the public repositories, audits and verific
 
 ## References
 
-Akshima, Bacho, R., Huang, Y., Kiltz, E., Nishaburi, A., Nooripoor, M., Tittelbach, J., & Wiedijk, F. (2026). A subexponential time algorithm for elliptic curve discrete logarithm. Version 1.0, 2 December 2026, Ruhr University Bochum and Max Planck Institute for Security and Privacy. https://github.com/bochum-crypto/subexponential-ecdl (accessed 13 December 2026). Also IACR ePrint 2026/3187 [identifier to verify].
+Akshima, Bacho, R., Huang, Y., Kiltz, E., Nishaburi, A., Nooripoor, M., Tittelbach, J., & Wiedijk, F. (2026). A subexponential time algorithm for elliptic curve discrete logarithm. Version 1.0, 2 December 2026, Ruhr University Bochum and Max Planck Institute for Security and Privacy. https://github.com/bochum-crypto/subexponential-ecdl (accessed 13 December 2026). Also listed as IACR ePrint 2026/3187; the identifier comes from search results for the archive, and the ePrint page itself was not consulted.
 
 Annals of Mathematics (2026). Submission guidelines, including the AI use declaration. https://annals.math.princeton.edu/submission-guidelines (accessed 13 December 2026).
 
@@ -400,7 +402,7 @@ Avigad, J. (2024). Mathematics and the formal turn. Bulletin of the American Mat
 
 Azoulay, P., Bonatti, A., & Krieger, J. L. (2017). The career effects of scandal: evidence from scientific retractions. Research Policy, 46(9), 1552–1569.
 
-Badea, C. (2026). [Exposition of the ℓ² invariant subspace counterexample]. arXiv:2612.11974, 7 December 2026.
+Badea, C. (2026). Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces. arXiv:2612.11974, 7 December 2026. A 48-page self-contained exposition of the counterexample by the same author appeared on 4 December 2026 as Hexagon preprint 2612.00458; the text cites both as Badea (2026).
 
 Bastounis, A., Circelli, F., & Hansen, A. C. (2026). Navier–Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs. arXiv:2610.08144, 6 October 2026.
 
@@ -442,7 +444,7 @@ Greenberg, S. A. (2009). How citation distortions create unfounded authority: an
 
 Hales, T., Adams, M., Bauer, G., et al. (2017). A formal proof of the Kepler conjecture. Forum of Mathematics, Pi, 5, e2.
 
-Imran, M. (2026). Exact quantum splitting and the structure of finite algebras. arXiv:2608.30340, version 2, 16 October 2026 [quotations to verify].
+Imran, M. (2026). Exact quantum splitting and the structure of finite algebras. arXiv:2608.30340, version 2, 16 October 2026. Cited in Section 4.4 in paraphrase; the wording was not collated against the PDF.
 
 Ioannidis, J. P. A. (2005). Why most published research findings are false. PLoS Medicine, 2(8), e124.
 
@@ -502,13 +504,13 @@ Shen, H., Qiu, R., Zhi, L., & Gao, X.-S. (2026). MechAlign: evaluating semantic 
 
 Schiller, E. (2026). Does a trivially true predicate invalidate a kernel-checked proof? An independent build and dependency audit of the Alpöge Lean archive for the Riemann hypothesis. arXiv:2611.37492, 27 November 2026.
 
-Shunia, J. (2026). [Deterministic integer factorization in $2^{O(n/\sqrt{\log n})}$ time, using Theorem D.1 of the OpenAI ETH manuscript]. Hexagon preprint 2610.00711, 31 October 2026. https://hexagonmath.org/2610.00711v1 (accessed 13 December 2026) [title to verify].
+Shunia, J. (2026). An improved subexponential bound for deterministic integer factorization. Hexagon preprint 2610.00711, 31 October 2026; title as listed on the Hexagon server. https://hexagonmath.org/2610.00711v1 (accessed 13 December 2026).
 
 Simkin, M. V., & Roychowdhury, V. P. (2003). Read before you cite! Complex Systems, 14(3), 269–274.
 
 Société Mathématique de France (2026). Communiqué: fermeture temporaire des journaux de probabilités, 19 October 2026. https://smf.emath.fr/actualites-smf/19-10-26-communique-fermeture-journaux-de-probabilites (accessed 13 December 2026).
 
-Spaenlehauer, P.-J. (2026). Deterministic root-finding over finite fields with elliptic curves. arXiv:2610.32508, 23 October 2026 [quotations to verify].
+Spaenlehauer, P.-J. (2026). Deterministic root-finding over finite fields with elliptic curves. arXiv:2610.32508, 23 October 2026. Cited in Section 4.4 in paraphrase; the wording was not collated against the PDF.
 
 Sutherland, A. V. (2026). Independent checks of the Lean libraries for the extended Riemann hypothesis, the abc conjecture and Schanuel's conjecture (openai/math, December 2026). https://math.mit.edu/~drew/erh/ , https://math.mit.edu/~drew/abc/ and https://math.mit.edu/~drew/schanuel/ (accessed 13 December 2026).
 

@@ -16,7 +16,7 @@ Snapshot date: 13 December 2026. One row per audited result or software routine.
 | `grade` | Epistemic grade of our audit of the hypothesis cell: `[V]` we read the primary source; `[S]` we read a secondary source and name it; `[I]` the family or coverage is our inference. A row may carry two grades, one for the statement and one for the family. |
 | `software` | Routines or libraries whose correctness or running-time analysis depends on the row. "None documented" means we found no software that states the dependence. |
 | `assuming_rh` | The slug of the matching entry in `RiskAverseTech/assuming-rh` (data/theorems/<slug>.yaml), with its hypothesis code, status and review state as of our download of 13 December 2026, or "none found". |
-| `notes` | Misleading cases, split uses, fidelity gaps, items to verify. `[to verify]` marks a fact that must be checked against a primary source before submission. |
+| `notes` | Misleading cases, split uses, fidelity gaps, items to verify. `[to verify]` marks a fact taken from a secondary source or from memory that was not checked against a primary source in this version of the ledger. |
 
 ## The four coverage codes
 

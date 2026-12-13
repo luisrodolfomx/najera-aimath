@@ -1,4 +1,4 @@
-# Letter to Professor Zhi-Wei Sun (draft for Luis to send; nothing has been sent)
+# Letter to Professor Zhi-Wei Sun (to be sent by the author)
 
 To: zwsun@nju.edu.cn
 Subject: Request for the explicit side maps of Theorem 1.3(a) in arXiv:2610.13971
@@ -25,6 +25,6 @@ With respect,
 
 Luis Rodolfo Nájera Ramírez
 M.Sc. in Computer Science and Telecommunications; doctoral candidate, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México
-[email]
+www.luisrodolfo@gmail.com
 
 Attachments: border_rank_verifier.py, run_tests.py, data/certificates/ (14 files), data/test_results.md

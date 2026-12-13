@@ -1,6 +1,6 @@
-# Draft message to the maintainer of RiskAverseTech/assuming-rh
+# Message to the maintainer of RiskAverseTech/assuming-rh
 
-Status: draft for Luis to review and send. Nothing has been sent. Suggested channel: a GitHub issue on the repository, or the "suggest a correction" link on any entry page, since the README gives no other contact. Suggested subject: "Human-audited rows for your catalogue, and a joint relabel proposal for PARI, Sage and Magma".
+Status: letter for Luis to review and send. Nothing has been sent. Suggested channel: a GitHub issue on the repository, or the "suggest a correction" link on any entry page, since the README gives no other contact. Suggested subject: "Human-audited rows for your catalogue, and a joint relabel proposal for PARI, Sage and Magma".
 
 ---
 
@@ -26,9 +26,9 @@ What I would like to propose:
 
 I also want to credit the catalogue correctly. How would you like to be named: by handle, by name, as a co-author of the data note, or as the maintainer of a cited dataset under CC BY 4.0? And is there a preferred way to send the YAML rows, as a pull request or as an issue per entry?
 
-The draft paper, the ledger and the letter are at [repository link to be added]. I would be glad to correct anything you find wrong before it goes out.
+The letter paper, the ledger and the letter are at https://github.com/luisrodolfomx/najera-aimath/tree/main/05-which-grh-ledger. I would be glad to correct anything you find wrong before it goes out.
 
 With thanks for the work you have put into this,
 
 Luis Rodolfo Nájera Ramírez
-[email]
+www.luisrodolfo@gmail.com
