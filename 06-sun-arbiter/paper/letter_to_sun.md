@@ -19,6 +19,13 @@ I would therefore be grateful for any of the following, in whatever form is easi
 
 If you send any of these, I will run the verifier and send you the result, pass or fail with the first differing coefficient, before I circulate anything. If the certificate verifies, my note will say so and will state the consequence for the OpenAI bound. If you prefer to be a co-author of the verification report, or to publish the data yourself first, I will follow your preference.
 
+The note, the verifier and the certificates are public, so you can read them before
+deciding whether to reply:
+
+- Note: https://doi.org/10.5281/zenodo.25165928
+- Verifier, certificates and test results: https://github.com/luisrodolfomx/najera-aimath
+- ORCID: https://orcid.org/0009-0008-7239-9969
+
 I attach the verifier and the test suite so that you can see the certificate format and run it independently. Thank you for your time.
 
 With respect,

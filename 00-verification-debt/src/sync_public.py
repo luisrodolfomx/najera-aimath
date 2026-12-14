@@ -23,6 +23,13 @@ ART = [
     ("04-pqc-governance", "papers/04_pqc_gobernanza/paper", "04-pqc-governance-en.pdf", None),
     ("08-zero-test", "notes/zero_test_exp_log/paper", "08-zero-test-en.pdf", None),
     ("15-subset-sum-arbiter", "papers/15_subset_sum_049/paper", "15-subset-sum-arbiter-en.pdf", None),
+    ("07-fine-grained-ledger", "papers/07_ledger_complejidad_fina/paper", "07-fine-grained-ledger-en.pdf", None),
+    ("11-mersenne-abc", "papers/11_mersenne_abc/paper", "11-mersenne-abc-en.pdf", None),
+    ("12-prime-claims", "papers/12_prediccion_primos/paper", "12-prime-claims-en.pdf", None),
+    ("13-rsa-ecc-layers", "papers/13_rsa_ecc_capas/paper", "13-rsa-ecc-layers-en.pdf", None),
+    ("14-ioi-syllabus", "papers/14_ioi_syllabus_2026/paper", "14-ioi-syllabus-en.pdf", None),
+    ("16-deterministic-primality", "papers/16_primalidad_generalizada/paper", "16-deterministic-primality-en.pdf", None),
+    ("17-certified-primes", "papers/17_generacion_certificada/paper", "17-certified-primes-en.pdf", None),
 ]
 # carpetas de código/datos/cartas que también se refrescan (origen -> nombre en el repo público)
 EXTRA = {
@@ -34,6 +41,13 @@ EXTRA = {
     "04-pqc-governance": [("papers/04_pqc_gobernanza/data", "data")],
     "08-zero-test": [("notes/zero_test_exp_log/code", "code"), ("src/prototypes/zero_test", "zero_test")],
     "15-subset-sum-arbiter": [("papers/15_subset_sum_049/code", "code"), ("papers/15_subset_sum_049/notes", "notes")],
+    "07-fine-grained-ledger": [("papers/07_ledger_complejidad_fina/code", "code"), ("papers/07_ledger_complejidad_fina/data", "data")],
+    "11-mersenne-abc": [("papers/11_mersenne_abc/code", "code")],
+    "12-prime-claims": [("papers/12_prediccion_primos/code", "code")],
+    "13-rsa-ecc-layers": [("papers/13_rsa_ecc_capas/code", "code"), ("papers/13_rsa_ecc_capas/data", "data")],
+    "14-ioi-syllabus": [("papers/14_ioi_syllabus_2026/code", "code")],
+    "16-deterministic-primality": [("papers/16_primalidad_generalizada/code", "code"), ("papers/16_primalidad_generalizada/data", "data")],
+    "17-certified-primes": [("papers/17_generacion_certificada/code", "code"), ("papers/17_generacion_certificada/certs", "certs")],
 }
 SKIP_DIRS = {"__pycache__", "sources", "results"}
 SKIP_FILES = {"GUIA_PUBLICACION.md", "cover_letter_and_checklist.md"}

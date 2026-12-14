@@ -26,7 +26,13 @@ What I would like to propose:
 
 I also want to credit the catalogue correctly. How would you like to be named: by handle, by name, as a co-author of the data note, or as the maintainer of a cited dataset under CC BY 4.0? And is there a preferred way to send the YAML rows, as a pull request or as an issue per entry?
 
-The letter paper, the ledger and the letter are at https://github.com/luisrodolfomx/najera-aimath/tree/main/05-which-grh-ledger. I would be glad to correct anything you find wrong before it goes out.
+The paper, the ledger and the data are public:
+
+- Paper: https://doi.org/10.5281/zenodo.25165899
+- Ledger, rows and data files:
+  https://github.com/luisrodolfomx/najera-aimath/tree/main/05-which-grh-ledger
+- ORCID: https://orcid.org/0009-0008-7239-9969
+ I would be glad to correct anything you find wrong before it goes out.
 
 With thanks for the work you have put into this,
 

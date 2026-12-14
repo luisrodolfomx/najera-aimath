@@ -2,7 +2,7 @@
 % Luis Rodolfo Nájera Ramírez
 % M.Sc. in Computer Science and Telecommunications; B.Eng. in Computer Systems (ESCOM, Instituto Politécnico Nacional). Doctoral candidate, Doctorado en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México, Mexico City. Corresponding author: www.luisrodolfo@gmail.com. ORCID: 0009-0008-7239-9969
 
-Version 1.0, 13 December 2026. Preprint.
+Version 1.1, 13 December 2026. Preprint. Changed since 1.0: the range qualifier restored in item (5) of "What is new"; no change to any result.
 
 ## Abstract
 
@@ -164,7 +164,7 @@ Two training uses. First, an exercise in reading hypotheses: give students Mille
 
 **The olympiad literature.** Forišek and Jančina (2015) published the deterministic word-size test with hashed base tables (FJ32_256, FJ64_262k); Forišek maintains the IOI Syllabus. Pachocki and Radoszewski (2013) is the only hashing article in twenty volumes of Olympiads in Informatics, and volume 20 (2026) carries four articles on AI and none on number theory or on what changed in 2026 (the project's reading notes). KACTL, the AtCoder Library and cp-algorithms cover 32 and 64 bits; cp-algorithms states Bach's bound and, as read for the project's notes, does not name GRH; its page was not re-read for this article.
 
-**What is new.** (1) A deterministic test for every integer below $2^{128}$ in Python and in a C++17 header generated from the same tables, with the 1,836-prime base list published as data, fast paths at $2^{64}$, $\psi_{12}$ and $\psi_{13}$, and benchmarks against BPSW and the naive seven bases on shared inputs. (2) A human audit, per function, of the exact hypothesis each bound needs, with the quotation and the trust layer; the catalogues are machine-classified. (3) The remaining components with certified worst cases stated numerically. (4) An exposition for coaches grounded in the Syllabus and the task record. (5) Two explicit 68-bit composites that fool the seven-base set, with the reproducible search that found them. Nothing is new mathematics; the novelty is engineering, audit and pedagogy, as the project's reading notes anticipated.
+**What is new.** (1) A deterministic test for every integer below $2^{128}$ in Python and in a C++17 header generated from the same tables, with the 1,836-prime base list published as data, fast paths at $2^{64}$, $\psi_{12}$ and $\psi_{13}$, and benchmarks against BPSW and the naive seven bases on shared inputs. (2) A human audit, per function, of the exact hypothesis each bound needs, with the quotation and the trust layer; the catalogues are machine-classified. (3) The remaining components with certified worst cases stated numerically. (4) An exposition for coaches grounded in the Syllabus and the task record. (5) Two explicit 68-bit composites, above the range the set's own documentation guarantees, that fool the seven-base set, with the reproducible search that found them. Nothing is new mathematics; the novelty is engineering, audit and pedagogy, as the project's reading notes anticipated.
 
 **Venues.** The pedagogical version belongs in Olympiads in Informatics, volume 21 (IOI 2027 conference), where the hole is documented above. The technical version, with the full benchmark and the header, fits ACM Communications in Computer Algebra as a software article or SIGACT News as a column on what changed for algorithms.
 
