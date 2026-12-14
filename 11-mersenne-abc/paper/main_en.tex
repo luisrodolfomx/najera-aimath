@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ltablex}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\keepXColumns
+\setlength{\parskip}{4pt}
+\graphicspath{{../../figures/}{../figures/}{figures/}}
+\title{An explicit lower bound for the largest prime factor of 2\textasciicircum{}n -- 1 after the 2026 abc claim: what it says about composite Mersenne numbers, and what it does not}
+\author{Luis Rodolfo Nájera Ramírez\\[4pt] \small M.Sc. in Computer Science and Telecommunications; B.Eng. in Computer Systems (ESCOM, Instituto Politécnico Nacional). Doctoral candidate, Doctorado en Gestión e Innovación Tecnológica, Universidad Tecnológica Latinoamericana en Línea (UTEL), Mexico City; Chief Technology Officer, Sisvox Soft México, Mexico City. Corresponding author: www.luisrodolfo@gmail.com. ORCID: 0009-0008-7239-9969}
+\date{December 2026}
+\begin{document}
+\maketitle
+\onehalfspacing
+Version 1.0, 14 December 2026. Preprint.
+
+\begin{abstract}
+Murty and Wong (2002) proved that the abc conjecture implies $P(a^n - 1) > n^{2-\varepsilon}$ for every integer $a \ge 2$, every $\varepsilon > 0$ and every $n$ large in terms of $a$ and $\varepsilon$, where $P(x)$ is the largest prime factor of $x$; the constant is inherited from abc and is not effective. On 12 December 2026 the repository \texttt{openai/math} published family 383, whose manuscript "The abc conjecture" claims that for coprime positive integers with $a + b = c$ and every real $\varepsilon > 0$, $c \le \max\{\mathrm{tow}_6(10^{15}N), \mathrm{rad}(abc)^{1+\varepsilon}\}$ with $N = 1 + \lceil 1/\varepsilon \rceil$, an explicit six-fold exponential tower as multiplier, and that the least multiplier is computable for rational $\varepsilon$; Lean files encode the statements, Sutherland replayed them independently, and the catalogue records \texttt{review: status: unchecked}. We take the claim as a labelled hypothesis (B) and carry its constant through the argument of Murty and Wong. The main theorem is an inequality with every constant written out: for $m \ge 2$ and $P = P(a^m - 1)$, $(P - 1)\log P \ge m\,[(\varphi(m) - 3 - m\delta/(1+\delta))\log a - \log m - (\log K_\delta)/(1+\delta)]$ for every $\delta > 0$. For prime exponents it gives $P(2^p - 1) > (\log 2/16)\, p^2/\log p$ for every prime $p \ge 2\,\mathrm{tow}_5(2 \cdot 10^{15})$, and the same shape for exponents with a divisor $m \ge n^{1-\varepsilon}$, $\varphi(m) \ge m/2$, above a similar threshold. Below these towers the theorem asserts nothing, and no exponent that has been or will be factored lies above them; we show that with the claimed constant this is structural, so for exponents with a large $(\log n)$-smooth part the exponent $2 - \varepsilon$ stays ineffective here. We state what does not follow: nothing about which $2^p - 1$ are prime, about the heuristic of Lenstra, Pomerance and Wagstaff, about the Lucas-Lehmer test, about factoring or RSA, and nothing of use to GIMPS, whose trial factoring reaches $2^{70}$ to $2^{85}$ while the bound at the exponents it tests is below $2^{46}$. From the Cunningham tables we recomputed $P(2^n - 1)$ for $2 \le n \le 1212$ with every cyclotomic value rebuilt and checked, confirmed the 1,211 terms of OEIS A005420, and found that $P(2^n - 1) \ge n^{1.9}$ fails for 18 exponents and $P(2^n - 1) \ge n^2$ for 20, all at most 60.
+
+\end{abstract}
+\noindent \textbf{Keywords:} abc conjecture; Mersenne numbers; largest prime factor; cyclotomic polynomials; Cunningham tables; machine-generated mathematics; formal verification; Lean.
+\section{Introduction}
+Write $P(x)$ for the largest prime factor of a positive integer $x$, with $P(1) = 1$, and $\mathrm{rad}(x)$ for the product of the distinct primes dividing $x$. Every prime factor of $2^n - 1$ that divides no smaller $2^d - 1$ is congruent to $1$ modulo $n$, so $P(2^n - 1) \ge n + 1$ for $n > 2$ by the theorems on primitive divisors of Zsigmondy (1892) and Bang (attribution to Bang, 1886, quoted from Stewart, 2013). Schinzel (1962) improved this to $P(2^n - 1) \ge 2n + 1$ for $n > 12$ (quoted from Ford, Luca and Shparlinski, 2009). In 1965 Erdős conjectured that $P(2^n - 1)/n \to \infty$ (quoted from Stewart, 2013). Stewart (2013, Theorem 1 and equation (8)) proved unconditionally that $P(2^n - 1) > n \exp(\log n / (104 \log \log n))$ for $n$ large, with a threshold "effectively computable in terms of $\omega(\alpha\beta)$ and the discriminant of $\mathbb{Q}(\alpha/\beta)$" and not written out. Before that, Murty and Wong (2002) had shown that the abc conjecture of Masser and Oesterlé implies $P(a^n - b^n) > n^{2-\varepsilon}$ for all $n$ large in terms of $a$, $b$ and $\varepsilon$. Their constant is the constant of abc, about which nothing was known.
+
+On 12 December 2026 the repository \texttt{openai/math} added twelve manuscripts generated by an unnamed internal model, among them family 383, "Diophantine problems" (OpenAI, 2026a, 2026b). Its first manuscript states an abc inequality with an explicit multiplier $K_\varepsilon = \mathrm{tow}_6(10^{15}(1 + \lceil 1/\varepsilon \rceil))$, where $\mathrm{tow}_0(t) = t$ and $\mathrm{tow}_{j+1}(t) = 2^{\mathrm{tow}_j(t)}$, and asserts that for rational $\varepsilon$ the least admissible $K_\varepsilon$ is computable. Lean files encode the statements, the catalogue lists them as proved by an agent with review status unchecked, and within five hours Andrew Sutherland had replayed the proofs on an independent machine (Sutherland, 2026). Nobody has read the 82-page manuscript as a referee would; the repository's README calls its manuscripts "a form of raw research data".
+
+The question of this article is narrow: if the abc multiplier is explicit, does the theorem of Murty and Wong become explicit, and what does the explicit version say about composite Mersenne numbers? The answer has three parts. Yes in form: Theorem 6 is the inequality of Murty and Wong with every constant written down, proved from the claimed abc inequality and elementary facts about cyclotomic polynomials, with no analytic input. The constant is a tower of exponentials, so the theorem says nothing about any exponent that has been or will be factored, and Proposition 9 shows that this is forced: the loss term of abc can only be beaten by exponents whose totient ratio is bounded below, which is why the Mersenne case $n = p$ is the clean one and why the statement for every $n$ stays ineffective here. And the result does not touch the questions a reader of the press will ask, which Section 5 lists item by item.
+
+The article follows the conventions of its series (Nájera Ramírez, 2026a, 2026b): each hypothesis carries a label and a trust layer, A for the Riemann hypothesis and its extension to Dirichlet $L$-functions as certified after the archive of Alpöge with Claude of 20 November 2026, O for claims of \texttt{openai/math} with a Lean development that passed the kernel and no human review, X for claims without Lean. Every result below depends on one hypothesis of layer O and on nothing of layer A.
+
+Contributions: the textual statement of the claim with its provenance, and the observation that the manuscript and the Lean file give two different explicit multipliers, both towers (Section 2); Theorem 6 and the results on its reach (Section 3); the Mersenne corollary against the trial factoring of GIMPS (Section 4); what does not follow (Section 5); the verification of $P(2^n - 1)$ to $n = 1212$ (Section 6); and the placement of Murty and Wong, Murata and Pomerance and Engberg and Pollack in the trust layers (Section 7).
+
+\section{Hypotheses, labelled}
+\subsection{(A) The theorem of Murty and Wong (2002)}
+\textbf{(A)} Murty and Wong (2002). Assume the abc conjecture. If $\varepsilon > 0$ and $a > b > 0$ are integers, then $P(a^n - b^n) > n^{2-\varepsilon}$ for all $n$ sufficiently large in terms of $a$, $b$ and $\varepsilon$.
+
+Source and status. The paper is in the refereed proceedings volume Number Theory for the Millennium III (Bennett et al., eds., A K Peters, 2002), pages 43 to 54; the bibliographic data are confirmed by zbMATH (Zbl 1030.11012). The original pages were not read: the file once hosted at Queen's University redirects to a departmental page, so (A) is quoted through two secondary sources. Stewart (2013, Section 1) writes that Murty and Wong "proved, subject to the abc conjecture, that if $\varepsilon$ is a positive real number and $a$ and $b$ are integers with $a > b > 0$ then $P(a^n - b^n) > n^{2-\varepsilon}$, provided that $n$ is sufficiently large in terms of $a$, $b$ and $\varepsilon$", which is the form given above; the zbMATH review by M. Mignotte states the result as $P(ax^n - by^n) \gg n^{2-\varepsilon}$ under abc, with the implied constant depending on $a$, $b$ and $\varepsilon$, and unconditionally the same bound for the largest prime power divisor. The two accounts agree.
+
+Role. (A) is the theorem we make explicit; it is not used as a hypothesis. Theorem 6 reproves the case $b = 1$ from (B) and elementary lemmas, along the lines Murata and Pomerance (2004, Section 1) sketch for prime exponents: "the ABC conjecture applied with $a = 2^p - 1$, $b = 1$, $c = 2^p$ implies that $2^p < (2m)^{1+\varepsilon}$ for all sufficiently large primes $p$. But all the prime factors of $m$ are $1 \bmod p$, so if they are all smaller than $p^{2-\varepsilon}$, then there are at most $p^{1-\varepsilon}$ such primes", $m$ being the largest squarefree divisor of $2^p - 1$. For composite exponents the argument runs through $\Phi_n(2)$ and needs a lower bound for $\varphi(n)$, which is where the explicit version loses generality (Proposition 9).
+
+\subsection{(B) Effective abc, as claimed by family 383}
+Provenance. The manuscript "The abc conjecture" is \texttt{preprints/The-abc-conjecture-December-11-2026/paper.pdf} in \texttt{github.com/openai/math}, with LaTeX source \texttt{build/main.tex} in the same folder, author "OpenAI", \texttt{\textbackslash\{\}date\{December 11, 2026\}}. Both files entered the repository in commit \texttt{2c4c41bc28c6b9ea621a8ca587988cfff55c269c} (12 December 2026, 16:59 UTC), merged into \texttt{main} by commit \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1} at 17:28 UTC; \texttt{history.md} lists the family under "December 12, 2026".
+
+The statement, from the LaTeX source (Section 1, environment \texttt{mainthm}, label \texttt{thm:abc}), with the manuscript's convention "Put $\mathrm{tow}_0(t) = t$ and $\mathrm{tow}_{j+1}(t) = 2^{\mathrm{tow}_j(t)}$ for $j \ge 0$":
+
+\textbf{(B)} "Let $\varepsilon > 0$ be real and put $N = 1 + \lceil 1/\varepsilon \rceil$. For all coprime positive integers $a, b, c$ with $a + b = c$, $c \le \max\{\mathrm{tow}_6(10^{15}N),\ \mathrm{rad}(abc)^{1+\varepsilon}\}$. In particular $c \le K_\varepsilon \mathrm{rad}(abc)^{1+\varepsilon}$ with $K_\varepsilon = \mathrm{tow}_6(10^{15}N)$. For rational $\varepsilon > 0$ the least possible $K_\varepsilon$ is computable."
+
+So $K_\varepsilon$ is explicit. Three remarks on what kind of explicit. The inequality is proved in the companion manuscript: "applying [Vojta's conjecture and strong Bombieri-Lang, Appendix A, Theorem A.1] with $\eta = \varepsilon$ gives precisely" the display, and that appendix, "An explicit bound for integer triples" (OpenAI, 2026b, label \texttt{thm:tower}), states the same inequality; we did not read its proof. On computability the manuscript is candid: after reducing the search for the least $K_\varepsilon$ to triples with $c \le \max\{\mathrm{tow}_6(10^{15}(1 + \lceil 2/\varepsilon \rceil)), 2^{\lceil 2 + \varepsilon \rceil}\}$ it writes "The bound makes this finite search impractical." And it notices the Mersenne triple: "for $1 + (2^m - 1) = 2^m$ we have $\mathrm{rad}(abc) \le 2c$, ruling out any exponent below one." This is the triple of Lemma 4.
+
+The Lean statement. The file \texttt{lean/ComparatorChallenges/EffectiveABC.lean} defines \texttt{radical (n : $\mathbb{N}$) := n.primeFactors.prod id}, \texttt{eta $\delta$ := $\delta$ / (1 + 2 * $\delta$)}, \texttt{wittLength $\eta$ := 2 \textasciicircum{} $\lceil$64000 / $\eta$$\rceil$₊}, \texttt{digitCount $\eta$ := 2 \textasciicircum{} ((wittLength $\eta$) \textasciicircum{} 50)}, \texttt{heightThreshold $\eta$ := 2 \textasciicircum{} ((digitCount $\eta$) \textasciicircum{} 3)}, \texttt{cutoff $\delta$ := 3 \textasciicircum{} heightThreshold (eta $\delta$)}, and states
+
+\texttt{theorem explicit\_abc\_bound ($\delta$ : $\mathbb{R}$) (h$\delta$ : 0 < $\delta$) (a b c : $\mathbb{N}$) (ha : 0 < a) (hb : 0 < b) (hadd : a + b = c) (hcop : Nat.Coprime a b) : (c : $\mathbb{R}$) $\leq$ (cutoff $\delta$ : $\mathbb{R}$) * (radical (a * b * c) : $\mathbb{R}$) \textasciicircum{} (1 + $\delta$)},
+
+with \texttt{log\_radical\_bound}, \texttt{strict\_cutoff}, \texttt{optimal\_multiplier}, \texttt{primrec\_maximizers} and \texttt{primrec\_optimum}, the last two asserting that for $\delta = p/q$ primitive recursive functions list all maximizing triples and compute the optimum. The proof module \texttt{lean/OAI/NumberTheory/ABC/Effective/Main.lean} derives \texttt{effective\_abc} from \texttt{log\_radical\_bound}, itself obtained from two imported results; its text has no \texttt{sorry} and no \texttt{axiom}, and we did not read its imports.
+
+Two constants. The Lean multiplier is $K^{\mathrm{Lean}}_\delta = 3^{T}$ with $T = 2^{D^3}$, $D = 2^{W^{50}}$, $W = 2^{\lceil 64000(1 + 2\delta)/\delta \rceil}$; for $\delta = 1$, $W = 2^{192000}$ and $\log_2 K^{\mathrm{Lean}}_1 = (\log_2 3)\, 2^{2^{3 \cdot 2^{9{,}600{,}000}}}$, a three-level tower. The manuscript's $K_1 = \mathrm{tow}_6(2 \cdot 10^{15})$ has $\log_2 K_1 = \mathrm{tow}_5(2 \cdot 10^{15})$, a four-level tower, far larger. The two statements are not the same statement; both are towers; a reader who cites "the explicit abc constant" must say which. Everything below is stated for an arbitrary valid pair $(\delta, K_\delta)$ and instantiated with the manuscript's constant, the one in the quoted claim; the Lean constant lowers the thresholds without changing their character.
+
+Verification status, 13 December 2026. The catalogue \texttt{lean/formalization.yaml} (v0.4) lists the six declarations under \texttt{ComparatorChallenges/EffectiveABC.json}; its catalogue-level blocks read \texttt{automation: methods: - method: agent} and \texttt{review: status: unchecked}. Sutherland (2026) rebuilt commit \texttt{0a7d702ba75d} with Lean v4.34.1 and Mathlib \texttt{d13f23b7}, 1,189 modules and 248,201 lines on top of Mathlib: \texttt{ClassicalABC}, \texttt{EffectiveABC} and \texttt{SharpHigherABC} pass every check (lake comparator, standalone Comparator, lean4lean, nanoda, two kernels); \texttt{MinimalFourTermException} fails the comparator on an auxiliary type-class proof term, a difference that "by proof irrelevance ... cannot change what the theorems say"; all eleven theorems depend on exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. His page adds: "whether they say what the papers claim is a separate question, not settled by these checks." Nothing in this article checks (B). Layer: O.
+
+Context. \texttt{history.md} records that on 7 December 2026 Levent Alpöge announced results on the problems of families 383 and 384 obtained with Claude, as Lean statement files without proofs; the manuscript "makes no claims of priority", was "conducted independently", and calls its proof "independent" of Mochizuki's inter-universal Teichmüller theory, whose Corollary 3.12 it describes as "disputed".
+
+\subsection{Hypothesis (C), not needed}
+The plan for this article allowed for a hypothesis (C), the Riemann hypothesis for Dirichlet $L$-functions (layer A), in case the proof had to count primes $q \equiv 1 \pmod m$ below $P$ with a main term. It does not: those primes lie among the integers $km + 1 \le P$, so there are at most $(P - 1)/m$ of them, and this trivial count gives the exponent $2 - \varepsilon$. The unconditional Brun-Titchmarsh inequality would save a factor $\log P$, as Murata and Pomerance (2004) remark; nothing on the counting side can compensate a tower, so we leave it aside. Layer A is unused.
+
+\subsection{Trust ledger}
+\begin{table}[htbp]\small
+\caption{Every step, its source and its layer.}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Step & Statement & Source & Layer \\
+\midrule
+Lemma 1 & primes dividing $\Phi_m(a)$ divide $m$ or are $\equiv 1 \pmod m$ & elementary, proved here & none \\
+Lemma 2 & $\Phi_m(a) > a^{\varphi(m)}/4$ & elementary, proved here & none \\
+Lemma 3 & $\mathrm{rad}(u) \ge u / s(x)$ for $u \mid x$ & elementary, proved here & none \\
+Lemma 4 & $\mathrm{rad}(a^n - 1) \ge a^{n/(1+\delta) - 1} K_\delta^{-1/(1+\delta)}$ & (B) on $(a^n - 1, 1, a^n)$ & O \\
+Lemma 5 & $\mathrm{rad}(\Phi_m(a)) \le m P^{(P-1)/m}$ & counting, proved here & none \\
+Theorem 6 & the explicit inequality & Lemmas 1 to 5 & O \\
+Corollaries 7, 10 & $P(2^m - 1) \gg m^2/\log m$ for $\varphi(m) \ge m/2$, $m$ above a tower & Theorem 6 with $K_\delta = \mathrm{tow}_6(\cdot)$ & O \\
+Lemma 8 & which exponents have such a divisor $m$ & elementary, proved here & none \\
+Proposition 9 & why a fixed $\delta$ cannot be avoided & Rosser and Schoenfeld (1962, Theorem 15, quoted); Euler & none \\
+Lemma 11 & $q \mid 2^p - 1 \Rightarrow q \equiv 1 \pmod{2p}$, $q \equiv \pm 1 \pmod 8$ & classical, proved here & none \\
+Section 6 & data from the Cunningham tables & Wagstaff (2026); Baillie-PSW above $2^{64}$ & data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{The explicit bound}
+\subsection{Notation and five lemmas}
+Throughout, $a \ge 2$ is an integer, $\log$ is the natural logarithm, $\varphi$ is Euler's function, $\Phi_m$ the $m$-th cyclotomic polynomial, $\mathrm{rad}(x)$ the radical, $s(x) = x / \mathrm{rad}(x)$, and $P(x)$ the largest prime factor with $P(1) = 1$. We use the identities $x^m - 1 = \prod_{d \mid m} \Phi_d(x)$ and $\Phi_m(x) = \prod_{d \mid m} (x^d - 1)^{\mu(m/d)}$, and the inequality $\prod_i (1 - x_i) \ge 1 - \sum_i x_i$ for $x_i \in [0, 1]$.
+
+**Lemma 1 (prime divisors of $\Phi_m(a)$).** Let $m \ge 2$ and let $q$ be a prime dividing $\Phi_m(a)$. Then $q \mid m$ or $q \equiv 1 \pmod m$.
+
+\emph{Proof.} Since $\Phi_m(0) = 1$ for $m \ge 2$, $\Phi_m(a) \equiv 1 \pmod a$, so $q \nmid a$. From $\Phi_m(a) \mid a^m - 1$, the order $e$ of $a$ modulo $q$ divides $m$. Suppose $q \nmid m$ and $e < m$. Then $a$ is a root modulo $q$ of $x^e - 1 = \prod_{f \mid e} \Phi_f(x)$, hence of some $\Phi_f$ with $f < m$, and also of $\Phi_m$; so $a$ is a root of two distinct factors of $x^m - 1 = \prod_{d \mid m} \Phi_d(x)$ over $\mathbb{F}_q$ and $x^m - 1$ has a repeated root. But its derivative $m x^{m-1}$ vanishes only at $0$ when $q \nmid m$, and $0$ is not a root of $x^m - 1$. Hence $e = m$, and $m \mid q - 1$ by Fermat's theorem. $\square$
+
+**Lemma 2 (size of $\Phi_m(a)$).** For $m \ge 2$, $\Phi_m(a) \ge \tfrac{147}{512} a^{\varphi(m)} > a^{\varphi(m)}/4 \ge a^{\varphi(m) - 2}$.
+
+\emph{Proof.} Since $\sum_{d \mid m} d\, \mu(m/d) = \varphi(m)$, the product formula gives $\Phi_m(a) / a^{\varphi(m)} = \prod_{d \mid m} (1 - a^{-d})^{\mu(m/d)}$. The factors with $\mu(m/d) = -1$ are at least $1$ and those with $\mu(m/d) = 0$ equal $1$; dropping them and adjoining the factors $1 - a^{-d} \in (0, 1)$ for every $d \ge 1$ not already present, $\Phi_m(a) / a^{\varphi(m)} \ge \prod_{d \ge 1} (1 - a^{-d}) \ge \prod_{d \ge 1} (1 - 2^{-d}) \ge \tfrac12 \cdot \tfrac34 \cdot \tfrac78 \cdot (1 - \sum_{d \ge 4} 2^{-d}) = \tfrac{147}{512}$, which exceeds $1/4$, and $a^2 \ge 4$. $\square$
+
+\textbf{Lemma 3 (radical of a divisor).} If $u \mid x$ are positive integers then $\mathrm{rad}(u) \ge u / s(x)$.
+
+\emph{Proof.} $u / \mathrm{rad}(u) = \prod_{q \mid u} q^{v_q(u) - 1} \le \prod_{q \mid x} q^{v_q(x) - 1} = s(x)$. $\square$
+
+\textbf{Lemma 4 (abc on the Mersenne-type triple).} Assume (B) for some $\delta > 0$ with multiplier $K_\delta$: $C \le K_\delta\, \mathrm{rad}(ABC)^{1+\delta}$ for all coprime positive integers with $A + B = C$. Then for every $n \ge 1$, \$$\mathrm{rad}(a^n - 1) \ge a^{n/(1+\delta) - 1} K_\delta^{-1/(1+\delta)}, \qquad s(a^n - 1) < a^{1 + n\delta/(1+\delta)} K_\delta^{1/(1+\delta)}.$\$
+
+\emph{Proof.} The triple $(a^n - 1, 1, a^n)$ consists of coprime positive integers summing correctly, and $\mathrm{rad}((a^n - 1) \cdot a^n) = \mathrm{rad}(a^n - 1)\, \mathrm{rad}(a) \le a\, \mathrm{rad}(a^n - 1)$. So $a^n \le K_\delta (a\, \mathrm{rad}(a^n - 1))^{1+\delta}$, which is the first inequality. Then $s(a^n - 1) < a^n / \mathrm{rad}(a^n - 1) \le a^{n - n/(1+\delta) + 1} K_\delta^{1/(1+\delta)}$, and $n - n/(1+\delta) = n\delta/(1+\delta)$. $\square$
+
+\textbf{Lemma 5 (counting).} Let $m \ge 2$ and let $P \ge P(\Phi_m(a))$ be real. Then $\mathrm{rad}(\Phi_m(a)) \le m\, P^{(P-1)/m}$.
+
+\emph{Proof.} By Lemma 1 the primes dividing $\Phi_m(a)$ either divide $m$, with product at most $\mathrm{rad}(m) \le m$, or are congruent to $1 \pmod m$ and at most $P$, hence of the form $km + 1$ with $1 \le k \le (P - 1)/m$; there are at most $(P - 1)/m$ of them, each at most $P$. $\square$
+
+\subsection{The main inequality}
+\textbf{Theorem 6 (Murty and Wong, made explicit).} Assume (B) with parameters $\delta > 0$ and $K_\delta$. Let $a \ge 2$, $m \ge 2$ and $P = P(a^m - 1)$. Then \$$(P - 1) \log P \;\ge\; m \left[ \Big(\varphi(m) - 3 - \frac{m\delta}{1 + \delta}\Big) \log a \;-\; \log m \;-\; \frac{\log K_\delta}{1 + \delta} \right]. \qquad (1)$\$
+
+\emph{Proof.} Since $\Phi_m(a) \mid a^m - 1$, Lemmas 3, 4 and 2 give $\mathrm{rad}(\Phi_m(a)) \ge \Phi_m(a)/s(a^m - 1) > a^{\varphi(m) - 2} \cdot a^{-1 - m\delta/(1+\delta)} K_\delta^{-1/(1+\delta)}$. Every prime factor of $\Phi_m(a)$ divides $a^m - 1$, so $P \ge P(\Phi_m(a))$ and Lemma 5 gives $\mathrm{rad}(\Phi_m(a)) \le m P^{(P-1)/m}$. Taking logarithms, $\log m + \frac{P-1}{m} \log P > (\varphi(m) - 3 - \frac{m\delta}{1+\delta}) \log a - \frac{\log K_\delta}{1+\delta}$; multiply by $m$. $\square$
+
+The inequality holds for every valid pair $(\delta, K_\delta)$, in particular for the manuscript's $\mathrm{tow}_6$ and for the Lean \texttt{cutoff $\delta$}. Its right side is positive only when $\varphi(m)$ exceeds $m\delta/(1 + \delta)$ by a margin that absorbs $\log K_\delta$.
+
+\subsection{The shape $m^2/\log m$}
+\textbf{Corollary 7.} Assume (B) with $\delta = 1/2$ and $K_{1/2} = \mathrm{tow}_6(3 \cdot 10^{15})$; write $L = \log_2 K_{1/2} = \mathrm{tow}_5(3 \cdot 10^{15})$. Let $n \ge 2$ and let $m \mid n$ satisfy $\varphi(m) \ge m/2$ and $m \ge 11 L$. Then \$$P(2^n - 1) \;\ge\; P(2^m - 1) \;>\; \frac{\log 2}{32} \cdot \frac{m^2}{\log m}.$$ If moreover $m \textbackslash\{\}ge n\textasciicircum{}\{1-\textbackslash\{\}varepsilon\}$ with $0 < \textbackslash\{\}varepsilon < 1$, then $P(2\textasciicircum{}n - 1) > (\textbackslash\{\}log 2/32)\textbackslash\{\}, n\textasciicircum{}\{2 - 2\textbackslash\{\}varepsilon\}/\textbackslash\{\}log n\$.
+
+\emph{Proof.} With $a = 2$, $\delta = 1/2$ the bracket in (1) is $B = (\varphi(m) - 3 - m/3) \log 2 - \log m - \tfrac23 L \log 2$. Using $\varphi(m) \ge m/2$ and $\tfrac23 L \le \tfrac{2}{33} m$, $B \ge \tfrac{7}{66} m \log 2 - 3 \log 2 - \log m$. Since $(\tfrac{7}{66} - \tfrac{1}{16}) m \log 2 = \tfrac{46}{1056} m \log 2 \ge 3 \log 2 + \log m$ for $m \ge 300$ (at $m = 300$: $9.06$ against $7.78$, and the gap grows), and $11 L > 300$, we get $B \ge (m/16) \log 2$ and $(P - 1) \log P \ge X := m^2 \log 2 / 16$ with $P = P(2^m - 1)$. The function $t \mapsto (t - 1) \log t$ increases for $t \ge 1$ and at $t = X/\log X$ takes a value below $X$; hence $P \ge X / \log X$, and $\log X = 2 \log m + \log(\log 2 / 16) < 2 \log m$ gives $P > m^2 \log 2 / (32 \log m)$. The first inequality holds because $2^m - 1 \mid 2^n - 1$; the last because $m^2 \ge n^{2-2\varepsilon}$ and $\log m \le \log n$. $\square$
+
+\textbf{Lemma 8 (exponents with a good divisor).} (i) If $n$ is a prime power, including a power of $2$, then $m = n$ satisfies $\varphi(m) \ge m/2$. (ii) Let $n \ge 1619$, so that $\log \log n \ge 2$, let $0 < \varepsilon < 1$, and let $S$ be the $(\log n)$-smooth part of $n$, the product of the prime powers $q^{v_q(n)}$ with $q \le \log n$. If $S \le n^{\varepsilon}$, then $m = n/S$ satisfies $m \ge n^{1-\varepsilon}$ and $\varphi(m) \ge m(1 - 1/\log\log n) \ge m/2$.
+
+\emph{Proof.} (i) $\varphi(q^k) = q^{k-1}(q - 1) \ge q^k/2$. (ii) Every prime factor of $m$ exceeds $\log n$, and $m \ge \prod_{q \mid m} q > (\log n)^{\omega(m)}$ gives $\omega(m) < \log n / \log\log n$. Hence $\sum_{q \mid m} 1/q < \omega(m)/\log n < 1/\log\log n$, and $\varphi(m)/m = \prod_{q \mid m} (1 - 1/q) \ge 1 - \sum_{q \mid m} 1/q > 1 - 1/\log\log n \ge 1/2$. $\square$
+
+What Lemma 8 does not cover. An exponent whose $(\log n)$-smooth part exceeds $n^{\varepsilon}$ may have no divisor $m \ge n^{1-\varepsilon}$ with $\varphi(m) \ge m/2$: for $n = 6^k$ and $\varepsilon < \log 2/\log 6$ every such divisor has $\varphi(m)/m = 1/3$. For those exponents one can lower $\delta$ (for $6^k$ any $\delta < 1/2$ works with $m = n$) at the price of a larger $K_\delta$, or strip small primes with a Mertens-type estimate. We did not carry out that case analysis with explicit constants; for exactly these exponents the statement "for every sufficiently large $n$" remains, in this article, the ineffective theorem (A). The primes, which matter for Section 4, are covered by part (i).
+
+\subsection{Why the fixed exponent $\delta$ cannot be avoided}
+\textbf{Proposition 9.} Let $a = 2$ and let $K_\delta = \mathrm{tow}_6(10^{15}(1 + \lceil 1/\delta \rceil))$ be the manuscript's multiplier.
+
+(i) For every fixed $\delta > 0$ the right side of (1) is negative for infinitely many $m$.
+
+(ii) Let $\delta(m) = 1/(2(e^\gamma \log\log m + 3/\log\log m))$ for $m \ge 3$. By the inequality $\varphi(m) > m/(e^\gamma \log\log m + 3/\log\log m)$ of Rosser and Schoenfeld (1962, Theorem 15, as quoted in Section 6.3), this choice gives $m\delta(m)/(1 + \delta(m)) < \varphi(m)/2$ for every $m \ge 3$. With it, $\log K_{\delta(m)} > 2\varphi(m)\log 2$ for every $m \ge 3$, and the right side of (1) is negative for every $m$.
+
+\emph{Proof.} (i) The right side is at most $m \log 2\,(\varphi(m) - m\delta/(1 + \delta))$, negative when $\varphi(m)/m < \delta/(1 + \delta)$. For the primorials $m = \prod_{q \le z} q$, $\varphi(m)/m = \prod_{q \le z}(1 - 1/q) \le \exp(-\sum_{q \le z} 1/q) \to 0$ as $z \to \infty$, since the sum of the reciprocals of the primes diverges (Euler). (ii) Put $u = \log\log m > 0$. Then $N = 1 + \lceil 1/\delta(m) \rceil \ge 2 e^\gamma u$, so $\log K_{\delta(m)} \ge \mathrm{tow}_5(2 e^\gamma 10^{15} u) \log 2 \ge 2^{2^{2^{2^{e^u}}}} \log 2$, because $2^{2 e^\gamma 10^{15} u} \ge e^u$. On the other side $2 \varphi(m) \log 2 \le 2 m \log 2 = 2 e^{e^u} \log 2 < 2^{1 + 1.45\, e^u} \log 2 < 2^{2^{2^{e^u}}} \log 2$, since $2^{2^{e^u}} > 1 + 1.45\, e^u$ for $e^u \ge 1$. As $\delta(m) < 1$, the bracket in (1) is below $\varphi(m) \log 2 - \tfrac12 \log K_{\delta(m)} < 0$. $\square$
+
+The exponent $2 - \varepsilon$ for all $n$ requires the abc exponent to follow $\varphi(n)/n$, which tends to zero along the primorials; an ineffective constant costs nothing when it does, an explicit tower costs everything. What survives is the fixed-$\delta$ statement for exponents with $\varphi(m)/m$ bounded below, above a threshold of the size of $\log K_\delta$: $11\,\mathrm{tow}_5(3 \cdot 10^{15})$ in Corollary 7 and $2\,\mathrm{tow}_5(2 \cdot 10^{15})$ in Section 4, or, with the Lean multiplier, about $11 \cdot 1.585 \cdot 2^{2^{3 \cdot 2^{12{,}800{,}000}}}$ and $2 \cdot 1.585 \cdot 2^{2^{3 \cdot 2^{9{,}600{,}000}}}$ (\texttt{cutoff} at $\eta = 1/4$ and $1/3$). No integer of these sizes will ever be written in decimal.
+
+\section{Corollary: composite Mersenne numbers}
+\textbf{Corollary 10 (prime exponents).} Assume (B) with $\delta = 1$ and $K_1 = \mathrm{tow}_6(2 \cdot 10^{15})$, and put $p_0 = 2 \log_2 K_1 = 2\,\mathrm{tow}_5(2 \cdot 10^{15})$. Then for every prime $p \ge p_0$, \$$P(2^p - 1) \;>\; \frac{\log 2}{16} \cdot \frac{p^2}{\log p}.$$ In particular $P(2\textasciicircum{}p - 1) > p\textasciicircum{}\{2 - \textbackslash\{\}varepsilon\}$ for every prime $p \textbackslash\{\}ge p\_0$ with $p\textasciicircum{}\{\textbackslash\{\}varepsilon\} \textbackslash\{\}ge 16 \textbackslash\{\}log p / \textbackslash\{\}log 2\$.
+
+\emph{Proof.} Take $a = 2$, $m = p$, $\delta = 1$ in Theorem 6. Since $\varphi(p) = p - 1$ and $\tfrac12 \log K_1 = (p_0/4) \log 2$, the bracket is $B = (p/2 - 4) \log 2 - \log p - (p_0/4) \log 2 \ge (p/4 - 4) \log 2 - \log p$ for $p \ge p_0$. For $p \ge 100$, $(p/8 - 4) \log 2 \ge \log p$ (at $p = 100$: $5.89 \ge 4.61$, and the gap grows), so $B \ge (p/8) \log 2$ and $(P - 1) \log P \ge X := p^2 \log 2 / 8$. As in Corollary 7, $P \ge X / \log X$ with $\log X < 2 \log p$. $\square$
+
+The corollary says what the title promises and no more: if $2^p - 1$ is composite and $p \ge p_0$, its largest prime factor exceeds an explicit quadratic function of $p$ divided by $\log p$; if $2^p - 1$ is prime the inequality holds trivially. It carries no information about which case occurs.
+
+\textbf{Lemma 11 (Fermat, Euler).} Let $p$ be an odd prime and $q$ a prime dividing $2^p - 1$. Then $q \equiv 1 \pmod{2p}$ and $q \equiv \pm 1 \pmod 8$.
+
+\emph{Proof.} The order of $2$ modulo $q$ divides $p$ and is not $1$, so it is $p$ and $p \mid q - 1$; as $q$ is odd, $2p \mid q - 1$. Also $2^{p+1} \equiv 2 \pmod q$ with $p + 1$ even, so $2$ is a square modulo $q$, and by the second supplementary law of quadratic reciprocity $q \equiv \pm 1 \pmod 8$. $\square$
+
+Write $q = 2kp + 1$. Lemma 11 restricts $k$ modulo $4$ according to $p \bmod 4$; Corollary 10 says that for $p \ge p_0$ the largest prime factor has $k > (\log 2 / 32)\, p / \log p$. The GIMPS "Math" page (Mersenne Research, 2026) states the congruences in its own words ("any factor $q$ of $2^p - 1$ must be of the form $2kp + 1$"; "bits representing potential factors of $3$ or $5 \bmod 8$ are cleared") and publishes its trial-factoring limits ("last updated 2021-Dec-09"): $2^{70}$ for exponents up to 29,690,000, $2^{76}$ up to 120,000,000, $2^{77}$ up to 153,400,000, $2^{85}$ up to 1,071,000,000.
+
+The comparison goes the same way twice. The threshold $p_0$ is a tower and every exponent GIMPS tests is below $2^{31}$, so the corollary applies to none of them. And even if the inequality held for every prime, its value at those exponents is far below the trial-factoring depth: at $p = 1.2 \times 10^8$ the right side is about $3.4 \times 10^{13} < 2^{45}$, at $p = 1.5 \times 10^8$ about $5.2 \times 10^{13} < 2^{46}$, at $p = 10^9$ about $2.1 \times 10^{15} < 2^{51}$, against searches to $2^{76}$, $2^{77}$ and $2^{85}$. A bound polynomial in $p$ cannot compete with a search exponential in $\log p$.
+
+\section{What does not follow}
+The three quoted phrases below are ones the author has seen attached to the 2026 proofs in informal discussion; each is stated only to be denied.
+
+**Nothing about which $2^p - 1$ are prime.** Corollary 10 is satisfied by every Mersenne prime and, above $p_0$, by every composite Mersenne number; it cannot separate the two cases, because the primitive part $\Phi_p(2) = 2^p - 1$ is the whole number and abc controls only its radical. The claim that the 2026 proofs let one "predict primes" has no support here.
+
+\textbf{Nothing about the distribution of Mersenne primes.} The heuristic of Lenstra, Pomerance and Wagstaff (Wagstaff, 1983; PrimePages, 2026) predicts about $(e^\gamma/\log 2) \log x$ Mersenne primes with exponent at most $x$ and probability about $e^\gamma \log(ap)/(p \log 2)$ that $2^p - 1$ is prime, $a = 2$ or $6$ according to $p \bmod 4$; PrimePages calls it "a simple heuristic argument" that "we try to make it seem plausible (and eventually hope for a proof someday)". It uses the congruences of Lemma 11 and Mertens' theorem, nothing about $P(2^p - 1)$, and is independent of abc. It is not known whether there are infinitely many Mersenne primes, nor infinitely many composite $2^p - 1$ with $p$ prime (Murata and Pomerance, 2004).
+
+\textbf{Nothing about testing Mersenne numbers.} The Lucas-Lehmer test (Lucas, 1878; Lehmer, 1930) is deterministic and unconditional: for an odd prime $p$, $2^p - 1$ is prime if and only if $s_{p-2} \equiv 0 \pmod{2^p - 1}$, with $s_0 = 4$ and $s_k = s_{k-1}^2 - 2$; its proof is algebra in $\mathbb{Z}[\sqrt 3]$ modulo $2^p - 1$. No result of 2026 makes it faster; the phrase "accelerate Mersenne search" describes nothing that follows from abc, RH or GRH.
+
+\textbf{Nothing about factoring and RSA.} The bound is a lower bound for the largest prime factor of integers of the special form $2^n - 1$, whose factors lie in progressions modulo $2n$; an RSA modulus has no such structure, a lower bound for a largest prime factor is not a factoring algorithm, and the exponents to which the bound applies are towers. The phrase "break RSA" has no connection with anything proved or claimed here; the 2026 results that do bear on cryptography are treated in the governance article of this series (Nájera Ramírez, 2026c).
+
+\textbf{Nothing new for GIMPS.} Section 4.
+
+\textbf{Degradation.} The results have the status of their weakest hypothesis, (B). If (B) is false, Theorem 6 is vacuous; what remains is the theorem of Murty and Wong conditional on abc with an ineffective constant, exactly as in 2002, Stewart's unconditional bound, the elementary lemmas, Proposition 9 and the data of Section 6. If (B) holds as the Lean statement \texttt{explicit\_abc\_bound} says it and the manuscript's $\mathrm{tow}_6$ display is wrong, every result stands with the Lean constant and smaller towers. If the Lean statements are true and faithful, the conclusions are theorems about integers no one can name; whether the statements say what the manuscript says is the question that no kernel answers and no human has answered in public.
+
+\section{Numerical check against the Cunningham tables}
+\subsection{Data and verification}
+The Cunningham Project maintains the factorizations of $b^n \pm 1$ for $b = 2, 3, 5, 6, 7, 10, 11, 12$ (Brillhart et al., 2002; Wagstaff, 2026). We downloaded the main tables in the edition of 29 November 2026 (\texttt{pmain1126a.txt}, "all factors through \# 6934 on Page 151") on 13 December 2026 and parsed the four base-2 tables with a standard-library script: Table 2- ($2^n - 1$, $n$ odd, $n < 1500$; 749 entries), Table 2+(odd) ($2^n + 1$, $n$ odd; 750), Table 2LM ($2^n + 1$, $n = 4k - 2$, $n < 3000$, Aurifeuillian factors $L$ and $M$ on separate lines; 1,498) and Table 2+(4k) ($n = 4k \le 1500$; 375). Each entry lists the prime factors of the primitive part, $\Phi_n(2)$ for Table 2- and $\Phi_{2n}(2)$ for the tables of $2^n + 1$; algebraic factors appear in parentheses and are omitted; an asterisk marks a prime dividing $n$; a token such as \texttt{P166} stands for an unprinted prime of 166 digits and \texttt{C311} would mark an unfactored composite.
+
+The script \texttt{code/mersenne\_bound\_check.py} rebuilt $\Phi_d(2)$ exactly for every $d \le 1212$, located the entry holding its factors, and checked: that every listed factor divides $\Phi_d(2)$; that the product of the listed factors times the unprinted cofactor equals $\Phi_d(2)$, the cofactor recovered by division and, for $LM$ entries, by greatest common divisors with $L = 2^h - 2^k + 1$ and $M = 2^h + 2^k + 1$, $h = 2k - 1$ (the formula at the foot of Table 2LM); that the cofactor has the announced number of digits; that every factor and cofactor passes \texttt{sympy.isprime}; and that every prime factor of $\Phi_d(2)$ is congruent to $1 \pmod d$ or divides $d$ (Lemma 1). All 1,212 values passed. There were 832 unprinted cofactors, the largest of 311 digits ($d = 1063$); 1,832 primality verdicts concern integers above $2^{64}$ and rest on the Baillie-PSW test, which has no known counterexample and no proof. No entry below the limits was incomplete.
+
+From the values $P(\Phi_d(2))$ we computed $P(2^n - 1) = \max_{d \mid n} P(\Phi_d(2))$ for $2 \le n \le 1212$ and compared with the b-file of OEIS A005420: all 1,211 terms agree. Both sources derive from the same project's factorizations, so the agreement checks our parsing and arithmetic, nothing more.
+
+\subsection{The data against the shapes of the bounds}
+The explicit bounds of Sections 3 and 4 assert nothing for $n \le 1212$. What can be compared is the shape of the bounds with constant one, which is what the ineffective theorem predicts for large $n$.
+
+\begin{table}[htbp]\small
+\caption{Exponents $2 \le n \le 1212$ with $P(2^n - 1) < n^{1.9}$ (the shape $n^{2-\varepsilon}$ at $\varepsilon = 0.1$). The fifth column marks the nine exponents with $P(2^n - 1) < n^{1.5}$ ($\varepsilon = 0.5$).}
+\begin{tabularx}{\linewidth}{lXXXXX}
+\toprule
+$n$ & $P(2^n - 1)$ & $n^{1.9}$ & $n^{1.5}$ & $< n^{1.5}$ & $P/n^2$ \\
+\midrule
+2 & 3 & 3.7 & 2.8 &  & 0.750 \\
+3 & 7 & 8.1 & 5.2 &  & 0.778 \\
+4 & 5 & 13.9 & 8.0 & yes & 0.312 \\
+6 & 7 & 30.1 & 14.7 & yes & 0.194 \\
+8 & 17 & 52.0 & 22.6 & yes & 0.266 \\
+10 & 31 & 79.4 & 31.6 & yes & 0.310 \\
+11 & 89 & 95.2 & 36.5 &  & 0.736 \\
+12 & 13 & 112.3 & 41.6 & yes & 0.090 \\
+14 & 127 & 150.5 & 52.4 &  & 0.648 \\
+15 & 151 & 171.6 & 58.1 &  & 0.671 \\
+18 & 73 & 242.7 & 76.4 & yes & 0.225 \\
+20 & 41 & 296.5 & 89.4 & yes & 0.103 \\
+24 & 241 & 419.2 & 117.6 &  & 0.418 \\
+28 & 127 & 561.8 & 148.2 & yes & 0.162 \\
+30 & 331 & 640.5 & 164.3 &  & 0.368 \\
+36 & 109 & 905.7 & 216.0 & yes & 0.084 \\
+48 & 673 & 1,564.4 & 332.6 &  & 0.292 \\
+60 & 1,321 & 2,390.5 & 464.8 &  & 0.367 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Eighteen exponents fail $P(2^n - 1) \ge n^{1.9}$ and nine fail $P(2^n - 1) \ge n^{1.5}$; the largest failing exponents are $60$ and $36$. The inequality $P(2^n - 1) \ge n^2$ fails for twenty exponents, those of Table 2 with $n = 9$ ($P = 73$) and $n = 21$ ($P = 337$), the smallest ratio being $0.084$ at $n = 36$. Beyond $n = 60$ the ratio $P(2^n - 1)/n^{1.9}$ is at least $3.19$ (at $n = 84$), and beyond $n = 100$ at least $20$ (at $n = 102$, where $P = 131071 = 2^{17} - 1$). For $n > 100$ the smallest value of $\log P(2^n - 1)/\log n$ is $2.548$ at $n = 102$, followed by $105$, $210$ and $108$, the only exponents above $100$ with $P(2^n - 1) < n^3$; the median over $100 < n \le 1212$ is $22.8$ and the maximum $102.7$ at $n = 1063$, where $2^{1063} - 1$ has a prime factor of 311 digits. Stewart's shape $n \exp(\log n / (104 \log\log n))$, with constant one and no threshold, holds for every $3 \le n \le 1212$ (at $n = 1212$ it is about $1255$); Schinzel's $2n + 1$ fails only for $n \in \{2, 4, 6, 12\}$, consistent with his statement for $n > 12$ and the exceptions $n = 4, 6, 12$ that Stewart (2013) records for $a = 2$, $b = 1$.
+
+\begin{table}[htbp]\small
+\caption{Prime exponents $p \le 1212$. There are 197 primes; 14 give Mersenne primes ($p = 2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607$) and 183 give composite numbers. The last column is the ratio of $P(2^p - 1)$ to the shape $(\log 2 / 16) p^2 / \log p$ of Corollary 10.}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+$p$ & $P(2^p - 1)$ & $P / p^2$ & ratio to the shape of Corollary 10 \\
+\midrule
+3 & 7 & 0.778 & 19.7 \\
+5 & 31 & 1.240 & 46.1 \\
+7 & 127 & 2.592 & 116 \\
+11 & 89 & 0.736 & 40.7 \\
+13 & 8,191 & 48.5 & 2,870 \\
+23 & 178,481 & 337 & 24,400 \\
+29 & 2,089 & 2.48 & 193 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The smallest ratio $P(2^p - 1)/p^2$ over all primes is $0.736$ at $p = 11$ ($2^{11} - 1 = 23 \cdot 89$), also the smallest among composite Mersenne numbers; every ratio in the last column exceeds $19$. For every odd prime $p \le 1212$ and every prime factor $q$ of $2^p - 1$ in the tables, $q \equiv 1 \pmod{2p}$ and $q \equiv \pm 1 \pmod 8$ held without exception (Lemma 11).
+
+The data test the parsing, the arithmetic and the primality claims of the tables, and show the shape $n^{2-\varepsilon}$ to be comfortably true where factorizations exist; they do not test (B), whose explicit bounds are void below thresholds no finite table reaches.
+
+\subsection{The quoted inequality of Rosser and Schoenfeld}
+Proposition 9 quotes $\varphi(n) > n/(e^\gamma \log\log n + 3/\log\log n)$ for $n > 2$, attributed to Theorem 15 of Rosser and Schoenfeld (1962), Illinois Journal of Mathematics 6, 64 to 94 (confirmed by zbMATH, Zbl 0122.05001). The publisher's site refused automated access, so we did not read Theorem 15 in the original; the form with constant $3$ is the one given by the Wikipedia article "Euler's totient function" (accessed 13 December 2026), which cites Theorem 15 for it, and Nicolas (2012, inequality (1.1)) quotes the theorem as $n/\varphi(n) \le e^\gamma \log\log n + 2.51/\log\log n$ for $n \ge 3$, which implies the form used here. As a check we computed $\varphi(n)$ by a sieve for $3 \le n \le 2 \times 10^6$: the inequality with constant $3$ holds throughout, the tightest case being $n = 510510$ with the bound at $0.963\,\varphi(n)$; for $n = 223092870 = 2 \cdot 3 \cdots 23$, $n/\varphi(n) = 6.11291$, the constant that makes $e^\gamma \log\log n + c/\log\log n$ equal to it is $c = 2.50637$, and the bounds with $2.51$ and with $3$ are $6.11414$ and $6.27990$.
+
+\subsection{Code}
+The folder \texttt{code/} holds \texttt{parse\_cunningham.py} and \texttt{parse\_oeis\_bfile.py}, standard-library parsers run in isolated mode on the downloaded files, and \texttt{mersenne\_bound\_check.py} (Python 3.14, SymPy 1.14), which runs every check of this section and writes \texttt{results/results.json} with one row per exponent, in about three seconds. The downloaded files are kept in \texttt{downloads/} as data and were never executed.
+
+\section{Related: Murata-Pomerance (2004) and Engberg-Pollack (2020)}
+\begin{table}[htbp]\small
+\caption{Lower bounds for $P(2^n - 1)$ and related results, with the hypothesis as each source states it and its layer on 13 December 2026.}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Result & Hypothesis, quoted & Layer & Strength \\
+\midrule
+Schinzel (1962): $P(2^n - 1) \ge 2n + 1$, $n > 12$ & none & theorem & linear \\
+Stewart (2013), Theorem 1: $P(\Phi_n(\alpha, \beta)) > n \exp(\log n / 104 \log\log n)$ for $n > C$, $C$ "effectively computable in terms of $\omega(\alpha\beta)$ and the discriminant" & none & theorem & $n^{1 + o(1)}$, every large $n$ \\
+Murty and Wong (2002): $P(a^n - b^n) > n^{2-\varepsilon}$, $n$ large & abc conjecture (Masser, 1985; Oesterlé, 1988) & O through family 383 & $n^{2-\varepsilon}$, every large $n$, ineffective \\
+This article, Theorem 6, Corollaries 7 and 10 & (B): abc with $K_\varepsilon = \mathrm{tow}_6(10^{15}N)$ & O & $m^2/\log m$ for $\varphi(m) \ge m/2$, $m$ above a tower; explicit \\
+Murata and Pomerance (2004), Theorem 1: $P(2^n - 1) > n^{4/3}/\log\log n$ on a set of density $1$ & "the Generalized Riemann Hypothesis (GRH) for various Kummerian fields of the form $\mathbb{Q}(2^{1/j}, e^{2\pi i/jk})$" & O through family 384 & $n^{4/3}$, almost all $n$ \\
+Murata and Pomerance (2004), Theorem 2: $P(2^p - 1) > p^{4/3}/((\log p)^{2/3} \log\log p)$ for all but $o(\pi(x))$ primes $p \le x$ & same & O through family 384 & $p^{4/3}$, almost all primes \\
+Engberg and Pollack (2021), Theorem 1.3: $\sum_{m \le x} E(m) = (\tfrac12 + o(1)) \log x$ & "By GRH, we always mean the Riemann Hypothesis for Dedekind zeta functions" & O through family 384 & reciprocal sums, not $P$ \\
+Engberg and Pollack (2021), Theorems 1.1 and 1.2 & GRH and "a weak form of" the Elliott-Halberstam conjecture & no artefact (N) & reciprocal sums, not $P$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Murata and Pomerance (2004) is the other conditional route to $P(2^n - 1)$. The paper states four theorems under GRH; its Lemma 4 obtains them from "Theorem 1.1 in Lagarias and Odlyzko" applied to the fields $\mathbb{Q}(2^{1/j}, e^{2\pi i/jd})$. These are Kummer fields, non-abelian over $\mathbb{Q}$ for $j \ge 3$, so the hypothesis is the Riemann hypothesis for Dedekind zeta functions of non-abelian fields; the certified layer does not reach it, and the only artefact that claims it is the declaration \texttt{extended\_riemann\_hypothesis} of family 384, released the same day as family 383 with the same review status (Nájera Ramírez, 2026a, Sections 2.5 and 4.4). The two conditional routes sit in the same layer and differ in strength, as the authors say: "the conclusions of Theorems 1 and 2 are considerably weaker than the conclusion (3) of the Murty-Wong theorem ... However, they assume the ABC conjecture, while we assume the GRH. Of course, since neither conjecture is presently a theorem, it is unclear which is the stronger hypothesis." In December 2026 both are claimed by the same laboratory in the same release with the same absence of review; the sentence stands with "claimed" in place of "conjectured". Their Theorem 3, that uniformly for each $\varepsilon > 0$ all but $O(\varepsilon x + x/(\log x)^2)$ integers $n \le x$ have every prime factor of $\Phi_n(2)$ above $n^{1+\varepsilon}$, has in their words "no known ABC analog".
+
+Engberg and Pollack (2021) study the reciprocal sums of the prime divisors and of the divisors of $2^n - 1$. Their Theorem 1.3, conditional on GRH alone, confirms a conjecture of Pomerance on $\sum_{m \le x} E(m)$, $E(m) = \sum_{\ell(d) = m} 1/d$ with $\ell(d)$ the order of $2$ modulo $d$; GRH enters through a theorem of Kurlberg ($\ell(n) > n^{1-\varepsilon}$ for almost all odd $n$) and Theorem 23 of Kurlberg and Pomerance, both about Kummer fields, so the layer is O through family 384; Theorems 1.1 and 1.2 add the Elliott-Halberstam conjecture, for which no Lean artefact exists. They are listed because they are the other place where "GRH" appears next to "Mersenne" in the recent literature, and a reader of the 2026 announcements may assume that the certified Riemann hypothesis covers them. It does not.
+
+The unconditional theorem of Stewart (2013) remains the strongest statement about $P(2^n - 1)$ that is a theorem. Between it and the data stands the conjecture of Erdős, which Murty and Wong proved under abc and which this article proves, under (B), for prime exponents above a tower and with every constant written.
+
+\section*{References}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}}
+\item Brillhart, J., Lehmer, D. H., Selfridge, J. L., Tuckerman, B. and Wagstaff, S. S., Jr. (2002). Factorizations of $b^n \pm 1$, $b = 2, 3, 5, 6, 7, 10, 11, 12$ up to high powers. Third edition. Contemporary Mathematics 22. American Mathematical Society, Providence. DOI 10.1090/conm/022 (DOI of the volume, confirmed through Crossref, which lists the same title; the book itself was not consulted).
+\item Engberg, Z. and Pollack, P. (2021). The reciprocal sum of divisors of Mersenne numbers. Acta Arithmetica 197(4), 421-440. arXiv:2006.02373. DOI 10.4064/aa200602-11-9.
+\item Ford, K., Luca, F. and Shparlinski, I. E. (2009). On the largest prime factor of the Mersenne numbers. Bulletin of the Australian Mathematical Society 79(3), 455-463. arXiv:0704.1327. Zbl 1178.11061. DOI 10.1017/S0004972709000033.
+\item Lehmer, D. H. (1930). An extended theory of Lucas' functions. Annals of Mathematics (2) 31, 419-448. DOI 10.2307/1968235.
+\item Lucas, E. (1878). Théorie des fonctions numériques simplement périodiques. American Journal of Mathematics 1, 184-240 and 289-321. DOI 10.2307/2369308, 10.2307/2369311, 10.2307/2369373.
+\item Masser, D. W. (1985). Open problems. In: Chen, W. W. L. (ed.), Proceedings of the Symposium on Analytic Number Theory. Imperial College, London. [As cited by OpenAI (2026a) and by Wikipedia; not consulted.]
+\item Mersenne Research, Inc. (2026). Math: Great Internet Mersenne Prime Search. \url{https://www.mersenne.org/various/math.php} (accessed 13 December 2026; trial-factoring table "last updated 2021-Dec-09").
+\item Murata, L. and Pomerance, C. (2004). On the largest prime factor of a Mersenne number. In: Kisilevsky, H. and Goren, E. Z. (eds.), Number Theory (CNTA 7, Montreal, 2002). CRM Proceedings and Lecture Notes 36. American Mathematical Society, Providence, 209-218 (zbMATH, Zbl 1077.11003, records 209-217). Read at \url{https://math.dartmouth.edu/\textasciitilde{}carlp/PDF/murata4.pdf.}
+\item Murty, M. R. and Wong, S. (2002). The abc conjecture and prime divisors of the Lucas and Lehmer sequences. In: Bennett, M. A., Berndt, B. C., Boston, N., Diamond, H. G., Hildebrand, A. J. and Philipp, W. (eds.), Number Theory for the Millennium III (Urbana, IL, 2000). A K Peters, Natick, MA, 43-54. Zbl 1030.11012. [Not consulted; statement taken from Stewart (2013) and the zbMATH review.]
+\item Nájera Ramírez, L. R. (2026a). Which GRH? A human-audited dependency ledger of conditional algorithms in computational number theory and complexity after the 2026 proofs. Zenodo. DOI 10.5281/zenodo.25165899.
+\item Nájera Ramírez, L. R. (2026b). Equality of multiple zeta values is decidable after the Hoffman basis theorem: an effective normal form with layered hypotheses. Zenodo. DOI 10.5281/zenodo.25165658.
+\item Nájera Ramírez, L. R. (2026c). From galactic to governance: the institutional response to Anthropic's quantum attack on post-quantum cryptography (November to December 2026). Zenodo. DOI 10.5281/zenodo.25165947.
+\item Nicolas, J.-L. (2012). Small values of the Euler function and the Riemann hypothesis. Acta Arithmetica 155(3), 311-321. arXiv:1202.0729. DOI 10.4064/aa155-3-7.
+\item Oesterlé, J. (1988). Nouvelles approches du "théorème" de Fermat. Séminaire Bourbaki, volume 1987/88, exposé 694. Astérisque 161-162, 165-186. Numdam SB\_1987-1988\_\_30\_\_165\_0.
+\item OEIS Foundation (2026). Sequence A005420, Largest prime factor of $2^n - 1$, with b-file to $n = 1212$ (terms by T. D. Noe, C. R. Greathouse IV, A. Eldar and M. Majumder). \url{https://oeis.org/A005420} (accessed 13 December 2026).
+\item OpenAI (2026a). The abc conjecture. Machine-generated manuscript, edition dated 11 December 2026, repository github.com/openai/math, folder \texttt{preprints/The-abc-conjecture-December-11-2026/} (\texttt{paper.pdf}, \texttt{build/main.tex}, \texttt{README.md}), commit \texttt{2c4c41bc28c6b9ea621a8ca587988cfff55c269c} of 12 December 2026, merged as \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}. Lean files \texttt{lean/ComparatorChallenges/EffectiveABC.lean}, \texttt{lean/ComparatorChallenges/ClassicalABC.lean}, \texttt{lean/OAI/NumberTheory/ABC/Effective/Main.lean}; catalogue \texttt{lean/formalization.yaml} (v0.4); scope \texttt{lean/docs/383.md}; \texttt{CONTENTS.md}, family 383; \texttt{history.md}, "December 12, 2026". Accessed 13 December 2026.
+\item OpenAI (2026b). Vojta's conjecture and strong Bombieri-Lang. Machine-generated manuscript, same repository, folder \texttt{preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/}, LaTeX source \texttt{build/main.tex}, Appendix "An explicit bound for integer triples" (labels \texttt{sec:tower}, \texttt{thm:tower}). Accessed 13 December 2026.
+\item PrimePages (2026). Heuristics: Deriving the Wagstaff Mersenne Conjecture. \url{https://t5k.org/mersenne/heuristic.html} (accessed 13 December 2026).
+\item Rosser, J. B. and Schoenfeld, L. (1962). Approximate formulas for some functions of prime numbers. Illinois Journal of Mathematics 6, 64-94. Zbl 0122.05001. DOI 10.1215/ijm/1255631807. [Theorem 15 quoted through Wikipedia, "Euler's totient function", and through Nicolas (2012, inequality (1.1)); not consulted.]
+\item Schinzel, A. (1962). On primitive prime factors of $a^n - b^n$. Proceedings of the Cambridge Philosophical Society 58, 555-562. Zbl 0114.02605. [Statement quoted from Ford, Luca and Shparlinski (2009), Murata and Pomerance (2004) and Stewart (2013); not consulted.]
+\item Stewart, C. L. (2013). On divisors of Lucas and Lehmer numbers. Acta Mathematica 211(2), 291-314. arXiv:1008.1274. DOI 10.1007/s11511-013-0105-y.
+\item Sutherland, A. V. (2026). The abc conjecture: verification status. Verification of OpenAI's Lean proofs of 12 December 2026, checks run with Claude Code. \url{https://math.mit.edu/\textasciitilde{}drew/abc/} (page last updated 2026-12-12 21:39 UTC; accessed 13 December 2026).
+\item Wagstaff, S. S., Jr. (1983). Divisors of Mersenne numbers. Mathematics of Computation 40, 385-397. DOI 10.2307/2007383.
+\item Wagstaff, S. S., Jr. (2026). The Cunningham Project: the main tables as of November 29, 2026. \url{https://homes.cerias.purdue.edu/\textasciitilde{}ssw/cun/pmain1126a.txt,} with the notation file \texttt{notat.txt} (accessed 13 December 2026).
+\item Wikipedia (2026). Euler's totient function; Mersenne prime; abc conjecture. \url{https://en.wikipedia.org/} (accessed 13 December 2026). Secondary sources for Rosser and Schoenfeld's Theorem 15, the count of known Mersenne primes and the status of the proof claims of abc.
+\item Zsigmondy, K. (1892). Zur Theorie der Potenzreste. Monatshefte für Mathematik und Physik 3, 265-284. DOI 10.1007/BF01692444.
+\end{list}
+\end{document}

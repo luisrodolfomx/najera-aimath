@@ -1,0 +1,1 @@
+# Artículo 12 — borrador v0.5 (13-dic-2026) para revisión del autor. Texto en paper/main.md (sin marcas de verificación pendientes: cada fuente no leída se cita a través de la secundaria que la enuncia); aritmética reproducible en code/arithmetic.py (escribe code/arithmetic_results.json); verificador de estilo en paper/check_style.py.

@@ -1,0 +1,11 @@
+
+## F. CSIDH-512 and the CSI-FiSh class number
+p = 4 * (3*5*...*373) * 587 - 1 has 511 bits; p mod 8 = 3; isprime(p) = True
+discriminant of Z[sqrt(-p)]: -4p, ln|D| = 355.35; Bach 12 ln^2|D| = 1,515,322; Grenie-Molteni 4.01 ln^2|D| = 506,370; largest prime in the CSIDH factor base: 587
+Euler product for L(1, chi_-p) over primes < 2,000,000: 3.653321; analytic estimate h(O_K) ~ 8.48728284805e+76 (this truncation has no proven error bound without GRH for the Dirichlet L-function, layer A)
+conductor of Z[sqrt(-p)] in O_K is 2, and 2 is inert in K (chi(2) = -1), so h(Z[sqrt(-p)]) = h(O_K) * (2 - chi(2)) / [O_K^*:O^*] = 3 h(O_K) (Cox, Theorem 7.24)
+analytic estimate for h(Z[sqrt(-p)]) ~ 2.54618485441e+77; log2 ~ 257.137
+CSI-FiSh N = 254652442229484275177030186010639202161620514305486423592570860975597611726191 (258 bits, log2 = 257.137); product of the quoted prime factors equals N: True; each quoted factor passes isprime: True; N mod 3 = 0
+N / (analytic estimate 3 h(O_K)) = 1.000133363
+
+total time 19.9 s; sympy 1.14.0; Python 3.14.0; seed 20261213

@@ -1,0 +1,37 @@
+## A. Miller's strong test on an RSA-type modulus
+p = 15851817796287345767 (64 bits), q = 8345350312148022127 (63 bits), n = p*q has 127 bits
+bases tried: 2000; verdict 'composite': 2000/2000; bases whose sequence exposed a factor: 0/2000
+gcd(p-1, n-1) = 2, gcd(q-1, n-1) = 2: a base can expose a factor only if a^(n-1) = 1 mod p or mod q, probability about gcd(p-1,n-1)/(p-1) = 1.26e-19
+
+## B. The same machinery with a multiple of lambda(n): e*d - 1
+e = 65537, d = private exponent, e*d - 1 = 2^5 * odd; random bases until a factor appeared: 2; factor found = 15851817796287345767 (p)
+Reference: Miller (1976) gives the reduction; Coron and May (2007) make it deterministic. The input is the private key.
+
+## C. Pollard p-1
+smooth case: p (108 bits) with p-1 3000-smooth (largest prime factor of p-1: 2731), q random 108-bit prime, n has 216 bits; Pollard p-1 with B = 3000: gcd = nontrivial factor, 0.004 s
+RSA-type case: p, q random 133-bit primes, n has 266 bits; Pollard p-1 with B = 20000: gcd = trivial, 0.034 s; largest prime factor of p-1 has 79 bits, of q-1 has 70 bits (factorint limited to 1e7; a cofactor reported as a factor is a probable prime)
+
+## D. GNFS operation estimates L_n[1/3, (64/9)^(1/3)] against Miller-Bach primality at RSA sizes
+bits | GNFS L_n[1/3,(64/9)^(1/3)] | prime bases pi(2 ln^2 n) | ratio GNFS / bases | Python ms per modexp (measured) | estimated minutes for all bases
+512 | 1.76e+19 | 22,194 | 7.91e+14 | 0.914 | 0.3
+768 | 1.08e+23 | 46,581 | 2.31e+18 | 2.042 | 1.6
+829 | 6.58e+23 | 53,596 | 1.23e+19 | 2.106 | 1.9
+896 | 4.39e+24 | 61,841 | 7.09e+19 | 2.882 | 3.0
+1024 | 1.32e+26 | 79,060 | 1.66e+21 | 4.724 | 6.2
+2048 | 1.53e+35 | 285,150 | 5.38e+29 | 33.367 | 158.6
+4096 | 1.29e+47 | 1,038,400 | 1.24e+41 | 213.864 | 3701.3
+The ratio takes one modular exponentiation as the unit on the primality side; an exponentiation is about 1.5 log2 n modular multiplications, so the ratio in multiplications is smaller by a factor of about 10^3 at 2048 bits. The L-estimate omits the o(1) and all constants.
+
+## E. Lucas-Lehmer vs a general deterministic test on M_82589933
+Lucas-Lehmer squarings: p - 2 = 82,589,931
+Bach bases pi(2 ln^2 M) ~ li(6.554e+15) = 1.852e+14; each base costs about p - 1 = 82,589,932 squarings
+general test squarings ~ 1.530e+22; ratio general / Lucas-Lehmer = 1.852e+14 = 10^14.3
+
+## F. CSIDH-512 and the CSI-FiSh class number
+p = 4 * (3*5*...*373) * 587 - 1 has 511 bits; p mod 8 = 3; isprime(p) = True
+discriminant of Z[sqrt(-p)]: -4p, ln|D| = 355.35; Bach 12 ln^2|D| = 1,515,322; Grenie-Molteni 4.01 ln^2|D| = 506,370; largest prime in the CSIDH factor base: 587
+Euler product for L(1, chi_-p) over primes < 2,000,000: 3.653321; analytic estimate h(O_K) ~ 8.48728284805e+76 (this truncation has no proven error bound without GRH for the Dirichlet L-function, layer A)
+conductor of Z[sqrt(-p)] in O_K is 2, and 2 is inert in K (chi(2) = -1), so h(Z[sqrt(-p)]) = h(O_K) * (2 - chi(2)) / [O_K^*:O^*] = 3 h(O_K) (Cox, Theorem 7.24)
+analytic estimate for h(Z[sqrt(-p)]) ~ 2.54618485441e+77; log2 ~ 257.137
+
+total time 36.1 s; sympy 1.14.0; Python 3.14.0; seed 20261213

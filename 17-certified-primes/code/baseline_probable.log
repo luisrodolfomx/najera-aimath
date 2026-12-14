@@ -1,0 +1,13 @@
+512 bits, 4 rounds: mean 0.041 s (min 0.012, max 0.081), 180 candidates, 23.8 modexps
+1024 bits, 4 rounds: mean 0.427 s (min 0.077, max 1.035), 672 candidates, 71.0 modexps
+1024 bits, 5 rounds: mean 0.099 s (min 0.023, max 0.233), 132 candidates, 16.4 modexps
+1536 bits, 3 rounds: mean 1.218 s (min 0.139, max 3.553), 797 candidates, 86.8 modexps
+1536 bits, 4 rounds: mean 0.802 s (min 0.098, max 2.176), 579 candidates, 57.2 modexps
+2048 bits, 2 rounds: mean 1.783 s (min 0.410, max 3.203), 596 candidates, 62.6 modexps
+2048 bits, 4 rounds: mean 2.352 s (min 1.057, max 6.413), 788 candidates, 84.8 modexps
+4096 bits, 4 rounds: mean 15.258 s (min 0.779, max 30.936), 658 candidates, 76.7 modexps
+sympy.randprime 512 bits: 0.027 s
+sympy.randprime 1024 bits: 0.266 s
+sympy.randprime 2048 bits: 4.066 s
+sympy.randprime 4096 bits: 71.822 s
+exit 0

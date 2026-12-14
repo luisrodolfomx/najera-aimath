@@ -6,8 +6,8 @@ authors:
     given-names: "Luis Rodolfo"
     orcid: "https://orcid.org/0009-0008-7239-9969"
     affiliation: "Universidad Tecnológica Latinoamericana en Línea (UTEL); Sisvox Soft México"
-date-released: "2026-12-13"
-version: "0.1.0"
+date-released: "2026-12-14"
+version: "0.2.0"
 license: "CC-BY-4.0"
 identifiers:
   - type: doi
@@ -37,4 +37,25 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25166032"
     description: "15-subset-sum-arbiter"
+  - type: doi
+    value: "10.5281/zenodo.25178703"
+    description: "07-fine-grained-ledger"
+  - type: doi
+    value: "10.5281/zenodo.25178859"
+    description: "11-mersenne-abc"
+  - type: doi
+    value: "10.5281/zenodo.25178945"
+    description: "12-prime-claims"
+  - type: doi
+    value: "10.5281/zenodo.25179108"
+    description: "13-rsa-ecc-layers"
+  - type: doi
+    value: "10.5281/zenodo.25177421"
+    description: "14-ioi-syllabus"
+  - type: doi
+    value: "10.5281/zenodo.25179185"
+    description: "16-deterministic-primality"
+  - type: doi
+    value: "10.5281/zenodo.25178483"
+    description: "17-certified-primes"
 repository-code: "https://github.com/luisrodolfomx/najera-aimath"

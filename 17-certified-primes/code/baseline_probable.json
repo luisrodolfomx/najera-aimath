@@ -1,0 +1,106 @@
+{
+ "python": "3.14.0",
+ "rows": [
+  {
+   "bits": 512,
+   "rounds": 4,
+   "reps": 5,
+   "mean_seconds": 0.040807579999091105,
+   "min_seconds": 0.0120632000034675,
+   "max_seconds": 0.08072199999878649,
+   "mean_candidates": 180.4,
+   "mean_modexps": 23.8
+  },
+  {
+   "bits": 1024,
+   "rounds": 4,
+   "reps": 5,
+   "mean_seconds": 0.42686264000076335,
+   "min_seconds": 0.07711289999133442,
+   "max_seconds": 1.035147999995388,
+   "mean_candidates": 672.2,
+   "mean_modexps": 71.0
+  },
+  {
+   "bits": 1024,
+   "rounds": 5,
+   "reps": 5,
+   "mean_seconds": 0.09894056000048294,
+   "min_seconds": 0.023095399999874644,
+   "max_seconds": 0.23259159999724943,
+   "mean_candidates": 131.8,
+   "mean_modexps": 16.4
+  },
+  {
+   "bits": 1536,
+   "rounds": 3,
+   "reps": 5,
+   "mean_seconds": 1.2179777400015155,
+   "min_seconds": 0.13947280000138562,
+   "max_seconds": 3.5532057999953395,
+   "mean_candidates": 797.0,
+   "mean_modexps": 86.8
+  },
+  {
+   "bits": 1536,
+   "rounds": 4,
+   "reps": 5,
+   "mean_seconds": 0.8024332200060599,
+   "min_seconds": 0.09822060000442434,
+   "max_seconds": 2.1759139000059804,
+   "mean_candidates": 579.4,
+   "mean_modexps": 57.2
+  },
+  {
+   "bits": 2048,
+   "rounds": 2,
+   "reps": 5,
+   "mean_seconds": 1.7828725999977906,
+   "min_seconds": 0.40963039999769535,
+   "max_seconds": 3.2034437999973306,
+   "mean_candidates": 596.2,
+   "mean_modexps": 62.6
+  },
+  {
+   "bits": 2048,
+   "rounds": 4,
+   "reps": 5,
+   "mean_seconds": 2.3521057799982374,
+   "min_seconds": 1.0574637000099756,
+   "max_seconds": 6.412778999991133,
+   "mean_candidates": 788.0,
+   "mean_modexps": 84.8
+  },
+  {
+   "bits": 4096,
+   "rounds": 4,
+   "reps": 3,
+   "mean_seconds": 15.25791030000255,
+   "min_seconds": 0.7793708999961382,
+   "max_seconds": 30.9357624000113,
+   "mean_candidates": 658.3333333333334,
+   "mean_modexps": 76.66666666666667
+  }
+ ],
+ "sympy": {
+  "version": "1.14.0",
+  "rows": [
+   {
+    "bits": 512,
+    "mean_seconds": 0.026838059999863616
+   },
+   {
+    "bits": 1024,
+    "mean_seconds": 0.2659968199994182
+   },
+   {
+    "bits": 2048,
+    "mean_seconds": 4.065786799998023
+   },
+   {
+    "bits": 4096,
+    "mean_seconds": 71.82231690000481
+   }
+  ]
+ }
+}

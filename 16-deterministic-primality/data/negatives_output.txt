@@ -1,0 +1,24 @@
+== Mersenne ==
+M_82589933: 24,862,047 decimal digits
+  Lucas-Lehmer squarings: 82,589,931
+  Bach bound 2 ln^2 n = 6.554e+15; bases ~ pi(x) ~ 1.851e+14 (x/(ln x - 1) estimate)
+  Miller-Bach squarings ~ bases * p = 1.528e+22
+  ratio = 1.851e+14  (14.3 orders of magnitude)
+M_136279841: 41,024,320 decimal digits
+  Lucas-Lehmer squarings: 136,279,839
+  Bach bound 2 ln^2 n = 1.785e+16; bases ~ pi(x) ~ 4.900e+14 (x/(ln x - 1) estimate)
+  Miller-Bach squarings ~ bases * p = 6.678e+22
+  ratio = 4.900e+14  (14.7 orders of magnitude)
+
+== Factoring via Miller ==
+n = p q, 128 bits; 2000 prime bases through n - 1 = d 2^2:
+  composite verdicts 2000/2000, factors exposed 0/2000
+  with a multiple of lambda(n): factor found after 1 random base(s)
+
+== GNFS L[1/3, (64/9)^(1/3)] (o(1) dropped) ==
+  829 bits: 6.579e+23
+  1024 bits: 1.316e+26
+  2048 bits: 1.533e+35
+  4096 bits: 1.289e+47
+  ratio 2048/829 (RSA-250 had 829 bits): 2.330e+11
+  ratio 4096/2048: 8.409e+11

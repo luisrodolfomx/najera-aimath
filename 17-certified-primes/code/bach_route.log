@@ -1,0 +1,13 @@
+sieving to 16,121,328 ...
+  1,038,400 primes in 1.0 s
+128 bits: bound 15,743.5, 1,836 prime bases, pow 0.060 ms, estimated full test 0.1 s
+256 bits: bound 62,973.9, 6,316 prime bases, pow 0.215 ms, estimated full test 1.4 s
+512 bits: bound 251,895.7, 22,194 prime bases, pow 1.527 ms, estimated full test 33.9 s
+1024 bits: bound 1,007,583.0, 79,060 prime bases, pow 6.025 ms, estimated full test 476.3 s
+2048 bits: bound 4,030,332.0, 285,150 prime bases, pow 38.639 ms, estimated full test 11,017.9 s
+3072 bits: bound 9,068,247.0, 606,682 prime bases, pow 110.339 ms, estimated full test 66,940.6 s
+4096 bits: bound 16,121,328.0, 1,038,400 prime bases, pow 293.827 ms, estimated full test 305,109.7 s
+512 bits: generation 21.8 s (112 candidates, 12 survived trial division), full test on the prime 21.5 s with 22,154 bases
+1024 bits: generation 358.0 s (1163 candidates, 105 survived trial division), full test on the prime 276.2 s with 78,936 bases
+2048 bits: 200 strong tests in 4.46 s -> 22.28 ms per base, x 285,150 bases = 105.9 min (extrapolation)
+exit 0

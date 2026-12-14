@@ -1,0 +1,27 @@
+kind,key,rows
+outcome_if_refutation_stands,FALLS (the barrier,1
+outcome_if_refutation_stands,FALLS as stated,1
+outcome_if_refutation_stands,"FALLS, CONCLUSION CONTRADICTED",6
+outcome_if_refutation_stands,"FALLS, CONCLUSION OPEN",10
+outcome_if_refutation_stands,NOT APPLICABLE,9
+outcome_if_refutation_stands,SURVIVES,7
+outcome_if_refutation_stands,SURVIVES RE-ANCHORED,5
+grade,I (inference present),4
+grade,S,10
+grade,V,29
+hypothesis_class,#ETH,1
+hypothesis_class,3SUM,2
+hypothesis_class,3SUM / APSP,1
+hypothesis_class,APSP,2
+hypothesis_class,CNF-SAT,2
+hypothesis_class,CNF-SAT / OV,3
+hypothesis_class,ETH,13
+hypothesis_class,Gap-ETH,1
+hypothesis_class,HS,1
+hypothesis_class,Hyperclique / Max-k-SAT,1
+hypothesis_class,NSETH,1
+hypothesis_class,OV,1
+hypothesis_class,SETH,8
+hypothesis_class,SeCoCo,1
+hypothesis_class,k-Clique,1
+total,rows,39
